@@ -2,6 +2,7 @@ import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server"
 import { NextFetchEvent, NextRequest, NextResponse } from "next/server"
 import { DEV_AUTH_BYPASS } from "@/lib/dev-auth-bypass"
 import {
+  createDashboardTestSession,
   DASHBOARD_TEST_SESSION_COOKIE,
   verifyDashboardTestSession,
 } from "@/lib/dashboard-test-auth"
@@ -72,7 +73,10 @@ async function dashboardTestMiddleware(req: NextRequest) {
   // This function is only selected when the deployment has explicitly opted
   // into the dashboard-test host. The access key itself is never sent to
   // Clerk or to the crypto backend; only the fixed dummy bearer token is.
-  if (isDashboardTestLogin(req) || isDashboardTestSessionApi(req)) {
+  // Staging (WORLDSTREET_DASHBOARD_TEST_OPEN): no key screen. The first page load gets the dummy session itself.
+  // Only for a host on the mock backend: anyone with the link gets in.
+  const open = process.env.WORLDSTREET_DASHBOARD_TEST_OPEN === "true"
+  if (isDashboardTestSessionApi(req) || (isDashboardTestLogin(req) && !open)) {
     return NextResponse.next()
   }
 
@@ -95,13 +99,30 @@ async function dashboardTestMiddleware(req: NextRequest) {
     req.nextUrl.pathname.startsWith("/login") ||
     req.nextUrl.pathname.startsWith("/register")
   ) {
-    return NextResponse.redirect(new URL("/test/login", req.url))
+    return NextResponse.redirect(new URL(open ? "/" : "/test/login", req.url))
   }
 
   const secret = process.env.WORLDSTREET_DASHBOARD_TEST_AUTH_SECRET
   const session = req.cookies.get(DASHBOARD_TEST_SESSION_COOKIE)?.value
   const valid = await verifyDashboardTestSession(session, secret)
-  if (valid) return NextResponse.next()
+  if (valid) {
+    return isDashboardTestLogin(req) ? NextResponse.redirect(new URL("/", req.url)) : NextResponse.next()
+  }
+
+  if (open && secret && !req.nextUrl.pathname.startsWith("/api/")) {
+    // shortcut: a browser that refuses cookies loops here; show the key screen again if that ever bites
+    const response = NextResponse.redirect(isDashboardTestLogin(req) ? new URL("/", req.url) : req.nextUrl)
+    response.cookies.set({
+      name: DASHBOARD_TEST_SESSION_COOKIE,
+      value: await createDashboardTestSession(secret),
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      path: "/",
+      maxAge: 8 * 60 * 60,
+    })
+    return response
+  }
 
   if (req.nextUrl.pathname.startsWith("/api/")) {
     return NextResponse.json(
