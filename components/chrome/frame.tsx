@@ -38,21 +38,16 @@ import {
   ArrowLeftRightIcon,
   ArrowRight01Icon,
   ArrowUpRight01Icon,
-  Book01Icon,
   Brain01Icon,
   Cancel01Icon,
   ChartBarLineIcon,
   ChartCandlestickIcon,
   ChartLineData02Icon,
-  ChartUpIcon,
   CheckmarkBadge01Icon,
   Coins01Icon,
   DashboardSquare01Icon,
-  DollarCircleIcon,
   Download04Icon,
   Exchange01Icon,
-  EyeIcon,
-  GameController01Icon,
   GiftIcon,
   HelpCircleIcon,
   Invoice03Icon,
@@ -66,17 +61,15 @@ import {
   Settings01Icon,
   Shield01Icon,
   SourceCodeIcon,
-  Store01Icon,
   Upload04Icon,
-  UserGroup02Icon,
   UserIcon,
   UserSwitchIcon,
-  Video01Icon,
   Wallet02Icon,
 } from "@hugeicons/core-free-icons"
 import { useVividOptional } from "@worldstreet/vivid-voice"
 
 import { useAuth } from "@/components/auth-provider"
+import { PlatformSwitcher } from "@/ws/platform-switcher"
 import { useDisplayName } from "@/hooks/useDisplayName"
 import { ModernReceiveModal } from "@/components/crypto/ModernReceiveModal"
 import { SendModal } from "@/components/crypto/SendModal"
@@ -168,20 +161,9 @@ const RAIL: RailGroup[] = [
     ],
   },
   {
-    // Other Worldstreet properties: the old sidebar's ecosystem rail.
-    label: "Ecosystem",
+    // This app's own page. The other WorldStreet platforms live in <PlatformSwitcher>.
     hideOnPhones: true,
-    items: [
-      { name: "Store", href: "https://shop.worldstreetgold.com", icon: Store01Icon },
-      { name: "Academy", href: "https://academy.worldstreetgold.com", icon: Book01Icon },
-      { name: "Social", href: "https://social.worldstreetgold.com", icon: UserGroup02Icon },
-      { name: "Xstream", href: "https://xtreme.worldstreetgold.com", icon: Video01Icon },
-      { name: "Forex Trading", href: "https://portal.worldstreetgold.com", icon: DollarCircleIcon },
-      { name: "Vivid AI", href: "/vivid", icon: Brain01Icon },
-      { name: "Vision", href: "https://vision.worldstreetgold.com", icon: EyeIcon },
-      { name: "Arcade", href: "https://arcade.worldstreetgold.com", icon: GameController01Icon },
-      { name: "Prediction", href: "https://prediction.worldstreetgold.com", icon: ChartUpIcon },
-    ],
+    items: [{ name: "Vivid AI", href: "/vivid", icon: Brain01Icon }],
   },
 ]
 
@@ -831,6 +813,7 @@ function Rail({ compact, onNavigate, onDialog }: { compact: boolean; onNavigate?
 
   return (
     <nav aria-label="Main" className={cn("flex flex-col pb-6", compact ? "gap-1 px-3" : "px-4")}>
+      <PlatformSwitcher current="crypto" collapsed={compact} side="right" className="mb-4" />
       {RAIL.map((group, gi) => (
         <div key={gi} className={cn(gi > 0 && (compact ? "mt-3 border-t border-foreground/[0.06] pt-3" : "mt-5"), group.hideOnPhones && "max-md:hidden")}>
           {group.label && !compact && (

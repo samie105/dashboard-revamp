@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next"
 import { Geist_Mono, Poppins, Public_Sans } from "next/font/google"
 
 import "./globals.css"
+import "../ws/platform-switcher.css"
 
 // Same lockup and mark the other ecosystem apps declare (see
 // worldstreet-academy/app/layout.tsx) so the tab icon is identical everywhere.
