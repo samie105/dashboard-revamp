@@ -1,8 +1,8 @@
 "use client"
 
 import { useCallback, useEffect, useState } from "react"
-import { HugeiconsIcon } from "@hugeicons/react"
-import { Add01Icon, Wallet01Icon } from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
+import { Add01Icon, Wallet01Icon } from "@/components/ws-icons/hugeicons"
 import {
   CardHeader,
   CardShell,

@@ -35,7 +35,7 @@ import { useVividOptional } from "@worldstreet/vivid-voice"
 import { cn } from "@/lib/utils"
 import { prefetchSpotMarkets } from "@/lib/spot-markets"
 import { useAuth } from "@/components/auth-provider"
-import { HugeiconsIcon } from "@hugeicons/react"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
 import {
   Activity01Icon,
   Award01Icon,
@@ -72,7 +72,7 @@ import {
   UserMultipleIcon,
   Video01Icon,
   Wallet01Icon,
-} from "@hugeicons/core-free-icons"
+} from "@/components/ws-icons/hugeicons"
 
 import {
   Sidebar,

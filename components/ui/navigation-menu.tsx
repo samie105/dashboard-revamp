@@ -2,8 +2,8 @@ import { NavigationMenu as NavigationMenuPrimitive } from "@base-ui/react/naviga
 import { cva } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
-import { HugeiconsIcon } from "@hugeicons/react"
-import { ArrowDown01Icon } from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
+import { ArrowDown01Icon } from "@/components/ws-icons/hugeicons"
 
 function NavigationMenu({
   align = "start",

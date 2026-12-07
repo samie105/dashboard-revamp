@@ -2,14 +2,14 @@
 
 import * as React from "react"
 import { useRouter } from "next/navigation"
-import { HugeiconsIcon } from "@hugeicons/react"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
 import {
   ArrowLeft01Icon,
   Wallet01Icon,
   UserIcon,
   Settings01Icon,
   Logout01Icon,
-} from "@hugeicons/core-free-icons"
+} from "@/components/ws-icons/hugeicons"
 import { useHyperliquidBalance } from "@/hooks/useHyperliquidBalance"
 import { NotificationBell } from "@/components/notifications"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"

@@ -10,8 +10,8 @@
 
 import { useEffect, useState } from "react"
 import { useQuery } from "@tanstack/react-query"
-import { HugeiconsIcon } from "@hugeicons/react"
-import { SquareLock02Icon, ViewIcon, ViewOffSlashIcon } from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
+import { SquareLock02Icon, ViewIcon, ViewOffSlashIcon } from "@/components/ws-icons/hugeicons"
 
 import { cn } from "@/lib/utils"
 

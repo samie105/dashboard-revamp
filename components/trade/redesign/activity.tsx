@@ -17,7 +17,7 @@
 
 import * as React from "react"
 import { AnimatePresence, motion } from "motion/react"
-import { Cancel01Icon, ChartLineData02Icon, Clock01Icon, Invoice03Icon } from "@hugeicons/core-free-icons"
+import { Cancel01Icon, ChartLineData02Icon, Clock01Icon, Invoice03Icon } from "@/components/ws-icons/hugeicons"
 
 import { cn } from "@/lib/utils"
 import { CoinAvatar } from "@/components/ui/coin-avatar"

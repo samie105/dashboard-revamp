@@ -9,8 +9,8 @@
  */
 
 import * as React from "react"
-import { HugeiconsIcon } from "@hugeicons/react"
-import { Clock01Icon, Wallet01Icon } from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
+import { Clock01Icon, Wallet01Icon } from "@/components/ws-icons/hugeicons"
 import { Eyebrow, PageHeader } from "@/components/ui/system"
 import {
   FlowShell,

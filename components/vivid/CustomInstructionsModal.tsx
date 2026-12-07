@@ -1,8 +1,8 @@
 "use client"
 
 import React, { useState } from "react"
-import { HugeiconsIcon } from "@hugeicons/react"
-import { Cancel01Icon } from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
+import { Cancel01Icon } from "@/components/ws-icons/hugeicons"
 
 interface CustomInstructionsModalProps {
   isOpen: boolean

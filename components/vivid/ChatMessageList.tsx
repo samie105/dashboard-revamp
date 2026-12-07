@@ -2,14 +2,14 @@
 
 import React, { useRef, useEffect } from "react"
 import gsap from "gsap"
-import { HugeiconsIcon } from "@hugeicons/react"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
 import {
   ChartLineData03Icon,
   IdeaIcon,
   ShieldKeyIcon,
   BalanceScaleIcon,
   ArrowRight01Icon,
-} from "@hugeicons/core-free-icons"
+} from "@/components/ws-icons/hugeicons"
 import type { Message } from "@/hooks/useChat"
 import ChatBubble from "./ChatBubble"
 

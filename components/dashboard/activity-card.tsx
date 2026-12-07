@@ -17,14 +17,14 @@
 
 import * as React from "react"
 import Link from "next/link"
-import { HugeiconsIcon } from "@hugeicons/react"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
 import {
   ArrowDown01Icon,
   ArrowUp01Icon,
   RepeatIcon,
   ArrowDataTransferHorizontalIcon,
   Clock01Icon,
-} from "@hugeicons/core-free-icons"
+} from "@/components/ws-icons/hugeicons"
 import { CardHeader, CardShell, EmptyState as SystemEmptyState, SkeletonRows } from "@/components/ui/system"
 import { CoinAvatar } from "@/components/ui/coin-avatar"
 import { useLedgerRecords } from "@/hooks/useLedgerRecords"

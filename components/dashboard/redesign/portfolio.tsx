@@ -15,7 +15,7 @@
  */
 
 import * as React from "react"
-import { ViewIcon, ViewOffSlashIcon } from "@hugeicons/core-free-icons"
+import { ViewIcon, ViewOffSlashIcon } from "@/components/ws-icons/hugeicons"
 import { cn } from "@/lib/utils"
 import { RollingAmount } from "@/components/ui/rolling-amount"
 import { formatUSD } from "@/components/dashboard/redesign/format"

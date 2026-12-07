@@ -15,13 +15,13 @@
  */
 
 import * as React from "react"
-import { HugeiconsIcon } from "@hugeicons/react"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
 import {
   Add01Icon,
   Cancel01Icon,
   Search01Icon,
   StarIcon,
-} from "@hugeicons/core-free-icons"
+} from "@/components/ws-icons/hugeicons"
 import {
   CardHeader,
   CardShell,

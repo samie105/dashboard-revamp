@@ -29,7 +29,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { AnimatePresence, motion } from "motion/react"
-import { HugeiconsIcon } from "@hugeicons/react"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
 import {
   Activity01Icon,
   Analytics01Icon,
@@ -65,7 +65,7 @@ import {
   UserIcon,
   UserSwitchIcon,
   Wallet02Icon,
-} from "@hugeicons/core-free-icons"
+} from "@/components/ws-icons/hugeicons"
 import { GridIcon } from "@worldstreet/icons"
 import { useVividOptional } from "@worldstreet/vivid-voice"
 

@@ -10,7 +10,7 @@
  */
 
 import * as React from "react"
-import { ArrowLeft01Icon } from "@hugeicons/core-free-icons"
+import { ArrowLeft01Icon } from "@/components/ws-icons/hugeicons"
 
 import { cn } from "@/lib/utils"
 import { Icon } from "@/components/dashboard/redesign/ui"

@@ -1,8 +1,8 @@
 "use client"
 
 import { useState, useRef, useEffect, useCallback } from "react"
-import { HugeiconsIcon } from "@hugeicons/react"
-import { Copy01Icon, Delete02Icon } from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
+import { Copy01Icon, Delete02Icon } from "@/components/ws-icons/hugeicons"
 import { deleteMessage } from "@/lib/community/actions/messages"
 import {
   AlertDialog,

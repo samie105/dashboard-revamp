@@ -1,7 +1,7 @@
 "use client"
 
-import { HugeiconsIcon } from "@hugeicons/react"
-import { ArrowRight01Icon, Shield01Icon } from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
+import { ArrowRight01Icon, Shield01Icon } from "@/components/ws-icons/hugeicons"
 
 import {
   ResponsiveModal,

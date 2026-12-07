@@ -12,7 +12,7 @@
 
 import * as React from "react"
 import { AnimatePresence, motion } from "motion/react"
-import { Alert02Icon, ArrowDown01Icon, InformationCircleIcon } from "@hugeicons/core-free-icons"
+import { Alert02Icon, ArrowDown01Icon, InformationCircleIcon } from "@/components/ws-icons/hugeicons"
 
 import { cn } from "@/lib/utils"
 import { CoinAvatar } from "@/components/ui/coin-avatar"

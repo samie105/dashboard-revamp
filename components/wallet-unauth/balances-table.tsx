@@ -11,7 +11,7 @@
 import * as React from "react"
 import Link from "next/link"
 import { AnimatePresence, motion } from "motion/react"
-import { Cancel01Icon, Search01Icon, Tick02Icon } from "@hugeicons/core-free-icons"
+import { Cancel01Icon, Search01Icon, Tick02Icon } from "@/components/ws-icons/hugeicons"
 import { CoinAvatar } from "@/components/ui/coin-avatar"
 import { ACCOUNTS, BALANCE_ROWS, formatAmount, formatUSD, type AccountKey } from "@/components/wallet-unauth/wallet-data"
 import { walletHref } from "@/components/preview/routes"

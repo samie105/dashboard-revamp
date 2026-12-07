@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import Link from "next/link"
-import { HugeiconsIcon } from "@hugeicons/react"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
 import {
   Copy01Icon,
   CoinsSwapIcon,
@@ -16,7 +16,7 @@ import {
   ArrowDownLeft01Icon,
   MoreHorizontalIcon,
   Tick02Icon,
-} from "@hugeicons/core-free-icons"
+} from "@/components/ws-icons/hugeicons"
 import { Balance, ChangeText, DeltaChip, Eyebrow, Skel } from "@/components/ui/system"
 import {
   ResponsiveModal,

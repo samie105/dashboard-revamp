@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect, useCallback } from "react"
 import gsap from "gsap"
 import dynamic from "next/dynamic"
-import { HugeiconsIcon } from "@hugeicons/react"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
 import {
   MailSend01Icon,
   Add01Icon,
@@ -17,7 +17,7 @@ import {
   Delete02Icon,
   PauseIcon,
   SmileIcon,
-} from "@hugeicons/core-free-icons"
+} from "@/components/ws-icons/hugeicons"
 import { cn } from "@/lib/utils"
 import {
   Popover,

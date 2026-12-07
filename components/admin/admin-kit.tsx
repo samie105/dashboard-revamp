@@ -14,8 +14,8 @@
 
 import * as React from "react"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
-import { HugeiconsIcon } from "@hugeicons/react"
-import { Alert02Icon, CancelCircleIcon, CheckmarkCircle02Icon, InformationCircleIcon, RefreshIcon } from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
+import { Alert02Icon, CancelCircleIcon, CheckmarkCircle02Icon, InformationCircleIcon, RefreshIcon } from "@/components/ws-icons/hugeicons"
 
 import { ChangeChip, Chip, EmptyPanel, GoldButton, NeutralButton, ErrorPanel, Panel, PanelHeader, PillTabs, PriceChart, SkeletonBlock, StatePanel, UnavailableState } from "@/components/dash"
 import { Spark, UnderlineTabs } from "@/components/dashboard/redesign/ui"

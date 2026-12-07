@@ -18,7 +18,7 @@ import * as React from "react"
 import Link from "next/link"
 import { createPortal } from "react-dom"
 import { AnimatePresence, motion } from "motion/react"
-import { ArrowRight01Icon, Cancel01Icon, Exchange01Icon, FileExportIcon, Loading03Icon, Search01Icon } from "@hugeicons/core-free-icons"
+import { ArrowRight01Icon, Cancel01Icon, Exchange01Icon, FileExportIcon, Loading03Icon, Search01Icon } from "@/components/ws-icons/hugeicons"
 
 import { cn } from "@/lib/utils"
 import { CoinAvatar } from "@/components/ui/coin-avatar"

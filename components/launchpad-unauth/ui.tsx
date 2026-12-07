@@ -19,7 +19,7 @@
 import * as React from "react"
 import Link from "next/link"
 import { AnimatePresence, motion } from "motion/react"
-import { ArrowDown01Icon, Copy01Icon, PauseIcon, Tick02Icon } from "@hugeicons/core-free-icons"
+import { ArrowDown01Icon, Copy01Icon, PauseIcon, Tick02Icon } from "@/components/ws-icons/hugeicons"
 import { cn } from "@/lib/utils"
 import { PREVIEW_ROUTES } from "@/components/preview/routes"
 import { CHAIN_LABEL, CHAIN_ORDER, PAUSE_REASONS, setSolana, useAvailability } from "@/components/launchpad-unauth/availability"

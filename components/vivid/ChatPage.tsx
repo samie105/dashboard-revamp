@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState, useCallback } from "react"
 import { useRouter } from "next/navigation"
-import { HugeiconsIcon } from "@hugeicons/react"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
 import {
   Menu01Icon,
   Add01Icon,
@@ -10,7 +10,7 @@ import {
   Settings01Icon,
   Cancel01Icon,
   Alert02Icon,
-} from "@hugeicons/core-free-icons"
+} from "@/components/ws-icons/hugeicons"
 import { useChat } from "@/hooks/useChat"
 import ConversationSidebar from "./ConversationSidebar"
 import ChatMessageList from "./ChatMessageList"

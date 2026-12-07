@@ -14,8 +14,8 @@
 
 import * as React from "react"
 import QRCode from "qrcode"
-import { HugeiconsIcon } from "@hugeicons/react"
-import { Copy01Icon, CheckmarkCircle01Icon, AlertCircleIcon } from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
+import { Copy01Icon, CheckmarkCircle01Icon, AlertCircleIcon } from "@/components/ws-icons/hugeicons"
 import { cn } from "@/lib/utils"
 import { Eyebrow } from "@/components/ui/system"
 import { ChoiceRow } from "@/components/ui/flow"

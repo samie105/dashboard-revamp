@@ -25,7 +25,7 @@ import * as React from "react"
 import Link from "next/link"
 import { AnimatePresence, motion } from "motion/react"
 import { useQuery, useQueryClient } from "@tanstack/react-query"
-import { ArrowDown01Icon, ArrowDownDoubleIcon, Tick02Icon } from "@hugeicons/core-free-icons"
+import { ArrowDown01Icon, ArrowDownDoubleIcon, Tick02Icon } from "@/components/ws-icons/hugeicons"
 
 import { cn } from "@/lib/utils"
 import { useAuth } from "@/components/auth-provider"

@@ -43,7 +43,7 @@ import {
   SquareLock02Icon,
   Tick02Icon,
   UserIcon,
-} from "@hugeicons/core-free-icons"
+} from "@/components/ws-icons/hugeicons"
 
 import { cn } from "@/lib/utils"
 import { useAuth } from "@/components/auth-provider"

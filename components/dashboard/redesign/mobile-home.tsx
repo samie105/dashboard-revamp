@@ -29,7 +29,7 @@ import {
   SentIcon,
   ViewIcon,
   ViewOffSlashIcon,
-} from "@hugeicons/core-free-icons"
+} from "@/components/ws-icons/hugeicons"
 import { cn } from "@/lib/utils"
 import { CoinAvatar } from "@/components/ui/coin-avatar"
 import { RollingAmount } from "@/components/ui/rolling-amount"

@@ -2,8 +2,8 @@
 
 import * as React from "react"
 import { useRouter } from "next/navigation"
-import { HugeiconsIcon } from "@hugeicons/react"
-import { RefreshIcon, WifiOffIcon } from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
+import { RefreshIcon, WifiOffIcon } from "@/components/ws-icons/hugeicons"
 
 /**
  * Inline error state designed to sit inside existing card/section containers.

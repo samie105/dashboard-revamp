@@ -2,8 +2,8 @@
 
 import { useState, useRef, useCallback, useEffect } from "react"
 import gsap from "gsap"
-import { HugeiconsIcon } from "@hugeicons/react"
-import { Search01Icon, Image02Icon, Video01Icon, Mic01Icon, Attachment01Icon, Call02Icon } from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
+import { Search01Icon, Image02Icon, Video01Icon, Mic01Icon, Attachment01Icon, Call02Icon } from "@/components/ws-icons/hugeicons"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { cn, avatarUrl } from "@/lib/utils"

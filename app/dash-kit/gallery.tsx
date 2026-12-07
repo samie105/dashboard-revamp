@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { BankIcon, Globe02Icon, Wallet02Icon } from "@hugeicons/core-free-icons"
+import { BankIcon, Globe02Icon, Wallet02Icon } from "@/components/ws-icons/hugeicons"
 
 import {
   Chip,

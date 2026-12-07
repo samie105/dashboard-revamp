@@ -22,7 +22,7 @@
 
 import * as React from "react"
 import { AnimatePresence, motion } from "motion/react"
-import { ArrowDown01Icon, ArrowLeftRightIcon, ArrowRight01Icon, Route01Icon } from "@hugeicons/core-free-icons"
+import { ArrowDown01Icon, ArrowLeftRightIcon, ArrowRight01Icon, Route01Icon } from "@/components/ws-icons/hugeicons"
 
 import { cn } from "@/lib/utils"
 import { qty } from "@/lib/num"

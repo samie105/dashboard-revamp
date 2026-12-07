@@ -1,8 +1,8 @@
 "use client"
 
 import React, { useState, useRef, useEffect, useCallback } from "react"
-import { HugeiconsIcon } from "@hugeicons/react"
-import { SentIcon, StopIcon } from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
+import { SentIcon, StopIcon } from "@/components/ws-icons/hugeicons"
 
 interface ChatInputProps {
   onSend: (content: string) => void

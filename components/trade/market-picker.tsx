@@ -17,8 +17,8 @@
  */
 
 import * as React from "react"
-import { HugeiconsIcon } from "@hugeicons/react"
-import { Search01Icon, StarIcon } from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
+import { Search01Icon, StarIcon } from "@/components/ws-icons/hugeicons"
 import { cn } from "@/lib/utils"
 import { Eyebrow } from "@/components/ui/system"
 import { CoinAvatar } from "@/components/ui/coin-avatar"

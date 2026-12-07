@@ -42,7 +42,7 @@ import {
   SmartPhone01Icon,
   Tick02Icon,
   UserIcon,
-} from "@hugeicons/core-free-icons"
+} from "@/components/ws-icons/hugeicons"
 import { cn } from "@/lib/utils"
 import { PREVIEW_ROUTES } from "@/components/preview/routes"
 import { resetSettings, updateSettings, useSettings, type Channel, type NotifyKey, type Settings } from "@/components/settings-unauth/settings-store"

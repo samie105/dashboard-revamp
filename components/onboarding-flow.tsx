@@ -2,14 +2,14 @@
 
 import * as React from "react"
 import gsap from "gsap"
-import { HugeiconsIcon } from "@hugeicons/react"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
 import {
   ArrowRight01Icon,
   ArrowLeft01Icon,
   Cancel01Icon,
   CheckmarkCircle01Icon,
   AlertCircleIcon,
-} from "@hugeicons/core-free-icons"
+} from "@/components/ws-icons/hugeicons"
 
 // ── Step definitions ─────────────────────────────────────────────────────
 

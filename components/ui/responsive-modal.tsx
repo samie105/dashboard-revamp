@@ -7,8 +7,8 @@ import { cn } from "@/lib/utils"
 import { MODAL_BACKDROP, MODAL_SURFACE } from "@/components/ui/modal-surface"
 import { useMediaQuery } from "@/hooks/use-media-query"
 import { Button } from "@/components/ui/button"
-import { HugeiconsIcon } from "@hugeicons/react"
-import { Cancel01Icon } from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
+import { Cancel01Icon } from "@/components/ws-icons/hugeicons"
 
 /* ─── Context to share viewport mode with children ─── */
 const DesktopContext = React.createContext(true)

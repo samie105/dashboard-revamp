@@ -8,7 +8,7 @@
 
 import * as React from "react"
 import { AnimatePresence, motion } from "motion/react"
-import { ArrowDown01Icon, ArrowDownDoubleIcon, Tick02Icon, Wallet02Icon } from "@hugeicons/core-free-icons"
+import { ArrowDown01Icon, ArrowDownDoubleIcon, Tick02Icon, Wallet02Icon } from "@/components/ws-icons/hugeicons"
 
 import { cn } from "@/lib/utils"
 import { Icon, SLIDE, type IconSvg } from "@/components/dashboard/redesign/ui"

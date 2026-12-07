@@ -19,7 +19,7 @@
 
 import * as React from "react"
 import { AnimatePresence, motion } from "motion/react"
-import { HugeiconsIcon } from "@hugeicons/react"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
 import Link from "next/link"
 import { cn } from "@/lib/utils"
 import { useBalancePrivacy } from "@/hooks/useBalancePrivacy"

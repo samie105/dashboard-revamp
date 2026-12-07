@@ -26,7 +26,7 @@ import * as React from "react"
 import Link from "next/link"
 import { useQuery } from "@tanstack/react-query"
 import { AnimatePresence, motion } from "motion/react"
-import { ArrowRight02Icon, Cancel01Icon, Rocket01Icon, Search01Icon } from "@hugeicons/core-free-icons"
+import { ArrowRight02Icon, Cancel01Icon, Rocket01Icon, Search01Icon } from "@/components/ws-icons/hugeicons"
 
 import { cn } from "@/lib/utils"
 import { cryptoBackendClient, isCryptoBackendEnabled } from "@/lib/crypto-backend"

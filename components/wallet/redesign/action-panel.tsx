@@ -36,7 +36,7 @@ import {
   LinkSquare02Icon,
   Tick02Icon,
   Upload04Icon,
-} from "@hugeicons/core-free-icons"
+} from "@/components/ws-icons/hugeicons"
 
 import { cn } from "@/lib/utils"
 import { COIN_IMAGES } from "@/lib/coin-images"

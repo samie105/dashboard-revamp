@@ -17,7 +17,7 @@
 import * as React from "react"
 import Link from "next/link"
 import { AnimatePresence, motion } from "motion/react"
-import { ArrowDown01Icon, ArrowDownDoubleIcon, Tick02Icon } from "@hugeicons/core-free-icons"
+import { ArrowDown01Icon, ArrowDownDoubleIcon, Tick02Icon } from "@/components/ws-icons/hugeicons"
 import { cn } from "@/lib/utils"
 import { CoinAvatar } from "@/components/ui/coin-avatar"
 import { PREVIEW_ROUTES } from "@/components/preview/routes"

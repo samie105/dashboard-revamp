@@ -11,7 +11,7 @@
  */
 
 import * as React from "react"
-import { BankIcon, UserSwitchIcon, Wallet02Icon } from "@hugeicons/core-free-icons"
+import { BankIcon, UserSwitchIcon, Wallet02Icon } from "@/components/ws-icons/hugeicons"
 
 import { cn } from "@/lib/utils"
 import { CoinAvatar } from "@/components/ui/coin-avatar"

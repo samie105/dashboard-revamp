@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import Link from "next/link"
-import { HugeiconsIcon } from "@hugeicons/react"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
 import { CardHeader, CardShell, Eyebrow, PageHeader, SectionRule, Segmented } from "@/components/ui/system"
 import {
   ArrowUp01Icon,
@@ -11,7 +11,7 @@ import {
   ArrowUpRight01Icon,
   StarIcon,
   Fire02Icon,
-} from "@hugeicons/core-free-icons"
+} from "@/components/ws-icons/hugeicons"
 import type { CoinData, FuturesMarket } from "@/lib/actions"
 import { getFuturesMarkets } from "@/lib/actions"
 import { loadSpotMarkets } from "@/lib/spot-markets"

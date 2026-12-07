@@ -4,8 +4,8 @@
  * label is whatever the screen calls the state.
  */
 
-import { HugeiconsIcon } from "@hugeicons/react"
-import { Alert02Icon, CancelCircleIcon, CheckmarkCircle02Icon, Clock01Icon, InformationCircleIcon } from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
+import { Alert02Icon, CancelCircleIcon, CheckmarkCircle02Icon, Clock01Icon, InformationCircleIcon } from "@/components/ws-icons/hugeicons"
 
 import { TONE_CLASSES, type DashTone } from "@/lib/dash-ui"
 import { cn } from "@/lib/utils"

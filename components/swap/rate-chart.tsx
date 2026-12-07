@@ -17,8 +17,8 @@
 
 import * as React from "react"
 import { useQuery } from "@tanstack/react-query"
-import { HugeiconsIcon } from "@hugeicons/react"
-import { ChartLineData01Icon } from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
+import { ChartLineData01Icon } from "@/components/ws-icons/hugeicons"
 
 import { CardShell, CardHeader, Segmented, DeltaChip } from "@/components/ui/system"
 import { Skeleton } from "@/components/ui/skeleton"

@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { HugeiconsIcon } from "@hugeicons/react"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
 import {
   Wallet01Icon,
   RefreshIcon,
@@ -12,7 +12,7 @@ import {
   ArrowDownLeft01Icon,
   Chart01Icon,
   ChartLineData01Icon,
-} from "@hugeicons/core-free-icons"
+} from "@/components/ws-icons/hugeicons"
 import {
   Balance,
   CardHeader,

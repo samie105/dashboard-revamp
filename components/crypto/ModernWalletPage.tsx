@@ -2,8 +2,8 @@
 
 import { useEffect, useMemo, useState, type ComponentType } from "react"
 import { useQuery } from "@tanstack/react-query"
-import { HugeiconsIcon } from "@hugeicons/react"
-import { ArrowDownLeft01Icon, ArrowUpRight01Icon, ChartLineData01Icon, DollarCircleIcon, EyeIcon, HelpCircleIcon, RefreshIcon, Shield01Icon, ViewOffSlashIcon } from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
+import { ArrowDownLeft01Icon, ArrowUpRight01Icon, ChartLineData01Icon, DollarCircleIcon, EyeIcon, HelpCircleIcon, RefreshIcon, Shield01Icon, ViewOffSlashIcon } from "@/components/ws-icons/hugeicons"
 import Link from "next/link"
 
 import { useAuth } from "@/components/auth-provider"

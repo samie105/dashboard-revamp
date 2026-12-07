@@ -17,7 +17,7 @@
 
 import * as React from "react"
 import { AnimatePresence, motion } from "motion/react"
-import { Alert02Icon, ArrowDown01Icon } from "@hugeicons/core-free-icons"
+import { Alert02Icon, ArrowDown01Icon } from "@/components/ws-icons/hugeicons"
 import { cn } from "@/lib/utils"
 import {
   FEE_RATE,

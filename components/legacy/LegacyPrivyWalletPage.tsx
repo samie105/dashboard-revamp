@@ -1,8 +1,8 @@
 "use client"
 
 import * as React from "react"
-import { HugeiconsIcon } from "@hugeicons/react"
-import { Copy01Icon, RefreshIcon, ArrowDown01Icon, ArrowUp01Icon } from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
+import { Copy01Icon, RefreshIcon, ArrowDown01Icon, ArrowUp01Icon } from "@/components/ws-icons/hugeicons"
 import { useAuth } from "@/components/auth-provider"
 import { CoinAvatar } from "@/components/ui/coin-avatar"
 import { ReceiveModal, type ReceivableAsset } from "@/components/assets/receive-modal"

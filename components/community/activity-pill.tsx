@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from "react"
 import Link from "next/link"
 import gsap from "gsap"
-import { HugeiconsIcon } from "@hugeicons/react"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
 import {
   Video01Icon,
   Call02Icon,
@@ -11,7 +11,7 @@ import {
   Cancel01Icon,
   CallIncoming04Icon,
   CallOutgoing04Icon,
-} from "@hugeicons/core-free-icons"
+} from "@/components/ws-icons/hugeicons"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { cn, avatarUrl } from "@/lib/utils"
 import { useProfile } from "@/components/profile-provider"

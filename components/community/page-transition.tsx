@@ -3,8 +3,8 @@
 import { useEffect, useRef, useMemo } from "react"
 import gsap from "gsap"
 import { useTheme } from "next-themes"
-import { HugeiconsIcon } from "@hugeicons/react"
-import { UserGroup02Icon } from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
+import { UserGroup02Icon } from "@/components/ws-icons/hugeicons"
 
 export function CommunityPageTransition({ onComplete }: { onComplete: () => void }) {
   const { resolvedTheme } = useTheme()

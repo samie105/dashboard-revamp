@@ -38,7 +38,7 @@
  */
 
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react"
-import { HugeiconsIcon } from "@hugeicons/react"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
 import {
   CheckmarkCircle02Icon,
   ComputerIcon,
@@ -50,7 +50,7 @@ import {
   Shield01Icon,
   ViewIcon,
   ViewOffIcon,
-} from "@hugeicons/core-free-icons"
+} from "@/components/ws-icons/hugeicons"
 
 import { useModernWalletSetup } from "@/hooks/crypto/useModernWalletSetup"
 import { AddressPill, SectionMessage } from "@/components/crypto/primitives"

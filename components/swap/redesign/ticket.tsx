@@ -28,7 +28,7 @@
 import * as React from "react"
 import Link from "next/link"
 import { AnimatePresence, motion } from "motion/react"
-import { Alert02Icon, ArrowDown01Icon, ArrowUpDownIcon, RepeatIcon, Search01Icon, Settings02Icon, Tick02Icon } from "@hugeicons/core-free-icons"
+import { Alert02Icon, ArrowDown01Icon, ArrowUpDownIcon, RepeatIcon, Search01Icon, Settings02Icon, Tick02Icon } from "@/components/ws-icons/hugeicons"
 
 import { cn } from "@/lib/utils"
 import { qty, usd } from "@/lib/num"

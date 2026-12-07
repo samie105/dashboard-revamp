@@ -7,8 +7,8 @@
  */
 
 import * as React from "react"
-import { HugeiconsIcon } from "@hugeicons/react"
-import { Alert02Icon, AlertCircleIcon, InboxIcon } from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
+import { Alert02Icon, AlertCircleIcon, InboxIcon } from "@/components/ws-icons/hugeicons"
 
 import { NeutralButton } from "@/components/dash/buttons"
 import { cn } from "@/lib/utils"

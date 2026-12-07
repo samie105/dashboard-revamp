@@ -245,6 +245,18 @@ svg[viewBox="0 0 24 24"]:not([focusable]) > path:not(:first-child) {
   stroke: currentColor;
 }
 
+/* The design system's icons (components/ws-icons) take the same one-colour treatment: their duotone gradient
+   reads these two properties, and custom properties inherit, so every icon under a mono scope or a gold fill
+   draws in its text colour. */
+.ws-icon-mono,
+.bg-primary,
+.ds-gold,
+.dash-gold-btn,
+.dash-gold-tile {
+  --ws-icon-from: currentColor;
+  --ws-icon-to: currentColor;
+}
+
 /* Safe area bottom padding for iOS notch devices */
 .safe-area-bottom {
   padding-bottom: env(safe-area-inset-bottom, 0px);

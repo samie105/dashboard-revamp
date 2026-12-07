@@ -2,13 +2,13 @@
 
 import { useRef, useEffect } from "react"
 import gsap from "gsap"
-import { HugeiconsIcon } from "@hugeicons/react"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
 import {
   Video01Icon,
   Call02Icon,
   ArrowLeft01Icon,
   MoreVerticalIcon,
-} from "@hugeicons/core-free-icons"
+} from "@/components/ws-icons/hugeicons"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { cn, avatarUrl } from "@/lib/utils"
 

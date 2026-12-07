@@ -16,7 +16,7 @@
 
 import * as React from "react"
 import Link from "next/link"
-import { HugeiconsIcon } from "@hugeicons/react"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
 import {
   Chart01Icon,
   CheckmarkCircle01Icon,
@@ -24,7 +24,7 @@ import {
   Loading03Icon,
   Shield01Icon,
   Wallet01Icon,
-} from "@hugeicons/core-free-icons"
+} from "@/components/ws-icons/hugeicons"
 import { Eyebrow } from "@/components/ui/system"
 import { CoinAvatar } from "@/components/ui/coin-avatar"
 import { useWallet } from "@/components/wallet-provider"

@@ -23,12 +23,12 @@
  */
 
 import * as React from "react"
-import { HugeiconsIcon } from "@hugeicons/react"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
 import {
   CheckmarkCircle02Icon,
   AlertCircleIcon,
   Clock01Icon,
-} from "@hugeicons/core-free-icons"
+} from "@/components/ws-icons/hugeicons"
 import {
   ResponsiveModal,
   ResponsiveModalContent,

@@ -27,7 +27,7 @@
 import * as React from "react"
 import Link from "next/link"
 import { AnimatePresence, motion } from "motion/react"
-import { ArrowLeft01Icon, ArrowRight02Icon, Cancel01Icon, ImageAdd01Icon, InformationCircleIcon, Rocket01Icon, Tick02Icon } from "@hugeicons/core-free-icons"
+import { ArrowLeft01Icon, ArrowRight02Icon, Cancel01Icon, ImageAdd01Icon, InformationCircleIcon, Rocket01Icon, Tick02Icon } from "@/components/ws-icons/hugeicons"
 import { cn } from "@/lib/utils"
 import { PREVIEW_ROUTES } from "@/components/preview/routes"
 import { CHAIN_LABEL, CHAIN_ORDER, useAvailability } from "@/components/launchpad-unauth/availability"

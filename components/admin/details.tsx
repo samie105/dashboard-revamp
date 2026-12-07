@@ -8,8 +8,8 @@
  */
 
 import * as React from "react"
-import { HugeiconsIcon } from "@hugeicons/react"
-import { Download04Icon, LinkSquare02Icon } from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
+import { Download04Icon, LinkSquare02Icon } from "@/components/ws-icons/hugeicons"
 
 import { NeutralButton, StatusBadge } from "@/components/dash"
 import { adminData } from "@/lib/admin/source"

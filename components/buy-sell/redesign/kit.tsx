@@ -22,7 +22,7 @@
 import * as React from "react"
 import Link from "next/link"
 import { motion } from "motion/react"
-import { AlertCircleIcon, Wallet02Icon } from "@hugeicons/core-free-icons"
+import { AlertCircleIcon, Wallet02Icon } from "@/components/ws-icons/hugeicons"
 
 import { cn } from "@/lib/utils"
 import { DashScope } from "@/components/dash"

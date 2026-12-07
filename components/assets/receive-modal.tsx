@@ -21,8 +21,8 @@
  */
 
 import * as React from "react"
-import { HugeiconsIcon } from "@hugeicons/react"
-import { Wallet01Icon } from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
+import { Wallet01Icon } from "@/components/ws-icons/hugeicons"
 import {
   ResponsiveModal,
   ResponsiveModalContent,

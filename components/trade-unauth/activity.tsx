@@ -19,7 +19,7 @@
 
 import * as React from "react"
 import { AnimatePresence, motion } from "motion/react"
-import { Cancel01Icon, ChartLineData02Icon, Clock01Icon, Invoice03Icon, Wallet02Icon } from "@hugeicons/core-free-icons"
+import { Cancel01Icon, ChartLineData02Icon, Clock01Icon, Invoice03Icon, Wallet02Icon } from "@/components/ws-icons/hugeicons"
 import { cn } from "@/lib/utils"
 import { CoinAvatar } from "@/components/ui/coin-avatar"
 import { PAIRS, balanceOf, formatPrice, pairById, type Order } from "@/components/trade-unauth/trade-data"

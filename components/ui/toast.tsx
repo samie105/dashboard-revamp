@@ -18,13 +18,13 @@
  */
 
 import * as React from "react"
-import { HugeiconsIcon } from "@hugeicons/react"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
 import {
   AlertCircleIcon,
   Cancel01Icon,
   CheckmarkCircle02Icon,
   InformationCircleIcon,
-} from "@hugeicons/core-free-icons"
+} from "@/components/ws-icons/hugeicons"
 import { cn } from "@/lib/utils"
 
 export type ToastTone = "info" | "success" | "warning"

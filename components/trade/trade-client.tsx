@@ -162,14 +162,14 @@ import {
 } from "@/components/ui/flow"
 import { Toast } from "@/components/ui/toast"
 import { FUTURES_SOON_SHORT, FUTURES_SOON_TITLE } from "@/components/ui/coming-soon"
-import { HugeiconsIcon } from "@hugeicons/react"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
 import {
   Alert02Icon,
   ArrowLeft01Icon,
   Cancel01Icon,
   Clock01Icon,
   Wallet01Icon,
-} from "@hugeicons/core-free-icons"
+} from "@/components/ws-icons/hugeicons"
 import { useMoneyFlow } from "@/components/flows/money-flow-modal"
 import { registerVividContext } from "@/lib/vivid-page-context"
 

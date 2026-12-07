@@ -17,7 +17,7 @@
  */
 
 import * as React from "react"
-import { ArrowRight02Icon, HelpCircleIcon } from "@hugeicons/core-free-icons"
+import { ArrowRight02Icon, HelpCircleIcon } from "@/components/ws-icons/hugeicons"
 import { useDisplayName } from "@/hooks/useDisplayName"
 import { openWelcomeGuide } from "@/components/welcome-guide"
 import { Icon, Panel } from "@/components/dashboard/redesign/ui"

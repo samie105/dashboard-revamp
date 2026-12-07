@@ -3,7 +3,7 @@
 import * as React from "react"
 import Link from "next/link"
 import "./reference-dashboard.css"
-import { HugeiconsIcon } from "@hugeicons/react"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
 import {
   ArrowDataTransferHorizontalIcon,
   ArrowDownLeft01Icon,
@@ -15,7 +15,7 @@ import {
   Search01Icon,
   ViewOffSlashIcon,
   Wallet01Icon,
-} from "@hugeicons/core-free-icons"
+} from "@/components/ws-icons/hugeicons"
 
 import { cn } from "@/lib/utils"
 import { CoinAvatar } from "@/components/ui/coin-avatar"

@@ -31,7 +31,7 @@ import {
   Tick02Icon,
   Upload04Icon,
   ArrowLeftRightIcon,
-} from "@hugeicons/core-free-icons"
+} from "@/components/ws-icons/hugeicons"
 import { cn } from "@/lib/utils"
 import { walletHref, type WalletAction } from "@/components/preview/routes"
 import { CoinAvatar } from "@/components/ui/coin-avatar"

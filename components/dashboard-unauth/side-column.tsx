@@ -21,7 +21,7 @@ import {
   CreditCardIcon,
   Download04Icon,
   Upload04Icon,
-} from "@hugeicons/core-free-icons"
+} from "@/components/ws-icons/hugeicons"
 import Link from "next/link"
 import { cn } from "@/lib/utils"
 import { PREVIEW_ROUTES, walletHref, type WalletAction } from "@/components/preview/routes"

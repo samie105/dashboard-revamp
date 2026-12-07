@@ -1,12 +1,12 @@
 "use client"
 
-import { HugeiconsIcon } from "@hugeicons/react"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
 import {
   Call02Icon,
   CallIncoming04Icon,
   CallOutgoing04Icon,
   Video01Icon,
-} from "@hugeicons/core-free-icons"
+} from "@/components/ws-icons/hugeicons"
 import { cn } from "@/lib/utils"
 
 type CallEventProps = {

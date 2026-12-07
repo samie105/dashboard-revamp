@@ -17,7 +17,7 @@
 import * as React from "react"
 import Link from "next/link"
 import { AnimatePresence, motion } from "motion/react"
-import { Alert02Icon, ArrowLeft01Icon, Globe02Icon, Tick02Icon, TelegramIcon, NewTwitterIcon } from "@hugeicons/core-free-icons"
+import { Alert02Icon, ArrowLeft01Icon, Globe02Icon, Tick02Icon, TelegramIcon, NewTwitterIcon } from "@/components/ws-icons/hugeicons"
 import { cn } from "@/lib/utils"
 import { QuoteClock } from "@/components/ui/quote-clock"
 import { PREVIEW_ROUTES } from "@/components/preview/routes"

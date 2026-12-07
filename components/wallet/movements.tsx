@@ -20,13 +20,13 @@
  */
 
 import * as React from "react"
-import { HugeiconsIcon } from "@hugeicons/react"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
 import {
   ArrowDownLeft01Icon,
   ArrowUpRight01Icon,
   ArrowDataTransferHorizontalIcon,
   LinkSquare02Icon,
-} from "@hugeicons/core-free-icons"
+} from "@/components/ws-icons/hugeicons"
 import { cn } from "@/lib/utils"
 import { CardShell, CardHeader, Segmented, SkeletonRows, EmptyState } from "@/components/ui/system"
 import { CoinAvatar } from "@/components/ui/coin-avatar"

@@ -12,8 +12,8 @@
  */
 
 import * as React from "react"
-import { HugeiconsIcon } from "@hugeicons/react"
-import { ArrowLeft01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
+import { ArrowLeft01Icon, ArrowRight01Icon } from "@/components/ws-icons/hugeicons"
 
 import { DataTable, NeutralButton, Panel, PanelHeader, StatusBadge, type DataColumn } from "@/components/dash"
 import { useAdminAuditLog } from "@/hooks/admin/useAdminData"

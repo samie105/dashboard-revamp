@@ -13,7 +13,7 @@
 
 import * as React from "react"
 import { motion } from "motion/react"
-import { ArrowDownLeft01Icon, ArrowUpRight01Icon, ArrowLeftRightIcon, CoinsDollarIcon, Exchange01Icon } from "@hugeicons/core-free-icons"
+import { ArrowDownLeft01Icon, ArrowUpRight01Icon, ArrowLeftRightIcon, CoinsDollarIcon, Exchange01Icon } from "@/components/ws-icons/hugeicons"
 
 import { cn } from "@/lib/utils"
 import { Figure, Icon, Panel, type IconSvg } from "@/components/dashboard/redesign/ui"

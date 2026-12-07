@@ -29,8 +29,8 @@
  */
 
 import * as React from "react"
-import { HugeiconsIcon } from "@hugeicons/react"
-import { Copy01Icon, Tick02Icon, Shield01Icon, LinkSquare02Icon } from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
+import { Copy01Icon, Tick02Icon, Shield01Icon, LinkSquare02Icon } from "@/components/ws-icons/hugeicons"
 import { cn } from "@/lib/utils"
 import {
   ResponsiveModal,

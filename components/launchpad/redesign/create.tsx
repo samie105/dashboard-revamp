@@ -28,7 +28,7 @@ import * as React from "react"
 import Link from "next/link"
 import { useSearchParams } from "next/navigation"
 import { AnimatePresence, motion } from "motion/react"
-import { ArrowLeft01Icon, ArrowRight02Icon, Cancel01Icon, Rocket01Icon, Tick02Icon } from "@hugeicons/core-free-icons"
+import { ArrowLeft01Icon, ArrowRight02Icon, Cancel01Icon, Rocket01Icon, Tick02Icon } from "@/components/ws-icons/hugeicons"
 
 import { cn } from "@/lib/utils"
 import { Rise } from "@/components/ui/system"

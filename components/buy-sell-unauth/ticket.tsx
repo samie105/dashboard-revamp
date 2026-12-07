@@ -25,7 +25,7 @@ import {
   Tick02Icon,
   UserSwitchIcon,
   Wallet02Icon,
-} from "@hugeicons/core-free-icons"
+} from "@/components/ws-icons/hugeicons"
 import { cn } from "@/lib/utils"
 import { CoinAvatar } from "@/components/ui/coin-avatar"
 import { QuoteClock } from "@/components/ui/quote-clock"

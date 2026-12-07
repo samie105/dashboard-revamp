@@ -27,7 +27,7 @@
  */
 
 import * as React from "react"
-import { HugeiconsIcon } from "@hugeicons/react"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
 import {
   ArrowDown01Icon,
   ArrowRight01Icon,
@@ -36,7 +36,7 @@ import {
   Loading03Icon,
   Search01Icon,
   Shield01Icon,
-} from "@hugeicons/core-free-icons"
+} from "@/components/ws-icons/hugeicons"
 
 import { CardShell, CardHeader, EmptyState, SkeletonRows, PageHeader, Segmented } from "@/components/ui/system"
 import { CARD_HUE } from "@/components/ui/surface"

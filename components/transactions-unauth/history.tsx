@@ -21,7 +21,7 @@ import {
   Cancel01Icon,
   FileExportIcon,
   Search01Icon,
-} from "@hugeicons/core-free-icons"
+} from "@/components/ws-icons/hugeicons"
 import { cn } from "@/lib/utils"
 import { CoinAvatar } from "@/components/ui/coin-avatar"
 import {

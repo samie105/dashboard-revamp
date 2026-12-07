@@ -3,7 +3,7 @@
 import React, { useState, useMemo, useRef, useEffect } from "react"
 import Link from "next/link"
 import gsap from "gsap"
-import { HugeiconsIcon } from "@hugeicons/react"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
 import {
   Add01Icon,
   Cancel01Icon,
@@ -19,7 +19,7 @@ import {
   Activity01Icon,
   ArrowRight01Icon,
   Shield01Icon,
-} from "@hugeicons/core-free-icons"
+} from "@/components/ws-icons/hugeicons"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { useAuth } from "@/components/auth-provider"
 import type { Conversation } from "@/hooks/useChat"

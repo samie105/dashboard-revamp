@@ -22,7 +22,7 @@ import * as React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { AnimatePresence, motion } from "motion/react"
-import { Cancel01Icon, Search01Icon, Tick02Icon } from "@hugeicons/core-free-icons"
+import { Cancel01Icon, Search01Icon, Tick02Icon } from "@/components/ws-icons/hugeicons"
 
 import { CoinAvatar } from "@/components/ui/coin-avatar"
 import { ChangeChip, Figure, Icon, Panel, PanelTitle, UnderlineTabs } from "@/components/dashboard/redesign/ui"

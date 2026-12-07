@@ -28,8 +28,8 @@
  */
 
 import * as React from "react"
-import { HugeiconsIcon } from "@hugeicons/react"
-import { ArrowRight01Icon, LinkSquare02Icon } from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
+import { ArrowRight01Icon, LinkSquare02Icon } from "@/components/ws-icons/hugeicons"
 import { cn } from "@/lib/utils"
 import { CardShell, CardHeader, EmptyState, SkeletonRows } from "@/components/ui/system"
 import { CARD_HUE } from "@/components/ui/surface"

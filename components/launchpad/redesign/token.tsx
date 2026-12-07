@@ -27,7 +27,7 @@ import * as React from "react"
 import Link from "next/link"
 import { useQuery } from "@tanstack/react-query"
 import { motion } from "motion/react"
-import { ArrowLeft01Icon, Copy01Icon, Globe02Icon, NewTwitterIcon, TelegramIcon, Tick02Icon } from "@hugeicons/core-free-icons"
+import { ArrowLeft01Icon, Copy01Icon, Globe02Icon, NewTwitterIcon, TelegramIcon, Tick02Icon } from "@/components/ws-icons/hugeicons"
 
 import { cn } from "@/lib/utils"
 import { QuoteClock } from "@/components/ui/quote-clock"

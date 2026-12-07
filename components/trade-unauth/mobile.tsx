@@ -20,7 +20,7 @@
 import * as React from "react"
 import { createPortal } from "react-dom"
 import { AnimatePresence, motion } from "motion/react"
-import { Cancel01Icon, Menu01Icon } from "@hugeicons/core-free-icons"
+import { Cancel01Icon, Menu01Icon } from "@/components/ws-icons/hugeicons"
 import { cn } from "@/lib/utils"
 import { TIMEFRAMES, formatCompact, formatPrice, type Book, type Candle, type Fill, type Market, type Order, type Timeframe } from "@/components/trade-unauth/trade-data"
 import type { Perp, Position } from "@/components/trade-unauth/futures-data"

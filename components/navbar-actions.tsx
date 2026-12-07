@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from "react"
 import Link from "next/link"
 import gsap from "gsap"
-import { HugeiconsIcon } from "@hugeicons/react"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
 import {
   Wallet01Icon,
   Notification01Icon,
@@ -12,7 +12,7 @@ import {
   Activity01Icon,
   ArrowRight01Icon,
   Megaphone01Icon,
-} from "@hugeicons/core-free-icons"
+} from "@/components/ws-icons/hugeicons"
 import { cn } from "@/lib/utils"
 import { useMoneyFlow } from "@/components/flows/money-flow-modal"
 import { useIsMobile } from "@/hooks/use-mobile"

@@ -1,8 +1,8 @@
 "use client"
 
 import React, { useMemo } from "react"
-import { HugeiconsIcon } from "@hugeicons/react"
-import { File01Icon } from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
+import { File01Icon } from "@/components/ws-icons/hugeicons"
 import type { Message } from "@/hooks/useChat"
 
 interface ChatBubbleProps {

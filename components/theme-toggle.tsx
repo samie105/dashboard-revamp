@@ -2,8 +2,8 @@
 
 import * as React from "react"
 import { useTheme } from "next-themes"
-import { HugeiconsIcon } from "@hugeicons/react"
-import { Moon02Icon, Sun01Icon } from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
+import { Moon02Icon, Sun01Icon } from "@/components/ws-icons/hugeicons"
 
 export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme()

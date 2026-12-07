@@ -1,14 +1,14 @@
 "use client"
 
 import * as React from "react"
-import { HugeiconsIcon } from "@hugeicons/react"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
 import {
   Loading03Icon,
   CheckmarkCircle02Icon,
   Alert02Icon,
   ArrowUpRight01Icon,
   ArrowLeft02Icon,
-} from "@hugeicons/core-free-icons"
+} from "@/components/ws-icons/hugeicons"
 import {
   ResponsiveModal,
   ResponsiveModalContent,

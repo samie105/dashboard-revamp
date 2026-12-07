@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { HugeiconsIcon } from "@hugeicons/react"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
 import {
   CardHeader,
   CardShell,
@@ -32,7 +32,7 @@ import {
   Download01Icon,
   Calendar01Icon,
   LinkSquare01Icon,
-} from "@hugeicons/core-free-icons"
+} from "@/components/ws-icons/hugeicons"
 import { useUnifiedTransactions } from "@/hooks/use-unified-transactions"
 import { FiatOrderHistory } from "@/components/fiat/history/FiatOrderHistory"
 import { exportTransactionsPdf } from "@/lib/export-transactions-pdf"

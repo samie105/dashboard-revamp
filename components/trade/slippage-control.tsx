@@ -18,8 +18,8 @@
  */
 
 import * as React from "react"
-import { HugeiconsIcon } from "@hugeicons/react"
-import { ArrowDown01Icon } from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
+import { ArrowDown01Icon } from "@/components/ws-icons/hugeicons"
 import { cn } from "@/lib/utils"
 import {
   SLIPPAGE_HIGH,

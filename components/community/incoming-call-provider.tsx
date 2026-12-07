@@ -9,13 +9,13 @@ import {
   useContext,
   type ReactNode,
 } from "react"
-import { HugeiconsIcon } from "@hugeicons/react"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
 import {
   Call02Icon,
   CallEnd01Icon,
   Video01Icon,
   WifiConnected01Icon,
-} from "@hugeicons/core-free-icons"
+} from "@/components/ws-icons/hugeicons"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { VideoCall } from "./video-call"
 import {

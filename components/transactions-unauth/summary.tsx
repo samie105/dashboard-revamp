@@ -17,7 +17,7 @@ import {
   ArrowLeftRightIcon,
   CoinsDollarIcon,
   Exchange01Icon,
-} from "@hugeicons/core-free-icons"
+} from "@/components/ws-icons/hugeicons"
 import { cn } from "@/lib/utils"
 import { NET_USD, SUMMARY, TRANSACTIONS, formatUSD, usdOf } from "@/components/transactions-unauth/tx-data"
 import { Figure, Icon, Panel, type IconSvg } from "@/components/redesign/ui"

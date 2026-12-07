@@ -19,7 +19,7 @@
  */
 
 import { useEffect, useState } from "react"
-import { HugeiconsIcon } from "@hugeicons/react"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
 import {
   ArrowLeft01Icon,
   ArrowRight01Icon,
@@ -27,7 +27,7 @@ import {
   PlusSignIcon,
   Shield01Icon,
   SquareLock02Icon,
-} from "@hugeicons/core-free-icons"
+} from "@/components/ws-icons/hugeicons"
 
 import {
   ResponsiveModal,

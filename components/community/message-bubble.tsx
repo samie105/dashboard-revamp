@@ -1,6 +1,6 @@
 "use client"
 
-import { HugeiconsIcon } from "@hugeicons/react"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
 import {
   File01Icon,
   PlayIcon,
@@ -12,7 +12,7 @@ import {
   ArrowRight01Icon,
   Image02Icon,
   Download04Icon,
-} from "@hugeicons/core-free-icons"
+} from "@/components/ws-icons/hugeicons"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { cn, avatarUrl } from "@/lib/utils"
 import { useState, useRef, useEffect, useCallback } from "react"

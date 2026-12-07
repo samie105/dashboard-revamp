@@ -13,7 +13,7 @@
 
 import * as React from "react"
 import { motion } from "motion/react"
-import { PauseIcon } from "@hugeicons/core-free-icons"
+import { PauseIcon } from "@/components/ws-icons/hugeicons"
 
 import { cn } from "@/lib/utils"
 import { TokenArt } from "@/components/launchpad-unauth/token-art"

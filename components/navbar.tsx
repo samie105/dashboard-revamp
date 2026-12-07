@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import Link from "next/link"
-import { HugeiconsIcon } from "@hugeicons/react"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
 import {
   Search01Icon as Search,
   UserIcon as User,
@@ -11,7 +11,7 @@ import {
   ArrowRight01Icon as ArrowRight,
   ArrowDownLeft01Icon as ArrowDownLeft,
   Wallet01Icon,
-} from "@hugeicons/core-free-icons"
+} from "@/components/ws-icons/hugeicons"
 
 import {
   Popover,

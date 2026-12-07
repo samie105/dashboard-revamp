@@ -9,7 +9,7 @@
  */
 
 import * as React from "react"
-import { BankIcon } from "@hugeicons/core-free-icons"
+import { BankIcon } from "@/components/ws-icons/hugeicons"
 
 import { cn } from "@/lib/utils"
 import { CoinAvatar } from "@/components/ui/coin-avatar"

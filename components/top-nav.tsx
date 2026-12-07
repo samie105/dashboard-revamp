@@ -1,7 +1,7 @@
 "use client"
 
 import { cn } from "@/lib/utils"
-import { HugeiconsIcon } from "@hugeicons/react"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
 import {
   Activity01Icon,
   Exchange01Icon,
@@ -10,7 +10,7 @@ import {
   Link01Icon,
   Copy01Icon,
   BarChartIcon,
-} from "@hugeicons/core-free-icons"
+} from "@/components/ws-icons/hugeicons"
 import {
   NavigationMenu,
   NavigationMenuContent,

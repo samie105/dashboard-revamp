@@ -3,7 +3,7 @@
 import * as React from "react"
 import Link from "next/link"
 
-import { ArrowRight01Icon } from "@hugeicons/core-free-icons"
+import { ArrowRight01Icon } from "@/components/ws-icons/hugeicons"
 import { MoreLink, Panel, PanelTitle } from "@/components/dashboard/redesign/ui"
 import { useLedgerRecords } from "@/hooks/useLedgerRecords"
 import { useSpotRegistry } from "@/hooks/useSpotRegistry"

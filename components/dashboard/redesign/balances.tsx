@@ -10,7 +10,7 @@
 
 import * as React from "react"
 import { motion } from "motion/react"
-import { Clock01Icon, Invoice03Icon, LeftToRightListBulletIcon, Wallet02Icon } from "@hugeicons/core-free-icons"
+import { Clock01Icon, Invoice03Icon, LeftToRightListBulletIcon, Wallet02Icon } from "@/components/ws-icons/hugeicons"
 import { cn } from "@/lib/utils"
 import { formatUSD } from "@/components/dashboard/redesign/format"
 import { useDashboardData } from "@/components/dashboard/redesign/data"

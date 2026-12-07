@@ -28,13 +28,13 @@
  */
 
 import * as React from "react"
-import { HugeiconsIcon } from "@hugeicons/react"
+import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
 import {
   ArrowRight01Icon,
   DollarCircleIcon,
   QrCodeIcon,
   SentIcon,
-} from "@hugeicons/core-free-icons"
+} from "@/components/ws-icons/hugeicons"
 
 import { cn } from "@/lib/utils"
 import { FlowHeader } from "@/components/ui/flow"

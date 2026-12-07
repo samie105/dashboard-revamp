@@ -55,7 +55,7 @@ import {
   UserIcon,
   UserSwitchIcon,
   Wallet02Icon,
-} from "@hugeicons/core-free-icons"
+} from "@/components/ws-icons/hugeicons"
 import { cn } from "@/lib/utils"
 import { PREVIEW_ROUTES, walletHref } from "@/components/preview/routes"
 import { searchPlatform, type PlatformSearchItem } from "@/lib/platform-search"
