@@ -66,15 +66,15 @@ import {
   UserSwitchIcon,
   Wallet02Icon,
 } from "@hugeicons/core-free-icons"
+import { GridIcon } from "@worldstreet/icons"
 import { useVividOptional } from "@worldstreet/vivid-voice"
 
 import { useAuth } from "@/components/auth-provider"
-import { PlatformSwitcher } from "@/ws/platform-switcher"
+import { PlatformSwitcher, PlatformSwitcherPanel } from "@/ws/nav/platform-switcher"
 import { useDisplayName } from "@/hooks/useDisplayName"
 import { ModernReceiveModal } from "@/components/crypto/ModernReceiveModal"
 import { SendModal } from "@/components/crypto/SendModal"
 import { NavbarActions } from "@/components/navbar-actions"
-import { dashDisplay, dashSans } from "@/components/redesign/fonts"
 import { useBalancePrivacy } from "@/hooks/useBalancePrivacy"
 import { usePortfolioTotal } from "@/hooks/usePortfolioTotal"
 import { getPrices } from "@/lib/actions"
@@ -90,9 +90,26 @@ function Icon({ icon, className, strokeWidth = 1.7 }: { icon: IconSvg; className
 /** The same spring the preview uses for every sliding indicator. */
 const SLIDE = { type: "spring", stiffness: 520, damping: 42, mass: 0.9 } as const
 
-/** The redesign's type, scoped to the chrome (the pages keep their own). */
-const CHROME_FONTS = cn("dash-scope ws-icon-mono", dashSans.variable, dashDisplay.variable)
-const CHROME_FONT_STYLE = { "--font-display": "var(--font-dash-display)" } as React.CSSProperties
+/** Hugeicons in the chrome stay one colour (app/globals.css). The type is the design system's, from <html>. */
+const CHROME_FONTS = "ws-icon-mono"
+
+/** The design system's licence asks for a visible credit (Joshua Miller). */
+function DsCredit({ className }: { className?: string }) {
+  return (
+    <p className={cn("text-[12px] leading-[1.5] text-muted-foreground", className)}>
+      Built with the{" "}
+      <a
+        href="https://worldstreet-ds.vercel.app"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="underline underline-offset-2 transition-colors hover:text-foreground"
+      >
+        WorldStreet design system
+      </a>{" "}
+      by Joshua Miller
+    </p>
+  )
+}
 
 const VERIFICATION_URL = "https://www.worldstreetgold.com/verification"
 
@@ -293,7 +310,7 @@ function MenuPanel({ align, className, children }: { align: "left" | "right"; cl
       exit={{ opacity: 0, y: 4, scale: 0.98 }}
       transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
       className={cn(
-        "absolute top-[calc(100%+8px)] z-50 origin-top rounded-2xl border border-foreground/[0.08] bg-popover/95 p-1.5 text-popover-foreground shadow-[0_24px_60px_-12px_rgb(0_0_0/0.45)] backdrop-blur-xl dark:shadow-[0_24px_60px_-12px_rgb(0_0_0/0.8)]",
+        "liquid-glass absolute top-[calc(100%+8px)] z-50 origin-top rounded-[20px] p-1.5 text-popover-foreground",
         align === "right" ? "right-0 origin-top-right" : "left-0 origin-top-left",
         className,
       )}
@@ -492,10 +509,13 @@ function AccountMenu() {
   const { hidden } = useBalancePrivacy()
   const { total, loading } = useCryptoTotal()
   const name = useDisplayName()
+  const [switchOpen, setSwitchOpen] = React.useState(false)
+  const buttonRef = React.useRef<HTMLButtonElement>(null)
 
   return (
     <div {...wrapProps} className="relative">
       <button
+        ref={buttonRef}
         type="button"
         aria-label="Account menu"
         aria-expanded={open}
@@ -537,6 +557,20 @@ function AccountMenu() {
                 <Icon icon={ArrowRight01Icon} className="size-4 text-muted-foreground" />
               </Link>
             )}
+
+            {/* The rest of WorldStreet, in the same panel as the rail's title (Owen, 7 Dec 2026). */}
+            <button
+              type="button"
+              role="menuitem"
+              onClick={() => {
+                setOpen(false)
+                setSwitchOpen(true)
+              }}
+              className="group flex h-10 w-full items-center gap-3 rounded-xl px-2.5 text-[13.5px] font-medium text-foreground/85 transition-colors hover:bg-foreground/[0.045] hover:text-foreground"
+            >
+              <GridIcon tone="current" className="size-[17px] text-muted-foreground transition-colors group-hover:text-primary" />
+              <span className="flex-1 text-left">Switch platform</span>
+            </button>
 
             {ACCOUNT_LINKS.map((l) => {
               const ext = isExternal(l.href)
@@ -589,9 +623,11 @@ function AccountMenu() {
               <Icon icon={Logout01Icon} className="size-[17px]" />
               Sign out
             </button>
+            <DsCredit className="px-2.5 pb-1 pt-2" />
           </MenuPanel>
         )}
       </AnimatePresence>
+      <PlatformSwitcherPanel open={switchOpen} onOpenChange={setSwitchOpen} anchor={buttonRef} current="crypto" homeHref="/" />
     </div>
   )
 }
@@ -604,7 +640,10 @@ function TopBar({ onMenu, onDeposit }: { onMenu: () => void; onDeposit: () => vo
   const activeMenu = TOP_NAV.find((i) => i.menu?.some((e) => e.href && isActiveRoute(pathname, e.href)))?.name
 
   return (
-    <header className={cn("ds-topbar relative z-40 flex h-[64px] shrink-0 items-center gap-2 px-3 sm:gap-3 sm:px-4 md:h-[72px] md:px-6", CHROME_FONTS)} style={CHROME_FONT_STYLE}>
+    <header className={cn("relative z-40 flex h-[64px] shrink-0 items-center gap-2 px-3 sm:gap-3 sm:px-4 md:h-[72px] md:px-6", CHROME_FONTS)}>
+      {/* Liquid glass (Joshua Miller's WorldStreet DS) on its own layer: glass on the header itself would stop the
+          menus inside it from being glass too. */}
+      <div aria-hidden className="liquid-glass pointer-events-none absolute inset-0 -z-10" />
       <button
         type="button"
         onClick={onMenu}
@@ -614,7 +653,9 @@ function TopBar({ onMenu, onDeposit }: { onMenu: () => void; onDeposit: () => vo
         <Icon icon={Menu01Icon} className="size-5" />
       </button>
 
-      <Link href="/" className="flex shrink-0 items-center gap-2.5 pr-1 sm:gap-3 sm:pr-2 xl:w-[224px]">
+      {/* No rail below 1024px: the bar carries the WorldStreet switcher (Crypto's logo and name). */}
+      <PlatformSwitcher current="crypto" variant="bar" className="lg:hidden" />
+      <Link href="/" className="hidden shrink-0 items-center gap-2.5 pr-1 sm:gap-3 sm:pr-2 lg:flex xl:w-[224px]">
         <Image src="/worldstreet-logo/WorldStreet1.png" alt="" width={36} height={20} className="h-[18px] w-auto sm:h-[20px]" priority />
         <span className="font-display text-[17px] font-semibold tracking-[-0.025em] text-foreground sm:text-[19px]">WorldStreet</span>
       </Link>
@@ -694,7 +735,7 @@ function TopBar({ onMenu, onDeposit }: { onMenu: () => void; onDeposit: () => vo
 /* ── Rail ─────────────────────────────────────────────────────────────── */
 
 const VIVID_DOT: Record<string, string> = {
-  connecting: "bg-yellow-400 animate-pulse",
+  connecting: "bg-warning-solid animate-pulse",
   ready: "bg-emerald-400",
   listening: "bg-primary animate-pulse",
   processing: "bg-primary animate-pulse",
@@ -813,7 +854,8 @@ function Rail({ compact, onNavigate, onDialog }: { compact: boolean; onNavigate?
 
   return (
     <nav aria-label="Main" className={cn("flex flex-col pb-6", compact ? "gap-1 px-3" : "px-4")}>
-      <PlatformSwitcher current="crypto" collapsed={compact} side="right" className="mb-4" />
+      {/* The rail's title is the WorldStreet switcher, the Academy's arrangement for every platform (Owen, 7 Dec 2026). */}
+      <PlatformSwitcher current="crypto" variant="rail" collapsed={compact} className="mb-4" />
       {RAIL.map((group, gi) => (
         <div key={gi} className={cn(gi > 0 && (compact ? "mt-3 border-t border-foreground/[0.06] pt-3" : "mt-5"), group.hideOnPhones && "max-md:hidden")}>
           {group.label && !compact && (
@@ -837,6 +879,7 @@ function Rail({ compact, onNavigate, onDialog }: { compact: boolean; onNavigate?
           </div>
         </div>
       ))}
+      {!compact && <DsCredit className="mt-8 px-3.5" />}
     </nav>
   )
 }
@@ -871,15 +914,17 @@ export function AppFrame({ children, onMainScroll }: { children: React.ReactNode
       <TopBar onMenu={() => setDrawer(true)} onDeposit={() => setDialog("receive")} />
 
       <div className="relative flex min-h-0 flex-1">
-        <aside className={cn("ds-rail slim-scroll hidden shrink-0 overflow-y-auto pt-5 lg:block lg:w-[84px]", !iconRail && "xl:w-[264px]", CHROME_FONTS)} style={CHROME_FONT_STYLE}>
-          <div className={iconRail ? undefined : "xl:hidden"}>
-            <Rail compact onDialog={setDialog} />
-          </div>
-          {!iconRail && (
-            <div className="hidden xl:block">
-              <Rail compact={false} onDialog={setDialog} />
+        <aside className={cn("liquid-glass m-3 mr-0 hidden shrink-0 flex-col overflow-hidden rounded-[28px] lg:flex lg:w-[84px]", !iconRail && "xl:w-[264px]", CHROME_FONTS)}>
+          <div className="ws-rail-fade slim-scroll min-h-0 flex-1 overflow-y-auto pt-5">
+            <div className={iconRail ? undefined : "xl:hidden"}>
+              <Rail compact onDialog={setDialog} />
             </div>
-          )}
+            {!iconRail && (
+              <div className="hidden xl:block">
+                <Rail compact={false} onDialog={setDialog} />
+              </div>
+            )}
+          </div>
         </aside>
 
         <div className="relative flex min-h-0 min-w-0 flex-1 flex-col">
@@ -910,8 +955,7 @@ export function AppFrame({ children, onMainScroll }: { children: React.ReactNode
               animate={{ x: 0 }}
               exit={{ x: "-100%" }}
               transition={{ type: "spring", stiffness: 420, damping: 40 }}
-              className={cn("slim-scroll fixed inset-y-0 left-0 z-[60] w-[288px] overflow-y-auto border-r border-foreground/[0.07] bg-background lg:hidden", CHROME_FONTS)}
-              style={CHROME_FONT_STYLE}
+              className={cn("liquid-glass slim-scroll fixed inset-y-2 left-2 z-[60] w-[288px] overflow-y-auto rounded-[28px] lg:hidden", CHROME_FONTS)}
             >
               <div className="flex h-[72px] items-center justify-between px-6">
                 <span className="flex items-center gap-3">

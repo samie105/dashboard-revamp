@@ -346,7 +346,7 @@ export function AppSidebar() {
 
   const VIVID_DOT: Record<string, string> = {
     idle: "",
-    connecting: "bg-yellow-400 animate-pulse",
+    connecting: "bg-warning-solid animate-pulse",
     ready: "bg-emerald-400",
     listening: "bg-primary animate-pulse",
     processing: "bg-primary animate-pulse",

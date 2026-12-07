@@ -1,8 +1,6 @@
 import type { Metadata, Viewport } from "next"
-import { Geist_Mono, Poppins, Public_Sans } from "next/font/google"
 
 import "./globals.css"
-import "../ws/platform-switcher.css"
 
 // Same lockup and mark the other ecosystem apps declare (see
 // worldstreet-academy/app/layout.tsx) so the tab icon is identical everywhere.
@@ -30,7 +28,6 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 }
 import { ThemeProvider } from "@/components/theme-provider"
-import { cn } from "@/lib/utils";
 import { ProfileProvider } from "@/components/profile-provider"
 import { AuthProvider } from "@/components/auth-provider"
 import { AuthGate } from "@/components/auth-gate"
@@ -41,21 +38,8 @@ import { CryptoQueryProvider } from "@/components/crypto/query-provider"
 import { CryptoProvider } from "@/components/crypto/CryptoProvider"
 
 
-const publicSans = Public_Sans({subsets:['latin'],variable:'--font-sans'})
-
-// The display/brand voice — the mobile app's `fonts.display*` (Poppins).
-// Headlines and hero figures lead with it; body/labels stay Public Sans.
-// 300 is load-bearing: the design system's hero Balance is Poppins LIGHT —
-// without this weight the browser substitutes 600 and the figure turns bold.
-// 500 is load-bearing too: the dashboard total sits between the light hero
-// cut and Semibold, and without the real Medium the browser snaps 500 to one
-// of its neighbours or fakes it.
-const poppins = Poppins({ subsets: ["latin"], weight: ["300", "500", "600", "700", "800"], variable: "--font-display" })
-
-const fontMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-})
+// Fonts come from Joshua Miller's WorldStreet design system (worldstreet/styles, imported by globals.css):
+// Geist for the UI, Manrope for display figures and headlines, Geist Mono for numbers in code.
 
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { LayoutShell } from "@/components/layout-shell"
@@ -85,10 +69,13 @@ export default function RootLayout({
     <ConditionalClerkProvider publishableKey={clerkPublishableKey}>
       <html
         lang="en"
+        // The design system's Crypto brand (gold); the shared WorldStreet switcher reads it too.
+        data-platform="crypto"
         suppressHydrationWarning
-        className={cn("antialiased", fontMono.variable, "font-sans", publicSans.variable, poppins.variable)}
+        className="font-sans antialiased"
       >
-        <body>
+        {/* ws-canvas: the faint brand wash the liquid glass floats over (ws/nav/nav.css). */}
+        <body className="ws-canvas">
           <LocalClerkConfigurationNotice />
           <ThemeProvider>
             <CryptoQueryProvider>

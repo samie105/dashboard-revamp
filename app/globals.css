@@ -1,6 +1,13 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+/* Joshua Miller's WorldStreet design system (adopted 7 Dec 2026): tokens, type, motion, fonts, liquid glass and the
+   shadcn names (--background, --primary …) the components use. worldstreet/ is synced from the @worldstreet
+   registry (`npx shadcn@latest add @worldstreet/foundation --overwrite`; never edit it here, never run its
+   setup.mjs on this file). Crypto's brand comes from data-platform="crypto" on <html> (app/layout.tsx). */
+@import "../worldstreet/styles/index.css";
+/* The WorldStreet navigation kit (the Academy's switcher and rail, for every platform): ws/nav/. */
+@import "../ws/nav/nav.css";
 
 /* Satoshi is the typeface for the public exchange preview. It is declared
    here so the preview does not depend on the app's older display
@@ -37,146 +44,33 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Colours come from the design system since 7 Dec 2026: it defines the shadcn names (--background, --card,
+   --primary, --sidebar …) for both themes. Only Crypto's own names are set here, pointed at the DS's. The
+   hand-tuned neutral ladder that lived here is in git history (before feat/wsds-nav). */
 :root {
-    /* ── Money direction (mobile System A: 700s on light — emerald-500 lands
-       ~2.4:1 on white, under the 4.5:1 floor; the 700s keep the same colour
-       language while staying legible on paper). Chip tints are a 10% wash. */
-    --credit: #047857;
-    --credit-chip: rgba(4, 120, 87, 0.10);
-    --debit: #B91C1C;
-    --debit-chip: rgba(185, 28, 28, 0.10);
-    --convert-chip: rgba(161, 98, 7, 0.10);
-    /* Caution — slippage, wrong-network, expiry. A THIRD meaning, distinct
-       from brand gold and from direction, so it gets its own token rather
-       than a raw amber sprinkled through the flow screens. */
-    --warning: #B45309;
-    --warning-chip: rgba(180, 83, 9, 0.10);
+    /* Money direction and caution: the DS's gain, loss and warning. Chips are their subtle backgrounds. */
+    --credit: var(--ws-gain-text);
+    --credit-chip: var(--ws-gain-bg-subtle);
+    --debit: var(--ws-loss-text);
+    --debit-chip: var(--ws-loss-bg-subtle);
+    --convert-chip: var(--ws-brand-bg-subtle);
+    --warning: var(--ws-warning-text);
+    --warning-chip: var(--ws-warning-bg-subtle);
     /* Panels that sit UNDER a primary one. */
-    --surface-sunken: oklch(0.975 0.002 49.3);
-    /* Eyebrows / tertiary text — the light-mode counterpart of the hub's
-       `ink-subtle`. Defined in BOTH themes or `text-subtle` resolves to
-       nothing on light. */
-    --subtle: oklch(0.553 0.013 58.1);
-
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.147 0.004 49.3);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.147 0.004 49.3);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.147 0.004 49.3);
-    --primary: oklch(0.852 0.199 91.936);
-    --primary-foreground: oklch(0.147 0.004 49.3);
-    --secondary: oklch(0.967 0.001 286.375);
-    --secondary-foreground: oklch(0.21 0.006 285.885);
-    --muted: oklch(0.96 0.002 17.2);
-    --muted-foreground: oklch(0.547 0.021 43.1);
-    --accent: oklch(0.96 0.002 17.2);
-    --accent-foreground: oklch(0.214 0.009 43.1);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0.005 34.3);
-    --input: oklch(0.922 0.005 34.3);
-    --ring: oklch(0.714 0.014 41.2);
-    --chart-1: oklch(0.905 0.182 98.111);
-    --chart-2: oklch(0.795 0.184 86.047);
-    --chart-3: oklch(0.681 0.162 75.834);
-    --chart-4: oklch(0.554 0.135 66.442);
-    --chart-5: oklch(0.476 0.114 61.907);
+    --surface-sunken: var(--ws-bg-subtle);
+    /* Eyebrows / tertiary text. */
+    --subtle: var(--ws-text-muted);
+    /* Crisp corners: an exchange panel is a hard-edged rectangle (the radius scale in @theme derives from it). */
     --radius: 0.25rem;
-    --sidebar: oklch(0.986 0.002 67.8);
-    --sidebar-foreground: oklch(0.147 0.004 49.3);
-    --sidebar-primary: oklch(0.681 0.162 75.834);
-    --sidebar-primary-foreground: oklch(0.987 0.026 102.212);
-    --sidebar-accent: oklch(0.96 0.002 17.2);
-    --sidebar-accent-foreground: oklch(0.214 0.009 43.1);
-    --sidebar-border: oklch(0.922 0.005 34.3);
-    --sidebar-ring: oklch(0.714 0.014 41.2);
-    /* Atmosphere for the floating rail — a warm bloom at its crown, and the
-       bleed that carries it into the page on desktop. Ambient only: it never
-       sits behind text, so it stays well under the contrast floor. */
-    --sidebar-glow: rgba(234, 179, 8, 0.13);
-    --sidebar-bleed: rgba(234, 179, 8, 0.05);
-}
-
-/* ── Dark theme — the Worldstreet stone ladder.
-   These are the values the hub's cards use (its `@theme` canvas/elev/elev-2
-   tokens, NOT its shadcn --card, which nothing renders) and the same ones the
-   mobile app's theme.ts ships. Warm stone, in order:
-     #0C0A09 canvas → #141110 sunken → #1C1917 card → #292524 raised */
-.dark {
-    /* Money direction (Tailwind 500s — picked to glow on near-black).
-       Chip tints at 14% so they read on these surfaces. */
-    --credit: #10B981;
-    --credit-chip: rgba(16, 185, 129, 0.14);
-    --debit: #EF4444;
-    --debit-chip: rgba(239, 68, 68, 0.14);
-    --convert-chip: rgba(234, 179, 8, 0.14);
-    --warning: #F59E0B;
-    --warning-chip: rgba(245, 158, 11, 0.14);
-    /* Dark went NEUTRAL on 2026-08-23 (owner call: "dark and yellow, not
-       brown"). The warm stone ladder (#0C0A09/#1C1917/#292524) tinted every
-       surface brown, and the clear glass amplified it to amber. Same
-       lightness steps, zinc register — the gold now reads as yellow on
-       black instead of baking into the surfaces. */
-    /* ── The grey ramp is NEUTRAL ────────────────────────────────────────
-       Every surface below was a Tailwind ZINC step, and zinc is blue-leaning
-       by construction: #18181B is rgb(24, 24, 27), #27272A is rgb(39, 39, 42)
-       — blue ahead of red and green by 3 at every step, and by 9 in the text
-       greys. One step alone reads as neutral; a whole page of them under warm
-       gold reads as cold blue-grey, which is what the markets table looked
-       like.
-
-       Each value below is the nearest TRUE grey by relative luminance, so the
-       depth of every surface is unchanged (four decimal places in every case)
-       and only the cast is gone. Fixing it here rather than per-component is
-       the point: these tokens are referenced from well over a hundred files.
-
-       If a warmer or cooler register is ever wanted, change it HERE and the
-       whole app moves together. */
-
-    /* Panels that sit UNDER a primary one (the transactions sheet). */
-    --surface-sunken: #101010;
-
-    --background: #090909;                /* canvas — true near-black */
-    --foreground: oklch(0.985 0 0);
-    --card: #181818;                      /* surface */
-    --card-foreground: oklch(0.985 0 0);
-    --popover: #181818;
-    --popover-foreground: oklch(0.985 0 0);
-    /* The brighter yellow the light theme already uses — on near-black it
-       glows instead of smouldering. */
-    --primary: oklch(0.852 0.199 91.936);
-    --primary-foreground: oklch(0.147 0.004 49.3);
-    --secondary: #272727;
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: #272727;
-    --muted-foreground: #A2A2A2;          /* neutral ink-muted */
-    --subtle: #727272;                    /* neutral ink-subtle — eyebrows */
-    --accent: #272727;                    /* raised */
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.552 0.016 285.938);
-    --chart-1: oklch(0.905 0.182 98.111);
-    --chart-2: oklch(0.795 0.184 86.047);
-    --chart-3: oklch(0.681 0.162 75.834);
-    --chart-4: oklch(0.554 0.135 66.442);
-    --chart-5: oklch(0.476 0.114 61.907);
-    --sidebar: #101010;
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.852 0.199 91.936);
-    --sidebar-primary-foreground: oklch(0.147 0.004 49.3);
-    --sidebar-accent: #272727;
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.552 0.016 285.938);
-    --sidebar-glow: rgba(250, 204, 21, 0.10);
-    --sidebar-bleed: rgba(250, 204, 21, 0.045);
+    /* Atmosphere for the floating rail: a brand bloom at its crown and its bleed into the page. */
+    --sidebar-glow: color-mix(in srgb, var(--ws-brand-solid) 12%, transparent);
+    --sidebar-bleed: color-mix(in srgb, var(--ws-brand-solid) 5%, transparent);
+    /* @worldstreet/icons' duotone gradient: Crypto gold. */
+    --ws-icon-from: var(--color-gold-400);
+    --ws-icon-to: var(--color-gold-600);
 }
 
 @theme inline {
-    --font-sans: var(--font-sans);
-    --font-display: var(--font-display);
     --color-credit: var(--credit);
     --color-credit-chip: var(--credit-chip);
     --color-debit: var(--debit);
@@ -228,6 +122,58 @@
     --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* The DS replaces Tailwind's default scales with its own (text-14, shadow-raised …). Crypto keeps its density:
+   the defaults it uses come back here, after the DS. Tailwind v4's own values. */
+@theme {
+    --text-xs: 0.75rem;
+    --text-xs--line-height: calc(1 / 0.75);
+    --text-sm: 0.875rem;
+    --text-sm--line-height: calc(1.25 / 0.875);
+    --text-base: 1rem;
+    --text-base--line-height: calc(1.5 / 1);
+    --text-lg: 1.125rem;
+    --text-lg--line-height: calc(1.75 / 1.125);
+    --text-xl: 1.25rem;
+    --text-xl--line-height: calc(1.75 / 1.25);
+    --text-2xl: 1.5rem;
+    --text-2xl--line-height: calc(2 / 1.5);
+    --text-3xl: 1.875rem;
+    --text-3xl--line-height: calc(2.25 / 1.875);
+    --text-4xl: 2.25rem;
+    --text-4xl--line-height: calc(2.5 / 2.25);
+    --text-5xl: 3rem;
+    --text-5xl--line-height: 1;
+    --text-6xl: 3.75rem;
+    --text-6xl--line-height: 1;
+    --text-7xl: 4.5rem;
+    --text-7xl--line-height: 1;
+    --font-weight-thin: 100;
+    --font-weight-extralight: 200;
+    --font-weight-bold: 700;
+    --font-weight-extrabold: 800;
+    --font-weight-black: 900;
+    --leading-tight: 1.25;
+    --leading-snug: 1.375;
+    --leading-normal: 1.5;
+    --leading-relaxed: 1.625;
+    --leading-loose: 2;
+    --tracking-tighter: -0.05em;
+    --tracking-tight: -0.025em;
+    --tracking-normal: 0em;
+    --tracking-wide: 0.025em;
+    --tracking-wider: 0.05em;
+    --tracking-widest: 0.1em;
+    --shadow-2xs: 0 1px rgb(0 0 0 / 0.05);
+    --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+    --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+    --ease-in: cubic-bezier(0.4, 0, 1, 1);
+    --ease-out: cubic-bezier(0, 0, 0.2, 1);
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -258,8 +204,9 @@
   border-color: transparent;
 }
 
-/* Global two-tone icon treatment: inner paths get primary accent */
-svg[viewBox="0 0 24 24"] > path:not(:first-child) {
+/* Global two-tone icon treatment: inner paths get primary accent. Hugeicons only: the design system's icons
+   (focusable="false") draw their own duotone, and a stroke on their fill path would outline it. */
+svg[viewBox="0 0 24 24"]:not([focusable]) > path:not(:first-child) {
   stroke: var(--color-primary);
 }
 
@@ -269,11 +216,11 @@ svg[viewBox="0 0 24 24"] > path:not(:first-child) {
    whole glyph takes the button's own foreground.
 
    Deliberately specific enough to win: `.bg-primary` + the base selector is
-   (0,3,2) against (0,2,2), and both are un-layered author CSS — a Tailwind
+   (0,4,2) against (0,3,2), and both are un-layered author CSS — a Tailwind
    utility could not have done this from the call site, because layered
    utilities lose to un-layered rules here whatever their specificity (the
    trap this file has been bitten by before). */
-.bg-primary svg[viewBox="0 0 24 24"] > path:not(:first-child) {
+.bg-primary svg[viewBox="0 0 24 24"]:not([focusable]) > path:not(:first-child) {
   stroke: currentColor;
 }
 
@@ -287,14 +234,14 @@ svg[viewBox="0 0 24 24"] > path:not(:first-child) {
    a quiet label is also gold as decoration, which the system reserves for
    brand, primary action and active state.
 
-   Same shape and the same reason as the `.bg-primary` rule above: (0,3,2)
-   beats (0,2,2), and it has to live here rather than at the call site because
+   Same shape and the same reason as the `.bg-primary` rule above: (0,4,2)
+   beats (0,3,2), and it has to live here rather than at the call site because
    layered Tailwind utilities lose to un-layered author CSS whatever their
    specificity. `[&_path]:stroke-current` from a className looks like it should
    work and silently does not.
 
    Put it on the ELEMENT WRAPPING the icon (button, span), not the icon. */
-.ws-icon-mono svg[viewBox="0 0 24 24"] > path:not(:first-child) {
+.ws-icon-mono svg[viewBox="0 0 24 24"]:not([focusable]) > path:not(:first-child) {
   stroke: currentColor;
 }
 
@@ -1570,8 +1517,8 @@ input[type="range"]::-moz-range-track {
    Dark keeps the preview's top-lit bevel and gold bloom; light trades the
    bevel for a soft drop so the same panel reads on a white canvas. */
 .dash-scope {
-  font-family: var(--font-dash-sans), var(--font-sans), system-ui, sans-serif;
-  font-feature-settings: "ss01", "cv11";
+  /* The design system's type (Geist), as everywhere else since 7 Dec 2026. */
+  font-family: var(--font-sans), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 .dash-scope .tabular-nums { font-variant-numeric: tabular-nums; }
@@ -3834,8 +3781,10 @@ tr:hover > .ds-cell { background: color-mix(in oklab, var(--foreground) 2.5%, tr
 
 /* 1 · Shape. Pills become rectangles; circles (avatars, dots, icon discs,
    anything sized with a size class or an equal height and width) stay round. A pill is a
-   rounded-full element that carries horizontal padding. */
-.rounded-full:is([class*="px-"], [class*="pl-"], [class*="pr-"]):not([class*="size-"]):not(img):not(svg) {
+   rounded-full element that carries horizontal padding.
+   The liquid-glass chrome (the rail, the top bar, menus and the WorldStreet switcher, Owen 7 Dec 2026: "add more
+   of the glassmorphism") keeps the design system's shapes, so these two shape rules skip it. */
+.rounded-full:is([class*="px-"], [class*="pl-"], [class*="pr-"]):not([class*="size-"]):not(img):not(svg):not(.liquid-glass *) {
   border-radius: var(--crisp-radius);
 }
 /* A highlight laid over a pill (the active nav item) takes the pill's new shape. */
@@ -3844,7 +3793,7 @@ tr:hover > .ds-cell { background: color-mix(in oklab, var(--foreground) 2.5%, tr
 }
 /* Arbitrary radii (rounded-[14px] and the like) collapse to the panel radius.
    [50%] circles are left alone. */
-[class*="rounded-["]:not([class*="rounded-[50%]"]):not([class*="rounded-[999"]) {
+[class*="rounded-["]:not([class*="rounded-[50%]"]):not([class*="rounded-[999"]):not(.liquid-glass):not(.liquid-glass *) {
   border-radius: var(--crisp-panel-radius);
 }
 
