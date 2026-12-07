@@ -1,19 +1,21 @@
 "use client"
-// VENDORED from worldstreet/_notes/ws-nav-kit (copy it into the app's ws/nav/). Change it there, then copy it again.
+// VENDORED from worldstreet/design-system by scripts/vendor.mjs. Don't edit: change the design system and re-run it.
 /**
- * The WorldStreet platform switcher, the Academy's pattern for every platform (Owen, 7 Dec 2026), on Joshua
- * Miller's WorldStreet design system with its liquid glass:
+ * The WorldStreet platform switcher, the Academy's pattern for every platform (Owen, 7 Dec 2026), with the liquid
+ * glass of Joshua Miller's WorldStreet design system:
  *  - In a rail, the rail's TITLE is the switcher: the platform logo, its name and "Switch platform", up-down
  *    chevrons (`variant="rail"`). Without a rail, the top bar's logo + name + chevron opens it (`variant="bar"`).
  *  - The account (avatar) menu's "Switch platform" opens the same panel under the picture (<PlatformSwitcherPanel>).
  *  - The panel: recently visited first, "You're on <platform>" (its home), the other platforms, Ask Vivid.
- * Needs @base-ui/react, @worldstreet/icons, the DS foundation (tokens + liquid-glass) and ws/nav/nav.css.
+ *
+ * STANDALONE, so every dashboard can run it whether or not it is on the DS yet: React only (no icon library, no
+ * popover library, no Tailwind classes). The panel is a native `popover` (top layer, light dismiss, Escape), styled
+ * by ws/nav/nav.css, whose colours read the DS's --ws-* tokens and fall back to its own (with the platform's colour
+ * as the brand) where the DS isn't loaded. Reads ws/platform-switcher-data.ts and -logos.ts (vendor.mjs
+ * --only platform-data).
  */
 import * as React from "react"
-import { Popover } from "@base-ui/react/popover"
-import { ChevronDownIcon, ChevronsUpDownIcon, PlusIcon, SparkleIcon } from "@worldstreet/icons"
 
-import { cn } from "@/lib/utils"
 import {
   WS_PLATFORMS,
   WS_VIVID_URL,
@@ -27,27 +29,49 @@ import { WS_PLATFORM_LOGOS } from "../platform-switcher-logos"
 const TITLE = "Switch platform"
 /** Two rows of four before "All platforms". */
 const FIRST = 8
+const GAP = 10
+const EDGE = 8
 
-/** `--i` staggers the entrance (ws/nav/nav.css). */
+const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ")
+/** `--i` staggers the entrance (nav.css). */
 const stagger = (i: number) => ({ "--i": i }) as React.CSSProperties
+/** The platform's own colour: the brand wherever the DS isn't loaded. */
+const tint = (id: string) => {
+  const c = WS_PLATFORMS.find((p) => p.id === id)?.color
+  return c ? ({ "--wsn-platform": c } as React.CSSProperties) : undefined
+}
+const nameOf = (id: string, name?: string) => name ?? WS_PLATFORMS.find((p) => p.id === id)?.name ?? id
+
+const ICONS = {
+  "chevron-down": "M6 9l6 6 6-6",
+  "chevrons-up-down": "M7 15l5 5 5-5M7 9l5-5 5 5",
+  plus: "M12 5v14M5 12h14",
+}
+function Glyph({ name, className }: { name: keyof typeof ICONS; className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden className={cx("wsn-icon", className)}>
+      <path d={ICONS[name]} />
+    </svg>
+  )
+}
+function Sparkle() {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden className="wsn-icon">
+      <path d="M12 2c.7 5.3 4.7 9.3 10 10-5.3.7-9.3 4.7-10 10-.7-5.3-4.7-9.3-10-10 5.3-.7 9.3-4.7 10-10z" />
+    </svg>
+  )
+}
 
 /** A platform's logo on a soft tile: the shared logo set every WorldStreet switcher shows. */
 export function PlatformLogo({ id, size = 40, className }: { id: string; size?: number; className?: string }) {
   const src = WS_PLATFORM_LOGOS[id]
-  const p = WS_PLATFORMS.find((x) => x.id === id)
   return (
-    <span
-      className={cn(
-        "flex shrink-0 items-center justify-center rounded-[32%] bg-surface-elevated shadow-raised ring-1 ring-line-subtle",
-        className,
-      )}
-      style={{ width: size, height: size }}
-    >
+    <span className={cx("wsn-logo", className)} style={{ width: size, height: size }}>
       {src ? (
         // eslint-disable-next-line @next/next/no-img-element -- a data URI
-        <img src={src} alt="" className="object-contain" style={{ width: size * 0.6, height: size * 0.6 }} />
+        <img src={src} alt="" style={{ width: size * 0.6, height: size * 0.6 }} />
       ) : (
-        <span className="text-14 font-semibold text-fg">{p?.name[0] ?? "W"}</span>
+        <span className="wsn-logo-letter">{nameOf(id)[0] ?? "W"}</span>
       )}
     </span>
   )
@@ -56,25 +80,18 @@ export function PlatformLogo({ id, size = 40, className }: { id: string; size?: 
 function Tile({ platform: p, i }: { platform: WsPlatform; i: number }) {
   return (
     <li data-switch-row style={stagger(i)}>
-      <a
-        href={p.href}
-        onClick={() => writeRecent(p.id)}
-        style={p.color ? ({ "--p": p.color } as React.CSSProperties) : undefined}
-        className="group/tile flex flex-col items-center gap-1.5 rounded-[16px] px-0.5 pb-1.5 pt-1 outline-none focus-visible:ring-2 focus-visible:ring-ring"
-      >
-        <span data-switch-chip className="flex">
-          <span className="flex size-14 items-center justify-center rounded-full bg-surface-elevated/85 shadow-raised ring-1 ring-line-subtle transition-[translate,scale,background-color,box-shadow] duration-(--ws-duration-slow) ease-standard group-hover/tile:-translate-y-1 group-hover/tile:bg-[color-mix(in_oklab,var(--p,var(--color-brand-solid))_12%,var(--color-surface-elevated))] group-hover/tile:ring-[color-mix(in_oklab,var(--p,var(--color-brand-solid))_35%,transparent)] group-active/tile:scale-95 motion-reduce:transition-colors motion-reduce:group-hover/tile:translate-y-0">
+      <a href={p.href} onClick={() => writeRecent(p.id)} style={p.color ? ({ "--p": p.color } as React.CSSProperties) : undefined} className="wsn-tile">
+        <span data-switch-chip className="wsn-chip-wrap">
+          <span className="wsn-chip">
             {WS_PLATFORM_LOGOS[p.id] ? (
               // eslint-disable-next-line @next/next/no-img-element -- a data URI
-              <img src={WS_PLATFORM_LOGOS[p.id]} alt="" className="size-7 object-contain" />
+              <img src={WS_PLATFORM_LOGOS[p.id]} alt="" />
             ) : (
-              <span className="text-16 font-semibold text-fg">{p.name[0]}</span>
+              <span className="wsn-logo-letter">{p.name[0]}</span>
             )}
           </span>
         </span>
-        <span className="max-w-full truncate text-12 font-medium text-fg-muted transition-colors group-hover/tile:text-fg">
-          {p.name}
-        </span>
+        <span className="wsn-tile-name">{p.name}</span>
       </a>
     </li>
   )
@@ -82,11 +99,11 @@ function Tile({ platform: p, i }: { platform: WsPlatform; i: number }) {
 
 function Section({ label, i, children }: { label: string; i: number; children: React.ReactNode }) {
   return (
-    <section className="mt-3 first:mt-0">
-      <h3 data-switch-row style={stagger(i)} className="px-1 pb-1.5 text-12 font-medium text-fg-muted">
+    <section className="wsn-section">
+      <h3 data-switch-row style={stagger(i)} className="wsn-label">
         {label}
       </h3>
-      <ul className="grid grid-cols-4 gap-x-1 gap-y-0.5">{children}</ul>
+      <ul className="wsn-grid">{children}</ul>
     </section>
   )
 }
@@ -112,25 +129,17 @@ function SwitchPanel({ current, name, homeHref }: { current: string; name: strin
         </Section>
       )}
 
-      <a
-        href={homeHref}
-        data-switch-row
-        style={stagger(recent.length)}
-        className={cn(
-          "flex items-center gap-3 rounded-[18px] p-1.5 outline-none transition-colors hover:bg-fg/[0.05] focus-visible:ring-2 focus-visible:ring-ring",
-          recent.length > 0 && "mt-4",
-        )}
-      >
-        <span data-switch-chip className="flex">
+      <a href={homeHref} data-switch-row style={stagger(recent.length)} className={cx("wsn-here", recent.length > 0 && "wsn-here--gap")}>
+        <span data-switch-chip className="wsn-chip-wrap">
           <PlatformLogo id={current} size={44} />
         </span>
-        <span className="grid flex-1 leading-[1.25]">
-          <span className="text-12 text-fg-muted">You&apos;re on</span>
-          <span className="text-[17px] font-semibold text-fg" translate="no">
+        <span className="wsn-here-text">
+          <span className="wsn-muted">You&apos;re on</span>
+          <span className="wsn-here-name" translate="no">
             {name}
           </span>
         </span>
-        <span className="pr-2 text-12 font-medium text-fg-muted">Home</span>
+        <span className="wsn-here-home">Home</span>
       </a>
 
       <Section label="More from WorldStreet" i={base}>
@@ -140,34 +149,21 @@ function SwitchPanel({ current, name, homeHref }: { current: string; name: strin
       </Section>
 
       {others.length > FIRST && (
-        <button
-          type="button"
-          onClick={() => setAll((v) => !v)}
-          aria-expanded={all}
-          data-switch-row
-          style={stagger(end)}
-          className="mt-2 flex min-h-11 w-full items-center justify-between rounded-[14px] bg-fg/[0.05] px-3.5 text-[13px] font-medium text-fg-secondary outline-none transition-colors hover:bg-fg/[0.09] hover:text-fg focus-visible:ring-2 focus-visible:ring-ring"
-        >
+        <button type="button" onClick={() => setAll((v) => !v)} aria-expanded={all} data-switch-row style={stagger(end)} className="wsn-more">
           {all ? "Show fewer" : "All platforms"}
-          <ChevronDownIcon
-            tone="current"
-            className={cn("size-4 transition-[rotate] duration-(--ws-duration-standard)", all && "rotate-180")}
-          />
+          <Glyph name="chevron-down" className={cx("wsn-turn", all && "wsn-turned")} />
         </button>
       )}
 
-      <div data-switch-row style={stagger(end + 1)} className="mt-3 border-t border-line-subtle px-1 pt-3">
-        <div className="flex items-center gap-2.5">
-          <span className="flex size-9 items-center justify-center rounded-full bg-brand-solid text-brand-on-solid">
-            <SparkleIcon tone="current" className="size-[18px]" />
+      <div data-switch-row style={stagger(end + 1)} className="wsn-vivid">
+        <div className="wsn-vivid-head">
+          <span className="wsn-vivid-mark">
+            <Sparkle />
           </span>
-          <span className="text-[15px] font-semibold text-fg">Ask Vivid</span>
+          <span className="wsn-vivid-name">Ask Vivid</span>
         </div>
-        <a
-          href={WS_VIVID_URL}
-          className="mt-2.5 flex h-10 w-fit items-center gap-1.5 rounded-[12px] bg-fg/[0.05] px-3 text-[13px] font-semibold text-fg outline-none transition-colors hover:bg-fg/[0.09] focus-visible:ring-2 focus-visible:ring-ring"
-        >
-          <PlusIcon tone="current" className="size-4" />
+        <a href={WS_VIVID_URL} className="wsn-vivid-new">
+          <Glyph name="plus" />
           New chat
         </a>
       </div>
@@ -175,35 +171,86 @@ function SwitchPanel({ current, name, homeHref }: { current: string; name: strin
   )
 }
 
-/** The glass panel, under its trigger by default or under another element (the account picture). */
+/**
+ * The glass panel: a native popover placed under `anchor` (fixed, so it never scrolls away from it), `align`ed to
+ * its start or end and kept on screen. Renders its rows only while open.
+ * shortcut: always opens below the anchor (it lives in top bars and rail titles); flip above if one ever sits low.
+ */
 function SwitcherPopup({
   current,
   name,
   homeHref,
   anchor,
-  align = "start",
+  align,
+  popRef,
+  onOpenChange,
 }: {
   current: string
   name: string
   homeHref: string
-  anchor?: React.RefObject<HTMLElement | null>
-  align?: "start" | "end"
+  anchor: React.RefObject<HTMLElement | null>
+  align: "start" | "end"
+  popRef: React.RefObject<HTMLDivElement | null>
+  onOpenChange?: (open: boolean) => void
 }) {
+  const [open, setOpen] = React.useState(false)
+  const change = React.useRef(onOpenChange)
+  change.current = onOpenChange
+
+  React.useEffect(() => {
+    const pop = popRef.current
+    if (!pop) return
+    const place = () => {
+      const a = anchor.current?.getBoundingClientRect()
+      if (!a) return
+      const vw = document.documentElement.clientWidth
+      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16
+      const w = Math.min(22 * rem, vw - 2 * EDGE)
+      const left = Math.min(Math.max(align === "end" ? a.right - w : a.left, EDGE), vw - w - EDGE)
+      const top = a.bottom + GAP
+      pop.style.left = `${left}px`
+      pop.style.top = `${top}px`
+      pop.style.width = `${w}px`
+      pop.style.maxHeight = `${Math.max(window.innerHeight - top - EDGE, 200)}px`
+      pop.style.transformOrigin = `${align === "end" ? a.right - left : a.left - left + 24}px top`
+    }
+    const onBefore = (e: Event) => {
+      if ((e as Event & { newState?: string }).newState === "open") place()
+    }
+    const onToggle = (e: Event) => {
+      const isOpen = (e as Event & { newState?: string }).newState === "open"
+      setOpen(isOpen)
+      change.current?.(isOpen)
+      if (isOpen) {
+        window.addEventListener("resize", place)
+        window.addEventListener("scroll", place, true)
+      } else {
+        window.removeEventListener("resize", place)
+        window.removeEventListener("scroll", place, true)
+      }
+    }
+    pop.addEventListener("beforetoggle", onBefore)
+    pop.addEventListener("toggle", onToggle)
+    return () => {
+      pop.removeEventListener("beforetoggle", onBefore)
+      pop.removeEventListener("toggle", onToggle)
+      window.removeEventListener("resize", place)
+      window.removeEventListener("scroll", place, true)
+    }
+  }, [anchor, align, popRef])
+
   return (
-    <Popover.Portal>
-      <Popover.Positioner side="bottom" align={align} anchor={anchor} sideOffset={10} collisionPadding={8} className="z-50">
-        {/* Keyboard opens focus the first row; a click or tap leaves no focus ring on it. */}
-        <Popover.Popup
-          initialFocus={(type) => type === "keyboard"}
-          className="ws-switch-pop liquid-glass flex max-h-(--available-height) w-[min(22rem,calc(100vw-16px))] origin-(--transform-origin) flex-col rounded-[26px] p-3.5 text-fg outline-none"
-        >
-          <Popover.Title className="sr-only">{TITLE}</Popover.Title>
-          <div className="-mx-1 min-h-0 overflow-y-auto px-1">
-            <SwitchPanel current={current} name={name} homeHref={homeHref} />
-          </div>
-        </Popover.Popup>
-      </Popover.Positioner>
-    </Popover.Portal>
+    <div
+      ref={popRef}
+      {...{ popover: "auto" }}
+      role="dialog"
+      aria-label={TITLE}
+      style={tint(current)}
+      className="wsn wsn-glass wsn-pop"
+    >
+      {/* Scrolls when "All platforms" overflows, but never shows a bar (Owen's page note, 7 Dec 2026). */}
+      <div className="wsn-scroll">{open && <SwitchPanel current={current} name={name} homeHref={homeHref} />}</div>
+    </div>
   )
 }
 
@@ -231,61 +278,48 @@ export function PlatformSwitcher({
   collapsed?: boolean
   className?: string
 }) {
-  const label = name ?? WS_PLATFORMS.find((p) => p.id === current)?.name ?? current
+  const label = nameOf(current, name)
   const rail = variant === "rail"
+  const icon = rail && collapsed
+  const btn = React.useRef<HTMLButtonElement>(null)
+  const pop = React.useRef<HTMLDivElement>(null)
+  const [open, setOpen] = React.useState(false)
+  // The native invoker link: the button toggles the popover and is exempt from its light dismiss.
+  React.useEffect(() => {
+    if (btn.current && pop.current) (btn.current as HTMLButtonElement & { popoverTargetElement: Element | null }).popoverTargetElement = pop.current
+  }, [])
+
   return (
-    <Popover.Root>
-      <Popover.Trigger
-        render={
-          <button
-            type="button"
-            aria-label={`${label}, switch platforms`}
-            title="Switch platforms"
-            className={cn(
-              "group/bar flex shrink-0 items-center text-left outline-none transition-colors duration-(--ws-duration-fast) focus-visible:ring-2 focus-visible:ring-ring",
-              rail
-                ? "h-16 w-full gap-3 rounded-[20px] bg-fg/[0.05] pl-2.5 pr-3.5 hover:bg-fg/[0.08] data-[popup-open]:bg-fg/[0.08]"
-                : "h-11 gap-2 rounded-[14px] pl-1.5 pr-2 hover:bg-fg/[0.06] data-[popup-open]:bg-fg/[0.06]",
-              rail && collapsed && "mx-auto h-12 w-auto justify-center gap-0 bg-transparent px-1.5",
-              className,
-            )}
-          />
-        }
+    <>
+      <button
+        ref={btn}
+        type="button"
+        aria-label={`${label}, switch platforms`}
+        aria-haspopup="dialog"
+        title="Switch platforms"
+        data-open={open || undefined}
+        style={tint(current)}
+        className={cx("wsn wsn-trigger", rail ? "wsn-trigger--rail" : "wsn-trigger--bar", icon && "wsn-trigger--icon", className)}
       >
         <PlatformLogo id={current} size={rail ? 42 : 32} />
-        {!(rail && collapsed) && (
-          <span className={cn("flex min-w-0 flex-col text-left leading-[1.25]", rail && "flex-1 gap-0.5")}>
-            <span
-              className={cn("truncate font-semibold tracking-[-0.01em] text-fg", rail ? "text-[18px]" : "text-[17px]")}
-              translate="no"
-            >
+        {!icon && (
+          <span className="wsn-trigger-text">
+            <span className="wsn-trigger-name" translate="no">
               {label}
             </span>
-            {rail && (
-              <span className="truncate text-[13px] font-medium text-fg-muted transition-colors group-hover/bar:text-fg">
-                Switch platform
-              </span>
-            )}
+            {rail && <span className="wsn-trigger-sub">{TITLE}</span>}
           </span>
         )}
-        {!(rail && collapsed) &&
-          (rail ? (
-            <ChevronsUpDownIcon tone="current" className="size-4 shrink-0 text-fg-muted transition-colors group-hover/bar:text-fg" />
-          ) : (
-            <ChevronDownIcon
-              tone="current"
-              className="size-4 shrink-0 text-fg-muted transition-[rotate,color] duration-(--ws-duration-standard) group-hover/bar:text-fg group-data-[popup-open]/bar:rotate-180"
-            />
-          ))}
-      </Popover.Trigger>
-      <SwitcherPopup current={current} name={label} homeHref={homeHref} />
-    </Popover.Root>
+        {!icon && <Glyph name={rail ? "chevrons-up-down" : "chevron-down"} className={cx("wsn-trigger-chev", !rail && "wsn-turn")} />}
+      </button>
+      <SwitcherPopup current={current} name={label} homeHref={homeHref} anchor={btn} align="start" popRef={pop} onOpenChange={setOpen} />
+    </>
   )
 }
 
 /**
  * The same panel, opened from the account menu's "Switch platform" (Owen's page notes, 7 Dec 2026). No trigger of
- * its own: the menu item sets `open`, and it hangs under the account picture (`anchor`).
+ * its own: the menu item sets `open`, and it hangs under the account picture (`anchor`), aligned to its end.
  */
 export function PlatformSwitcherPanel({
   open,
@@ -302,10 +336,27 @@ export function PlatformSwitcherPanel({
   name?: string
   homeHref?: string
 }) {
-  const label = name ?? WS_PLATFORMS.find((p) => p.id === current)?.name ?? current
+  const pop = React.useRef<HTMLDivElement>(null)
+  React.useEffect(() => {
+    const p = pop.current
+    if (!p) return
+    // A menu that closes on select can still be tearing down, so open on the next frame.
+    if (open && !p.matches(":popover-open")) {
+      const id = requestAnimationFrame(() => p.isConnected && !p.matches(":popover-open") && p.showPopover())
+      return () => cancelAnimationFrame(id)
+    }
+    if (!open && p.matches(":popover-open")) p.hidePopover()
+  }, [open])
+
   return (
-    <Popover.Root open={open} onOpenChange={onOpenChange}>
-      <SwitcherPopup current={current} name={label} homeHref={homeHref} anchor={anchor} align="end" />
-    </Popover.Root>
+    <SwitcherPopup
+      current={current}
+      name={nameOf(current, name)}
+      homeHref={homeHref}
+      anchor={anchor}
+      align="end"
+      popRef={pop}
+      onOpenChange={(o) => o !== open && onOpenChange(o)}
+    />
   )
 }
