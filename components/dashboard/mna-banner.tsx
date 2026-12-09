@@ -134,7 +134,7 @@ export function MnaBanner() {
         <div className="min-w-0 flex-1">
           <p className="font-display text-[15.5px] font-bold leading-tight tracking-[-0.01em] sm:text-[17px]">
             Own a piece of{" "}
-            <span className="bg-gradient-to-r from-primary via-[#f5d97a] to-primary bg-clip-text text-transparent">
+            <span className="text-primary">
               Worldstreet
             </span>
           </p>

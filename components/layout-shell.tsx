@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { usePathname } from "next/navigation"
+import { MotionConfig } from "motion/react"
 import { AppFrame } from "@/components/chrome/frame"
 import { isRedesignPath } from "@/components/preview/routes"
 import { MobileBottomNav } from "@/components/mobile-bottom-nav"
@@ -21,7 +22,17 @@ const AUTH_ROUTES = ["/login", "/register"]
  *  rail, top bar, money actions, bottom bar or wallet announcements. */
 const ADMIN_ROUTES = ["/admin"]
 
+/** Every motion/react animation in the app follows the visitor's reduced-motion setting (transforms drop out,
+ *  opacity fades stay). */
 export function LayoutShell({ children }: { children: React.ReactNode }) {
+  return (
+    <MotionConfig reducedMotion="user">
+      <Shell>{children}</Shell>
+    </MotionConfig>
+  )
+}
+
+function Shell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
   const isAuthRoute = AUTH_ROUTES.some((route) => pathname === route || pathname.startsWith(`${route}/`))
   const isAdminRoute = ADMIN_ROUTES.some((route) => pathname === route || pathname.startsWith(`${route}/`))

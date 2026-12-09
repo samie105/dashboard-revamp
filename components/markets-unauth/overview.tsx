@@ -155,7 +155,7 @@ export function MarketStats() {
               transition={{ duration: 0.8, delay: 0.2 + i * 0.05, ease: EASE }}
               className={cn(
                 "h-full flex-1 origin-bottom rounded-[4px]",
-                i === VOLUME_DAYS.length - 1 ? "bg-gradient-to-t from-primary/70 to-primary shadow-[0_0_12px_rgb(250_204_21/0.35)]" : "bg-white/[0.09]",
+                i === VOLUME_DAYS.length - 1 ? "bg-primary shadow-[0_0_12px_rgb(250_204_21/0.35)]" : "bg-white/[0.09]",
               )}
             />
           ))}

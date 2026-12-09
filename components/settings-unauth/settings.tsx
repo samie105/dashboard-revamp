@@ -45,6 +45,7 @@ import {
 } from "@/components/ws-icons/hugeicons"
 import { cn } from "@/lib/utils"
 import { PREVIEW_ROUTES } from "@/components/preview/routes"
+import { PlatformDots } from "@/components/platform-dots"
 import { resetSettings, updateSettings, useSettings, type Channel, type NotifyKey, type Settings } from "@/components/settings-unauth/settings-store"
 import { Icon, Panel, PanelTitle, SLIDE, ViewSelect, type IconSvg } from "@/components/redesign/ui"
 
@@ -797,11 +798,12 @@ export function SettingsHeader() {
         <span className="hidden rounded-full border border-white/[0.08] bg-white/[0.03] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-muted-foreground/80 sm:inline">Demo</span>
       </div>
       <span className="ml-auto hidden text-[12.5px] text-muted-foreground md:block">Changes save in this browser only</span>
+      <PlatformDots current="crypto" homeHref={PREVIEW_ROUTES.dashboard} className="ml-auto text-foreground md:ml-3" />
       <button
         type="button"
         onClick={close}
         aria-label="Close settings"
-        className="ml-auto flex size-10 items-center justify-center rounded-full border border-white/[0.08] text-muted-foreground transition-colors hover:border-white/[0.18] hover:text-foreground md:ml-3"
+        className="ml-1 flex size-10 items-center justify-center rounded-full border border-white/[0.08] text-muted-foreground transition-colors hover:border-white/[0.18] hover:text-foreground"
       >
         <Icon icon={Cancel01Icon} className="size-5" />
       </button>

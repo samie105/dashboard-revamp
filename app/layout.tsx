@@ -2,19 +2,25 @@ import type { Metadata, Viewport } from "next"
 
 import "./globals.css"
 
-// Same lockup and mark the other ecosystem apps declare (see
-// worldstreet-academy/app/layout.tsx) so the tab icon is identical everywhere.
+// Crypto's own name, mark and production host (8 Dec 2026 staging pass). The OG image is app/opengraph-image.tsx.
+const DESCRIPTION =
+  "Trade, swap, and manage multi-chain crypto, cash, and your WorldStreet portfolio in one dashboard."
 export const metadata: Metadata = {
+  metadataBase: new URL("https://crypto.worldstreetgold.com"),
   title: {
-    default: "WorldStreet",
-    template: "%s | WorldStreet",
+    default: "Crypto | WorldStreet",
+    template: "%s | WorldStreet Crypto",
   },
-  description:
-    "Trade, swap, and manage multi-chain crypto, cash, and your Worldstreet portfolio in one dashboard.",
-  icons: {
-    icon: "/worldstreet-logo/WorldStreet1.png",
-    apple: "/worldstreet-logo/WorldStreet1.png",
+  description: DESCRIPTION,
+  applicationName: "WorldStreet Crypto",
+  openGraph: {
+    type: "website",
+    siteName: "WorldStreet",
+    title: "Crypto | WorldStreet",
+    description: DESCRIPTION,
   },
+  twitter: { card: "summary_large_image", title: "Crypto | WorldStreet", description: DESCRIPTION },
+  icons: { icon: "/crypto-logo.svg" },
 }
 
 // Pinch-zoom stays ENABLED. Locking it (maximumScale 1 / userScalable false)

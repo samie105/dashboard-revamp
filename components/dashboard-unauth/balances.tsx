@@ -38,7 +38,7 @@ function Meter({ share, tone, delay }: { share: number; tone: "gold" | "muted"; 
           transition={{ duration: 1.1, delay, ease: [0.22, 1, 0.36, 1] }}
           className={cn(
             "absolute inset-0 origin-left rounded-full",
-            tone === "gold" ? "bg-gradient-to-r from-primary/70 to-primary shadow-[0_0_10px_var(--primary)]" : "bg-white/30",
+            tone === "gold" ? "bg-primary shadow-[0_0_10px_var(--primary)]" : "bg-white/30",
           )}
         />
       </span>

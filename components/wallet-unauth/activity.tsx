@@ -188,7 +188,7 @@ export function SecurityLimits() {
             initial={{ scaleX: 0 }}
             animate={{ scaleX: used }}
             transition={{ duration: 1, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute inset-0 origin-left rounded-full bg-gradient-to-r from-primary/70 to-primary"
+            className="absolute inset-0 origin-left rounded-full bg-primary"
           />
         </span>
         <span className="text-[12px] text-muted-foreground">Verify your identity to raise this to $2,000,000.</span>

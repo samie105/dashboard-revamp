@@ -58,6 +58,7 @@ import {
 } from "@/components/ws-icons/hugeicons"
 import { cn } from "@/lib/utils"
 import { PREVIEW_ROUTES, walletHref } from "@/components/preview/routes"
+import { PlatformDots } from "@/components/platform-dots"
 import { searchPlatform, type PlatformSearchItem } from "@/lib/platform-search"
 import {
   DEMO_USER,
@@ -908,6 +909,8 @@ function TopBar({ onMenu }: { onMenu: () => void }) {
           <span className="absolute top-[8px] right-[9px] flex size-[9px] items-center justify-center rounded-full bg-[#ff5b3a] ring-2 ring-background" />
         </button>
 
+        {/* The same nine-dot "All WorldStreet platforms" button as the signed-in top bar. */}
+        <PlatformDots current="crypto" homeHref={PREVIEW_ROUTES.dashboard} className="text-foreground" />
         <AccountMenu />
       </div>
     </header>

@@ -258,7 +258,7 @@ export function MarketStats({ coins, changeOf, globalStats, movesKnown }: { coin
                 className={cn(
                   "h-full flex-1 origin-bottom rounded-[4px]",
                   i === history.volumeDays.length - 1
-                    ? "bg-gradient-to-t from-primary/70 to-primary shadow-[0_0_12px_color-mix(in_oklab,var(--primary)_35%,transparent)]"
+                    ? "bg-primary shadow-[0_0_12px_color-mix(in_oklab,var(--primary)_35%,transparent)]"
                     : "bg-foreground/[0.09]",
                 )}
               />

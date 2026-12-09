@@ -94,7 +94,7 @@ function LimitsCard() {
           initial={{ scaleX: 0 }}
           animate={{ scaleX: used }}
           transition={{ duration: 1, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute inset-0 origin-left rounded-full bg-gradient-to-r from-primary/70 to-primary"
+          className="absolute inset-0 origin-left rounded-full bg-primary"
         />
       </span>
       <div className="flex justify-between text-[12px] text-muted-foreground">

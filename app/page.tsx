@@ -1,3 +1,4 @@
+import type { Metadata } from "next"
 import { Suspense } from "react"
 import { Dashboard } from "@/components/dashboard/redesign/dashboard"
 import { WalletCardSkeleton, DashboardGridSkeleton } from "@/components/dashboard/skeletons"
@@ -27,6 +28,9 @@ async function DashboardLoader() {
     />
   )
 }
+
+// The home page is the canonical URL (root metadata in app/layout.tsx carries the rest).
+export const metadata: Metadata = { alternates: { canonical: "/" } }
 
 export default function Page() {
   return (

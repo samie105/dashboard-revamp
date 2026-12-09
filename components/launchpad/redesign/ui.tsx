@@ -77,7 +77,7 @@ export function ProgressBar({ bps, status, size = "md", className }: { bps: numb
         transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
         className={cn(
           "absolute inset-0 origin-left rounded-full",
-          status === "graduated" ? "bg-credit/80" : status === "graduating" ? "bg-warning" : pct >= 75 ? "bg-gradient-to-r from-primary to-[#ffb020] shadow-[0_0_12px_rgb(250_190_20/0.5)]" : "bg-primary",
+          status === "graduated" ? "bg-credit/80" : status === "graduating" ? "bg-warning" : pct >= 75 ? "bg-primary shadow-[0_0_12px_rgb(250_190_20/0.5)]" : "bg-primary",
         )}
       />
     </span>

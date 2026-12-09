@@ -44,6 +44,12 @@ const isPublicRoute = createRouteMatcher([
   "/settings-unauth",
   // (.*) because this preview has sub-routes — /create and /[launchId].
   "/launchpad-unauth(.*)",
+  // Search engines and link previews fetch these without a session. They are
+  // generated files (app/robots.ts, sitemap.ts, opengraph-image.tsx), not pages,
+  // so AuthGate never sees them.
+  "/robots.txt",
+  "/sitemap.xml",
+  "/opengraph-image(.*)",
 ])
 
 // The crypto backend's health/readiness probes are public by design. They are

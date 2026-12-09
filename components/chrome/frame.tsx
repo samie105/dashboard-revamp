@@ -71,6 +71,7 @@ import { useVividOptional } from "@worldstreet/vivid-voice"
 
 import { useAuth } from "@/components/auth-provider"
 import { PlatformSwitcher, PlatformSwitcherPanel } from "@/ws/nav/platform-switcher"
+import { PlatformDots } from "@/components/platform-dots"
 import { useDisplayName } from "@/hooks/useDisplayName"
 import { ModernReceiveModal } from "@/components/crypto/ModernReceiveModal"
 import { SendModal } from "@/components/crypto/SendModal"
@@ -493,7 +494,7 @@ function Avatar({ size }: { size: "sm" | "lg" }) {
   const name = useDisplayName()
   const box = size === "lg" ? "size-11 text-[16px]" : "size-9 text-[14px]"
   return (
-    <span className={cn("flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-primary to-primary/70 font-display font-semibold text-primary-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.25)]", box)}>
+    <span className={cn("flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary font-display font-semibold text-primary-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.25)]", box)}>
       {user?.imageUrl ? (
         <Image src={user.imageUrl} alt="" width={44} height={44} className="size-full object-cover" unoptimized />
       ) : (
@@ -726,6 +727,7 @@ function TopBar({ onMenu, onDeposit }: { onMenu: () => void; onDeposit: () => vo
           <NavbarActions />
         </div>
 
+        <PlatformDots current="crypto" homeHref="/" className="text-foreground" />
         <AccountMenu />
       </div>
     </header>
