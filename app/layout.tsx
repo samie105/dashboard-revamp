@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next"
 
 import "./globals.css"
 
-// Crypto's own name, mark and production host (8 Dec 2026 staging pass). The OG image is app/opengraph-image.tsx.
+// Crypto's own name, mark and production host (8 Dec 2026 staging pass). The OG image is the static app/opengraph-image.png (9 Dec).
 const DESCRIPTION =
   "Trade, swap, and manage multi-chain crypto, cash, and your WorldStreet portfolio in one dashboard."
 export const metadata: Metadata = {

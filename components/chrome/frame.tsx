@@ -655,7 +655,7 @@ function TopBar({ onMenu, onDeposit }: { onMenu: () => void; onDeposit: () => vo
       </button>
 
       {/* No rail below 1024px: the bar carries the WorldStreet switcher (Crypto's logo and name). */}
-      <PlatformSwitcher current="crypto" variant="bar" className="lg:hidden" />
+      <PlatformSwitcher current="crypto" variant="bar" className="hidden sm:flex lg:hidden" />
       <Link href="/" className="hidden shrink-0 items-center gap-2.5 pr-1 sm:gap-3 sm:pr-2 lg:flex xl:w-[224px]">
         <Image src="/worldstreet-logo/WorldStreet1.png" alt="" width={36} height={20} className="h-[18px] w-auto sm:h-[20px]" priority />
         <span className="font-display text-[17px] font-semibold tracking-[-0.025em] text-foreground sm:text-[19px]">WorldStreet</span>
@@ -711,10 +711,11 @@ function TopBar({ onMenu, onDeposit }: { onMenu: () => void; onDeposit: () => vo
         <button
           type="button"
           onClick={onDeposit}
-          className="ds-gold group hidden h-10 items-center gap-2 rounded-xl px-4 text-[14px] font-semibold sm:flex"
+          aria-label="Deposit"
+          className="ds-gold group flex size-11 items-center justify-center gap-2 rounded-xl text-[14px] font-semibold sm:h-10 sm:w-auto sm:px-4"
         >
           <Icon icon={Download04Icon} className="size-[17px] transition-transform duration-300 group-hover:translate-y-0.5" strokeWidth={2} />
-          Deposit
+          <span className="hidden sm:inline">Deposit</span>
         </button>
 
         <NavMenu label="Assets" entries={ASSETS_MENU} align="right" className="hidden 2xl:block" />

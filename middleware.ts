@@ -50,6 +50,7 @@ const isPublicRoute = createRouteMatcher([
   "/robots.txt",
   "/sitemap.xml",
   "/opengraph-image(.*)",
+  "/twitter-image(.*)",
 ])
 
 // The crypto backend's health/readiness probes are public by design. They are
