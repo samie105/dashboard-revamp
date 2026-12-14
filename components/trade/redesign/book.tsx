@@ -55,6 +55,7 @@ export function BookPanel({
   bookState,
   trades,
   onPick,
+  defaultTab = "book",
   className,
 }: {
   base: string
@@ -67,9 +68,10 @@ export function BookPanel({
   /** null while loading. */
   trades: TapeFill[] | null
   onPick: (price: number) => void
+  defaultTab?: Tab
   className?: string
 }) {
-  const [tab, setTab] = React.useState<Tab>("book")
+  const [tab, setTab] = React.useState<Tab>(defaultTab)
   const [view, setView] = React.useState<View>("both")
   const flash = useFlash(book)
   const [freshId, setFreshId] = React.useState<string | null>(null)

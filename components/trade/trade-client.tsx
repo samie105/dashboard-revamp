@@ -513,7 +513,7 @@ export function TradeClient() {
     "book" | "positions" | "orders"
   >("book")
   // Phone: the preview's Chart | Book tabs over one content area.
-  const [phoneView, setPhoneView] = React.useState<"chart" | "book">("chart")
+  const [phoneView, setPhoneView] = React.useState<"chart" | "book" | "trades">("chart")
   // The order form's linked fields (Amount ↔ Total, or Margin): the one being
   // typed into shows exactly what was typed; the other is derived from it.
   const [draft, setDraft] = React.useState<{ field: "base" | "quote" | "margin"; text: string } | null>(null)
@@ -2615,22 +2615,20 @@ export function TradeClient() {
           />
         </div>
 
-          {/* Phone: the preview's Chart | Book tabs (components/trade-unauth/mobile.tsx). */}
-          <div className="flex items-center gap-2 max-lg:order-1 lg:hidden">
-            <div role="tablist" className="grid grid-cols-2 gap-1 rounded-xl border border-foreground/[0.06] bg-foreground/[0.025] p-1">
-              {(["chart", "book"] as const).map((v) => (
-                <button
-                  key={v}
-                  role="tab"
-                  type="button"
-                  aria-selected={phoneView === v}
-                  onClick={() => setPhoneView(v)}
-                  className={cn("relative h-8 rounded-lg px-4 text-[12.5px] font-semibold capitalize", phoneView === v ? "bg-foreground/[0.08] text-foreground" : "text-muted-foreground")}
-                >
-                  {v}
-                </button>
-              ))}
-            </div>
+          {/* Phone: Chart | Book | Trades, one pane at a time under the pair. */}
+          <div role="tablist" aria-label="Market view" className="grid grid-cols-3 gap-1 rounded-full bg-foreground/[0.05] p-1 max-lg:order-1 lg:hidden">
+            {(["chart", "book", "trades"] as const).map((v) => (
+              <button
+                key={v}
+                role="tab"
+                type="button"
+                aria-selected={phoneView === v}
+                onClick={() => setPhoneView(v)}
+                className={cn("h-9 rounded-full text-[13px] font-semibold capitalize transition-colors", phoneView === v ? "ws-tonal text-foreground" : "text-muted-foreground")}
+              >
+                {v}
+              </button>
+            ))}
           </div>
 
           <div
@@ -2642,7 +2640,7 @@ export function TradeClient() {
                stay reachable without a scroll. */
             className={cn(
               "ws-pane ds-panel flex h-[min(56dvh,480px)] min-w-0 shrink-0 flex-col overflow-hidden rounded-[20px] max-lg:order-2 sm:h-[min(56dvh,520px)] lg:h-auto lg:min-h-[520px] xl:min-h-[570px]",
-              phoneView === "book" && "max-lg:hidden",
+              phoneView !== "chart" && "max-lg:hidden",
             )}
             style={{ "--ws-pane-delay": "0ms" } as React.CSSProperties}
             data-vivid-target="price-chart"
@@ -2772,8 +2770,10 @@ export function TradeClient() {
         )}
 
         {/* Order book rail */}
-        <div data-area="book" className={cn("min-w-0 max-lg:order-2 lg:block", phoneView === "book" ? "block" : "hidden")}>
+        <div data-area="book" className={cn("min-w-0 max-lg:order-2 lg:block", phoneView !== "chart" ? "block" : "hidden")}>
           <BookPanel
+            key={phoneView === "trades" ? "trades" : "book"}
+            defaultTab={phoneView === "trades" ? "trades" : "book"}
             base={symbol}
             quote={market === "futures" ? "USDC" : quoteOf(current)}
             price={price}
@@ -2813,7 +2813,8 @@ export function TradeClient() {
           is `shrink-0`, so nothing ever scrolls underneath — the rule was
           drawing a line between two identical fills, which is decoration. The
           two coloured buttons are their own separation. */}
-      <div className="flex shrink-0 items-center gap-2 bg-background px-2.5 pt-1 pb-2.5 lg:hidden">
+      {/* Sticky: pinned just above the phone dock (md: 16px off the screen's foot, past main's pb-28) while the chart and book scroll under it. */}
+      <div className="ws-dock-sticky ws-glass z-20 mx-2.5 flex shrink-0 items-center gap-2 rounded-full p-1.5 md:sticky md:-bottom-24 lg:hidden">
         {usingModern && needsWallet ? (
           /* Two big money buttons over a wallet that doesn't exist are two
              ways to reach the same dead end. One button, and it goes where
