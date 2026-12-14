@@ -4005,9 +4005,13 @@ tr:hover > .ds-cell { background: color-mix(in oklab, var(--foreground) 2.5%, tr
    the thing that makes text legible.
    ══════════════════════════════════════════════════════════════════════════ */
 
-:root {
+/* Scoped to the customer app: only its frames draw .ws-atmos. The admin console (its own frame), /login, /register
+   and /vivid keep CRISP's solid panels and small radii. Overlays (.ws-glass, .ws-tonal) stay global: they portal. */
+:root:has(.ws-atmos) {
   --crisp-radius: 8px;
   --crisp-panel-radius: 14px;
+}
+:root {
   --ws-panel-fill: color-mix(in oklab, var(--card) 82%, transparent);
   --ws-panel-rim: color-mix(in oklab, white 7%, transparent);
 }
@@ -4020,8 +4024,7 @@ tr:hover > .ds-cell { background: color-mix(in oklab, var(--foreground) 2.5%, tr
     radial-gradient(60% 45% at 0% 100%, color-mix(in oklab, white 4%, transparent), transparent 70%);
 }
 
-.dash-panel,
-.ds-panel {
+:root:has(.ws-atmos) :is(.dash-panel, .ds-panel) {
   background-color: var(--ws-panel-fill) !important;
   background-image: linear-gradient(180deg, color-mix(in oklab, white 4.5%, transparent), transparent 140px) !important;
   border: 1px solid var(--ws-panel-rim) !important;
@@ -4030,7 +4033,7 @@ tr:hover > .ds-cell { background: color-mix(in oklab, var(--foreground) 2.5%, tr
      non-portalled sheet or menu inside it would stop being fixed to the screen). The tint, sheen and rim carry it. */
 }
 /* Never glass on glass: a panel inside a panel is a plain tonal step. */
-:is(.ds-panel, .dash-panel, .ws-glass, .liquid-glass) :is(.ds-panel, .dash-panel) {
+:root:has(.ws-atmos) :is(.ds-panel, .dash-panel, .ws-glass, .liquid-glass) :is(.ds-panel, .dash-panel) {
   background-color: color-mix(in oklab, white 3%, transparent) !important;
   background-image: none !important;
   box-shadow: none !important;
