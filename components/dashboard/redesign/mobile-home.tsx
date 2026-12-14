@@ -22,7 +22,7 @@ import {
   ArrowDataTransferHorizontalIcon,
   ArrowRight01Icon,
   Cancel01Icon,
-  CreditCardIcon,
+  ChartCandlestickIcon,
   Download04Icon,
   HelpCircleIcon,
   SecurityCheckIcon,
@@ -33,6 +33,7 @@ import {
 import { cn } from "@/lib/utils"
 import { CoinAvatar } from "@/components/ui/coin-avatar"
 import { RollingAmount } from "@/components/ui/rolling-amount"
+import { BuySellActions } from "@/components/ui/buy-sell-actions"
 import { ModernReceiveModal } from "@/components/crypto/ModernReceiveModal"
 import { SendModal } from "@/components/crypto/SendModal"
 import { openWelcomeGuide } from "@/components/welcome-guide"
@@ -46,7 +47,7 @@ const VERIFY_DISMISSED_KEY = "ws:home:verify-dismissed"
 
 /* ── Balance ──────────────────────────────────────────────────────────── */
 
-function BalanceHead({ onDeposit }: { onDeposit: () => void }) {
+function BalanceHead() {
   const { hidden, toggle } = usePrivacy()
   const { portfolio, history, dailyPnL, error } = useDashboardData()
   const total = portfolio.total
@@ -71,26 +72,14 @@ function BalanceHead({ onDeposit }: { onDeposit: () => void }) {
         </button>
       </div>
 
-      <div className="relative mt-1.5 flex items-center justify-between gap-3">
-        <div className="min-w-0 font-display text-[36px] font-semibold leading-none tracking-[-0.045em] text-foreground tabular-nums min-[400px]:text-[40px]">
-          {error ? (
-            <span className="text-[15px] font-medium tracking-normal text-muted-foreground">Prices aren&apos;t loading</span>
-          ) : hidden ? (
-            <span className="tracking-[0.04em]">••••••</span>
-          ) : (
-            <RollingAmount value={formatUSD(total)} />
-          )}
-        </div>
-        <button
-          type="button"
-          onClick={onDeposit}
-          data-vivid-target="open-deposit"
-          data-vivid-label="Show your wallet addresses to deposit crypto"
-          className="ds-gold flex h-11 shrink-0 items-center gap-1.5 rounded-full px-5 text-[14.5px] font-semibold active:scale-[0.97]"
-        >
-          <Icon icon={Download04Icon} className="size-[17px]" strokeWidth={2} />
-          Deposit
-        </button>
+      <div className="relative mt-1.5 min-w-0 font-display text-[38px] font-semibold leading-none tracking-[-0.045em] text-foreground tabular-nums min-[400px]:text-[42px]">
+        {error ? (
+          <span className="text-[15px] font-medium tracking-normal text-muted-foreground">Prices aren&apos;t loading</span>
+        ) : hidden ? (
+          <span className="tracking-[0.04em]">••••••</span>
+        ) : (
+          <RollingAmount value={formatUSD(total)} />
+        )}
       </div>
 
       <p className="relative mt-2.5 flex flex-wrap items-baseline gap-x-1.5 text-[13px] text-muted-foreground">
@@ -106,6 +95,8 @@ function BalanceHead({ onDeposit }: { onDeposit: () => void }) {
           </span>
         )}
       </p>
+
+      <BuySellActions className="mt-4" buyAttrs={{ "data-vivid-target": "go-fiat-buy", "data-vivid-label": "Buy crypto with African local currency or USD" }} />
     </section>
   )
 }
@@ -114,21 +105,22 @@ function BalanceHead({ onDeposit }: { onDeposit: () => void }) {
 
 type Action = { label: string; icon: IconSvg; href?: string; onClick?: () => void; vivid?: { target: string; label: string } }
 
-function ActionRow({ onSend }: { onSend: () => void }) {
+function ActionRow({ onDeposit, onSend }: { onDeposit: () => void; onSend: () => void }) {
   const actions: Action[] = [
-    { label: "Buy", icon: CreditCardIcon, href: "/buy", vivid: { target: "go-fiat-buy", label: "Buy crypto with African local currency or USD" } },
+    { label: "Deposit", icon: Download04Icon, onClick: onDeposit, vivid: { target: "open-deposit", label: "Show your wallet addresses to deposit crypto" } },
     { label: "Send", icon: SentIcon, onClick: onSend, vivid: { target: "open-send", label: "Send crypto out of your wallet" } },
     { label: "Swap", icon: ArrowDataTransferHorizontalIcon, href: "/swap" },
+    { label: "Trade", icon: ChartCandlestickIcon, href: "/trade" },
     // The welcome guide asks people to reopen it from Home.
     { label: "Guide", icon: HelpCircleIcon, onClick: openWelcomeGuide, vivid: { target: "open-welcome-guide", label: "Open the guide to Worldstreet" } },
   ]
   return (
-    <nav aria-label="Quick actions" data-onboarding="dash-actions" className="grid grid-cols-4 gap-2">
+    <nav aria-label="Quick actions" data-onboarding="dash-actions" className="grid grid-cols-5 gap-1">
       {actions.map((a) => {
         const body = (
           <>
-            <span className="flex size-[52px] items-center justify-center rounded-full border border-foreground/[0.08] bg-foreground/[0.045] text-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.05)] transition-colors group-active:border-primary/40 group-active:text-primary">
-              <Icon icon={a.icon} className="size-[21px]" strokeWidth={1.8} />
+            <span className="ws-tonal flex size-12 items-center justify-center rounded-full text-foreground transition-colors group-active:text-primary">
+              <Icon icon={a.icon} className="size-[20px]" strokeWidth={1.8} />
             </span>
             <span className="text-[12px] font-medium text-foreground/85">{a.label}</span>
           </>
@@ -234,8 +226,8 @@ function ChangePill({ value }: { value: number | null }) {
   return (
     <span
       className={cn(
-        "flex h-8 min-w-[78px] items-center justify-center rounded-lg px-2 text-[13px] font-semibold tabular-nums text-white",
-        up ? "bg-credit" : "bg-debit",
+        "flex h-8 min-w-[78px] items-center justify-center rounded-lg px-2 text-[13px] font-semibold tabular-nums",
+        up ? "bg-credit/[0.14] text-credit" : "bg-debit/[0.14] text-debit",
       )}
     >
       {up ? "+" : "−"}
@@ -384,10 +376,10 @@ export function MobileHome({ after }: { after?: React.ReactNode }) {
   return (
     <div className="flex flex-col gap-5">
       <div className="rise">
-        <BalanceHead onDeposit={() => setReceiveOpen(true)} />
+        <BalanceHead />
       </div>
       <div className="rise" style={{ "--rise-delay": "60ms" } as React.CSSProperties}>
-        <ActionRow onSend={() => setSendOpen(true)} />
+        <ActionRow onDeposit={() => setReceiveOpen(true)} onSend={() => setSendOpen(true)} />
       </div>
       {/* empty:hidden — once dismissed, no stray gap where the strip was. */}
       <div className="rise empty:hidden" style={{ "--rise-delay": "90ms" } as React.CSSProperties}>
@@ -409,16 +401,17 @@ export function MobileHomeSkeleton() {
     <div aria-hidden className="flex flex-col gap-5">
       <div className="flex flex-col gap-2.5 pt-1">
         <span className="skel h-3.5 w-24 rounded-md" />
-        <div className="flex items-center justify-between gap-3">
-          <span className="skel h-9 w-44 rounded-lg" />
-          <span className="skel h-11 w-[118px] rounded-full" />
-        </div>
+        <span className="skel h-10 w-48 rounded-lg" />
         <span className="skel h-3 w-36 rounded-md" />
+        <div className="mt-1.5 grid grid-cols-2 gap-2.5">
+          <span className="skel h-12 rounded-full" />
+          <span className="skel h-12 rounded-full" />
+        </div>
       </div>
-      <div className="grid grid-cols-4 gap-2">
-        {Array.from({ length: 4 }, (_, i) => (
+      <div className="grid grid-cols-5 gap-1">
+        {Array.from({ length: 5 }, (_, i) => (
           <span key={i} className="flex flex-col items-center gap-2 py-1">
-            <span className="skel size-[52px] rounded-full" />
+            <span className="skel size-12 rounded-full" />
             <span className="skel h-2.5 w-10 rounded-md" />
           </span>
         ))}

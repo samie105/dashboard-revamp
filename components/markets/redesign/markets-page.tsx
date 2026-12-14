@@ -45,6 +45,7 @@ import { MarketStats, FuturesStats, MarketsHeading, Tape, type GlobalStats } fro
 import { Movers, coinRow, futuresRow } from "@/components/markets/redesign/movers"
 import { MarketTable, type TableTab } from "@/components/markets/redesign/market-table"
 import { MyHoldings, MyPositions } from "@/components/markets/redesign/holdings"
+import { BuySellActions } from "@/components/ui/buy-sell-actions"
 
 /* GATE, unchanged: perpetual futures can be closed with one switch. The tab
    stays pressable and opens the shared "not open yet" panel.
@@ -245,6 +246,7 @@ export function MarketsPage({ coins, globalStats, error }: { coins: CoinData[]; 
       <Rise>
         <MarketsHeading subtitle={subtitle} />
       </Rise>
+      <BuySellActions className="md:hidden" />
 
       {futuresClosed ? (
         <>
@@ -260,7 +262,8 @@ export function MarketsPage({ coins, globalStats, error }: { coins: CoinData[]; 
               <Tape coins={source} changeOf={changeOf} />
             </Rise>
           )}
-          <Rise delay={80}>
+          {/* On a phone the list comes first, the way an exchange opens; the overview cards follow it. */}
+          <Rise delay={80} className="max-md:order-1">
             {isFutures ? <FuturesStats markets={futuresMarkets} loading={futuresLoading} /> : <MarketStats coins={source} changeOf={changeOf} globalStats={globalStats} movesKnown={movesKnown} />}
           </Rise>
           <div className="grid grid-cols-1 items-start gap-3 xl:grid-cols-[minmax(0,1fr)_340px]">
@@ -269,7 +272,7 @@ export function MarketsPage({ coins, globalStats, error }: { coins: CoinData[]; 
               <Movers gainers={movers.gainers} losers={movers.losers} active={movers.active} window={isFutures ? "24h" : "7d"} loading={isFutures ? futuresLoading : !movesKnown} stacked />
             </Rise>
           </div>
-          <Rise delay={240}>
+          <Rise delay={240} className="max-md:order-1">
             {isFutures ? (
               <MyPositions positions={positions} loading={positionsLoading} />
             ) : (

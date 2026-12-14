@@ -1,3 +1,5 @@
+import { BuySellActions } from "@/components/ui/buy-sell-actions"
+import { PREVIEW_ROUTES } from "@/components/preview/routes"
 import type { Metadata } from "next"
 
 import { Rise } from "@/components/ui/system"
@@ -32,6 +34,7 @@ export default function DashboardUnauthPage() {
         <Rise>
           <Welcome />
         </Rise>
+        <BuySellActions buyHref={PREVIEW_ROUTES.buy} sellHref={PREVIEW_ROUTES.sell} className="md:hidden" />
         <Rise delay={60}>
           <Portfolio />
         </Rise>

@@ -64,7 +64,7 @@ export function Welcome() {
           <h2 className="text-[13px] font-semibold text-foreground">Complete identity verification</h2>
           <p className="text-[12px] leading-snug text-muted-foreground">Unlock higher limits and more features.</p>
         </div>
-        <a href={VERIFICATION_URL} className="dash-gold-btn inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md px-3 text-[12.5px] font-semibold">
+        <a href={VERIFICATION_URL} className="ws-tonal inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md px-3 text-[12.5px] font-semibold text-foreground">
           Verify now
           <Icon icon={ArrowRight02Icon} className="size-3.5" strokeWidth={2} />
         </a>

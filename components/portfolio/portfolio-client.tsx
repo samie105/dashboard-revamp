@@ -1,5 +1,6 @@
 "use client"
 
+import { BuySellActions } from "@/components/ui/buy-sell-actions"
 import * as React from "react"
 import { HugeiconsIcon } from "@/components/ws-icons/hugeicons-react"
 import {
@@ -1408,11 +1409,11 @@ export function PortfolioClient() {
           />
         </div>
 
-        {/* No money buttons here. Deposit, Withdraw and the funding transfers
-            live on the dashboard and in the top bar, which are reachable from
-            every page — repeating them made this screen a second place to
-            start a flow and pushed the thing people came for, the figures,
-            further down. A portfolio reports; it doesn't transact. */}
+        {/* Only Buy and Sell here (Owen, 14 Dec 2026: every main crypto screen
+            leads with them on a phone; the top bar carries them on desktop).
+            Deposit, Withdraw and the funding transfers stay on the dashboard
+            and in the top bar. */}
+        <BuySellActions className="md:hidden" />
         </div>
 
         {/* Composition — the page's headline answer, not a legend for a table.

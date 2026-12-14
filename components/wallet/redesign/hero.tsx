@@ -25,6 +25,7 @@ import { cn } from "@/lib/utils"
 import { RollingAmount } from "@/components/ui/rolling-amount"
 import { ChangeChip, Figure, Icon, Panel, usePrivacy } from "@/components/dashboard/redesign/ui"
 import { usd } from "@/lib/num"
+import { BuySellActions } from "@/components/ui/buy-sell-actions"
 
 /** One account the money sits in. `value` null = not readable right now;
  *  `soon` = the account isn't open yet (shown, never counted). */
@@ -230,6 +231,8 @@ export function WalletHero({
       <div className="hidden md:block">
         <AccountSplit parts={parts} total={total} />
       </div>
+
+      <BuySellActions className="md:hidden" />
 
       {/* ── Phone: one row that folds the rest away ─────────────── */}
       <div className="md:hidden">

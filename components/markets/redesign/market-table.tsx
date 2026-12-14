@@ -360,6 +360,7 @@ export function MarketTable(props: {
                     <span className="truncate text-[14px] font-semibold text-foreground">{c.symbol}</span>
                     <span className="truncate text-[12px] text-muted-foreground">{c.volume24h > 0 ? `Vol ${formatLarge(c.volume24h)}` : c.name}</span>
                   </span>
+                  {spark(c.symbol)?.prices && <Spark points={spark(c.symbol)!.prices} width={52} height={22} className="max-[359px]:hidden" />}
                   <span className="flex flex-col items-end gap-1">
                     <span className="text-[14px] font-semibold tabular-nums text-foreground">${formatPrice(c.price)}</span>
                     <ChangeChip value={changeOf(c)} size="sm" className="h-5 min-w-[58px] text-[11px]" />

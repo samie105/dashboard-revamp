@@ -1,3 +1,5 @@
+import { BuySellActions } from "@/components/ui/buy-sell-actions"
+import { PREVIEW_ROUTES } from "@/components/preview/routes"
 import { Suspense } from "react"
 import type { Metadata } from "next"
 
@@ -33,6 +35,7 @@ export default function WalletUnauthPage() {
         <Rise>
           <WalletHero />
         </Rise>
+        <BuySellActions buyHref={PREVIEW_ROUTES.buy} sellHref={PREVIEW_ROUTES.sell} className="md:hidden" />
         <Rise delay={60} className="2xl:hidden">
           <Suspense>
             <ActionPanel id="wallet-actions-inline" />

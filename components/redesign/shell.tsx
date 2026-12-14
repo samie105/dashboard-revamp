@@ -66,6 +66,7 @@ import {
   formatUSD,
 } from "@/components/dashboard-unauth/demo-data"
 import { Icon, SLIDE, usePrivacy, type IconSvg } from "@/components/redesign/ui"
+import { BuySellActions } from "@/components/ui/buy-sell-actions"
 
 /* ── Navigation model ───────────────────────────────────────────────────── */
 
@@ -875,9 +876,10 @@ function TopBar({ onMenu }: { onMenu: () => void }) {
           <Icon icon={Search01Icon} className="size-5" />
         </button>
 
+        <BuySellActions buyHref={PREVIEW_ROUTES.buy} sellHref={PREVIEW_ROUTES.sell} size="md" className="hidden md:flex" />
         <Link
           href={walletHref("deposit")}
-          className="dash-gold-btn group hidden h-10 items-center gap-2 rounded-xl px-4 text-[14px] font-semibold sm:flex"
+          className="ws-tonal group hidden h-10 items-center gap-2 rounded-xl px-4 text-[14px] font-semibold text-foreground xl:flex"
         >
           <Icon
             icon={Download04Icon}
@@ -1155,13 +1157,7 @@ export function DashboardFrame({ children }: { children: React.ReactNode }) {
       <div className="relative flex h-dvh flex-col overflow-hidden">
         {/* Atmosphere: a low gold bloom behind the hero row and a cooler one
           at the far corner, both well under any text. */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 overflow-hidden"
-        >
-          <div className="absolute -top-40 left-[18%] h-[520px] w-[820px] rounded-full bg-[radial-gradient(closest-side,rgba(250,204,21,0.075),transparent)]" />
-          <div className="absolute top-[30%] -right-40 h-[560px] w-[560px] rounded-full bg-[radial-gradient(closest-side,rgba(250,204,21,0.035),transparent)]" />
-        </div>
+        <div aria-hidden className="ws-atmos pointer-events-none absolute inset-0" />
 
         {/* On a phone the trading terminal is isolated: it brings its own
           compact header (with a menu button into this same drawer), so the

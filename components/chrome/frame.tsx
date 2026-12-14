@@ -81,6 +81,7 @@ import { usePortfolioTotal } from "@/hooks/usePortfolioTotal"
 import { getPrices } from "@/lib/actions"
 import { prefetchSpotMarkets } from "@/lib/spot-markets"
 import { cn } from "@/lib/utils"
+import { BuySellActions } from "@/components/ui/buy-sell-actions"
 
 type IconSvg = React.ComponentProps<typeof HugeiconsIcon>["icon"]
 
@@ -707,15 +708,17 @@ function TopBar({ onMenu, onDeposit }: { onMenu: () => void; onDeposit: () => vo
       </div>
 
       <div className="flex shrink-0 items-center gap-0.5 sm:gap-2">
+        {/* Buy is the bar's one gold action; on a phone each screen leads with its own Buy / Sell. */}
+        <BuySellActions size="md" className="hidden md:flex" />
         {/* Deposit: the wallet's own addresses, the same dialog everywhere. */}
         <button
           type="button"
           onClick={onDeposit}
           aria-label="Deposit"
-          className="ds-gold group flex size-11 items-center justify-center gap-2 rounded-xl text-[14px] font-semibold sm:h-10 sm:w-auto sm:px-4"
+          className="ws-tonal group flex size-10 items-center justify-center gap-2 rounded-xl text-[14px] font-semibold text-foreground xl:w-auto xl:px-4"
         >
           <Icon icon={Download04Icon} className="size-[17px] transition-transform duration-300 group-hover:translate-y-0.5" strokeWidth={2} />
-          <span className="hidden sm:inline">Deposit</span>
+          <span className="hidden xl:inline">Deposit</span>
         </button>
 
         <NavMenu label="Assets" entries={ASSETS_MENU} align="right" className="hidden 2xl:block" />
