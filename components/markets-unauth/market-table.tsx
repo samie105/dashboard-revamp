@@ -121,7 +121,8 @@ export function MarketTable() {
   }))
 
   return (
-    <Panel className="pb-2">
+    // overflow-visible so the tab row can stick while the list scrolls under it.
+    <Panel className="overflow-visible pb-2">
       <div className="flex flex-col gap-4 px-4 pt-5 md:px-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-baseline gap-2.5">
@@ -147,12 +148,16 @@ export function MarketTable() {
           </label>
         </div>
 
+      </div>
+
+      {/* A direct child of the panel, so it can stick for the whole list (a sticky element can't leave its parent). */}
+      <div className="sticky top-0 z-30 mt-4 flex flex-col gap-3 rounded-t-[14px] bg-card px-4 pt-1 shadow-[0_10px_18px_-14px_rgb(0_0_0/0.9)] md:px-6">
         <div className="flex items-end justify-between gap-3 border-b border-white/[0.06]">
           <UnderlineTabs id="market-quote" options={tabs} value={tab} onChange={setTab} className="scrollbar-none -mx-1 overflow-x-auto" />
         </div>
 
         {/* Phone-only sort: the table headers that do this on desktop aren't there. */}
-        <div className="flex items-center justify-between gap-2 md:hidden">
+        <div className="flex items-center justify-between gap-2 pb-2 md:hidden">
           <span className="text-[12px] font-medium text-muted-foreground">Sort by</span>
           <PillTabs
             id="market-sort-mobile"
@@ -220,7 +225,7 @@ export function MarketTable() {
                       transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
                       className="group text-[13.5px] tabular-nums"
                     >
-                      <td className="dash-cell h-[64px] pl-5">
+                      <td className="dash-cell h-[54px] pl-5">
                         <FavoriteButton m={m} on={favorites.includes(m.id)} onToggle={() => toggleFavorite(m.id)} />
                       </td>
                       <td className="dash-cell text-muted-foreground">{i + 1}</td>
@@ -255,7 +260,7 @@ export function MarketTable() {
                         <Link
                           href={tradeHref(m)}
                           title={`Trade ${m.base}/${m.quote} on ${m.chains.join(", ")}`}
-                          className="inline-flex h-8 items-center rounded-[10px] border border-primary/50 px-4 text-[12.5px] font-semibold text-primary transition-all duration-200 hover:border-primary hover:bg-primary hover:text-primary-foreground hover:shadow-[0_6px_18px_-6px_rgb(250_190_20/0.6)]"
+                          className="ws-tonal inline-flex h-8 items-center rounded-[10px] px-4 text-[12.5px] font-semibold text-foreground opacity-70 transition-opacity duration-150 group-hover:opacity-100 focus-visible:opacity-100"
                         >
                           Trade
                         </Link>

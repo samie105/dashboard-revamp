@@ -54,8 +54,9 @@ function FavoriteButton({ label, on, onToggle }: { label: string; on: boolean; o
   )
 }
 
+// Neutral: Buy is the one gold action on the screen. Quiet until its row is hovered or focused.
 const TRADE_BTN =
-  "inline-flex h-8 items-center rounded-[10px] border border-primary/50 px-4 text-[12.5px] font-semibold text-primary transition-all duration-200 hover:border-primary hover:bg-primary hover:text-primary-foreground hover:shadow-[0_6px_18px_-6px_color-mix(in_oklab,var(--primary)_60%,transparent)]"
+  "ws-tonal inline-flex h-8 items-center rounded-[10px] px-4 text-[12.5px] font-semibold text-foreground opacity-70 transition-opacity duration-150 group-hover:opacity-100 focus-visible:opacity-100"
 
 /**
  * The preview's single Trade button, routed through the registry with the
@@ -82,7 +83,7 @@ function TradeAction({ symbol, rows }: { symbol: string; rows: RegistryRow[] | u
   if (!rows) return <span className="skel inline-block h-8 w-[74px] rounded-[10px]" aria-hidden />
   if (rows.length === 0) {
     return (
-      <span className="inline-flex h-8 cursor-default items-center whitespace-nowrap rounded-[10px] border border-foreground/[0.08] px-3 text-[12px] font-semibold text-muted-foreground/60" title={`${symbol} isn't listed for trading`}>
+      <span className="inline-flex h-8 cursor-default items-center whitespace-nowrap px-3 text-[12px] font-medium text-muted-foreground" title={`${symbol} isn't listed for trading`}>
         Not listed
       </span>
     )
@@ -221,7 +222,8 @@ export function MarketTable(props: {
   const noun = isFutures ? "contracts" : tab === "Spot" ? "markets" : "assets"
 
   return (
-    <Panel className="pb-2">
+    // overflow-visible so the tab row can stick while the list scrolls under it.
+    <Panel className="overflow-visible pb-2">
       <div className="flex flex-col gap-4 px-4 pt-5 md:px-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-baseline gap-2.5">
@@ -260,13 +262,17 @@ export function MarketTable(props: {
           </div>
         </div>
 
+      </div>
+
+      {/* A direct child of the panel, so it can stick for the whole list (a sticky element can't leave its parent). */}
+      <div className="sticky top-0 z-30 mt-4 flex flex-col gap-3 rounded-t-[14px] bg-card px-4 pt-1 shadow-[0_10px_18px_-14px_rgb(0_0_0/0.9)] md:px-6">
         <div className="border-b border-foreground/[0.06]">
           <UnderlineTabs id="market-tab" options={tabs} value={tab} onChange={props.onTab} className="scrollbar-none -mx-1 overflow-x-auto" />
         </div>
 
         {/* Phone-only sort: the column heads that do this on desktop aren't there. */}
         {!isFutures && (
-          <div className="flex items-center justify-between gap-2 md:hidden">
+          <div className="flex items-center justify-between gap-2 pb-2 md:hidden">
             <span className="text-[12px] font-medium text-muted-foreground">Sort by</span>
             <PillTabs
               id="market-sort-mobile"
@@ -315,7 +321,7 @@ export function MarketTable(props: {
                   const sp = spark(c.symbol)
                   return (
                     <tr key={c.id} className="group text-[13.5px] tabular-nums">
-                      <td className="ds-cell h-[64px] pl-5">
+                      <td className="ds-cell h-[54px] pl-5">
                         <FavoriteButton label={c.symbol} on={favorites.has(c.id)} onToggle={() => props.onFavorite(c.id)} />
                       </td>
                       <td className="ds-cell text-muted-foreground">{page.start + i + 1}</td>
@@ -430,8 +436,8 @@ function FuturesRows({ rows, start, sortBy, sortAsc, onSort }: { rows: FuturesMa
           </thead>
           <tbody>
             {rows.map((m, i) => (
-              <tr key={m.symbol} className="text-[13.5px] tabular-nums">
-                <td className="ds-cell h-[64px] pl-6 text-muted-foreground">{start + i + 1}</td>
+              <tr key={m.symbol} className="group text-[13.5px] tabular-nums">
+                <td className="ds-cell h-[54px] pl-6 text-muted-foreground">{start + i + 1}</td>
                 <td className="ds-cell">
                   <span className="flex items-center gap-3">
                     <CoinAvatar symbol={m.baseAsset} src={m.image} size="lg" className="size-8 ring-1 ring-foreground/10" />
@@ -451,7 +457,7 @@ function FuturesRows({ rows, start, sortBy, sortAsc, onSort }: { rows: FuturesMa
                 <td className="ds-cell pr-6 text-right">
                   <Link
                     href={futuresHref(m.symbol)}
-                    className="inline-flex h-8 items-center rounded-[10px] border border-primary/50 px-4 text-[12.5px] font-semibold text-primary transition-all duration-200 hover:border-primary hover:bg-primary hover:text-primary-foreground"
+                    className={TRADE_BTN}
                   >
                     Trade
                   </Link>

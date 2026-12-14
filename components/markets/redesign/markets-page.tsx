@@ -28,11 +28,11 @@ import { getFuturesMarkets, type CoinData, type FuturesMarket } from "@/lib/acti
 import { loadSpotMarkets } from "@/lib/spot-markets"
 import { chainLabel, ALL_CHAINS } from "@/lib/spot-market-search"
 import {
-  activeOf,
+  MOVERS_SHOWN,
   change7d,
   filterCoins,
   filterFutures,
-  futuresActiveOf,
+  formatLarge,
   futuresGainersOf,
   gainersOf,
   losersOf,
@@ -156,12 +156,13 @@ export function MarketsPage({ coins, globalStats, error }: { coins: CoinData[]; 
   // coin without a series has no 7-day move and stays off the lists.
   const weekOf = React.useCallback((coin: CoinData) => change7d(spark(coin.symbol)?.prices) ?? 0, [spark])
   const movers = React.useMemo(() => {
-    if (isFutures) return { gainers: futuresGainersOf(futuresMarkets).map(futuresRow), losers: [], active: futuresActiveOf(futuresMarkets).map(futuresRow) }
+    if (isFutures) return { gainers: futuresGainersOf(futuresMarkets).map(futuresRow), losers: [], active: [...futuresMarkets].filter((m) => m.volume24h > 0).sort((a, b) => b.volume24h - a.volume24h).slice(0, MOVERS_SHOWN).map(futuresRow) }
     const row = (c: CoinData) => {
       const sp = spark(c.symbol)
       return coinRow(c, weekOf(c), sp === undefined ? undefined : (sp?.prices ?? null))
     }
-    return { gainers: gainersOf(source, weekOf).map(row), losers: losersOf(source, weekOf).map(row), active: activeOf(source, weekOf).map(row) }
+    const byVolume = source.filter((c) => c.volume24h > 0).sort((a, b) => b.volume24h - a.volume24h).slice(0, MOVERS_SHOWN)
+    return { gainers: gainersOf(source, weekOf).map(row), losers: losersOf(source, weekOf).map(row), active: byVolume.map((c) => ({ ...row(c), sub: `Vol ${formatLarge(c.volume24h)}` })) }
   }, [isFutures, futuresMarkets, source, weekOf, spark])
 
   const tableCoins = React.useMemo(() => {
@@ -266,12 +267,11 @@ export function MarketsPage({ coins, globalStats, error }: { coins: CoinData[]; 
           <Rise delay={80} className="max-md:order-1">
             {isFutures ? <FuturesStats markets={futuresMarkets} loading={futuresLoading} /> : <MarketStats coins={source} changeOf={changeOf} globalStats={globalStats} movesKnown={movesKnown} />}
           </Rise>
-          <div className="grid grid-cols-1 items-start gap-3 xl:grid-cols-[minmax(0,1fr)_340px]">
-            <Rise delay={140}>{table}</Rise>
-            <Rise delay={200}>
-              <Movers gainers={movers.gainers} losers={movers.losers} active={movers.active} window={isFutures ? "24h" : "7d"} loading={isFutures ? futuresLoading : !movesKnown} stacked />
-            </Rise>
-          </div>
+          {/* The movers as overview tiles over a full-width board (on a phone they follow the list). */}
+          <Rise delay={110} className="max-md:order-1">
+            <Movers gainers={movers.gainers} losers={movers.losers} active={movers.active} window={isFutures ? "24h" : "7d"} loading={isFutures ? futuresLoading : !movesKnown} rows={3} />
+          </Rise>
+          <Rise delay={140}>{table}</Rise>
           <Rise delay={240} className="max-md:order-1">
             {isFutures ? (
               <MyPositions positions={positions} loading={positionsLoading} />

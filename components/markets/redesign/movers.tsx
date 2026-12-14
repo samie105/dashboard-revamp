@@ -3,9 +3,8 @@
 /**
  * Top movers: the preview's three panels (components/markets-unauth/movers.tsx)
  * on the page's real rankings (lib/markets-view.ts), by the 7-day move each
- * row's curve shows. The third list is the real "Most active" (largest moves
- * either way): the preview's "Hot right now" ranks by volume, which the
- * price feed doesn't carry.
+ * row's curve shows. The third list ranks by 24h volume (filled from the
+ * 7-day series' CoinGecko row where the price feed has none).
  */
 
 import * as React from "react"
@@ -55,12 +54,12 @@ type List = { key: string; title: string; hint: string; icon: IconSvg; tone: str
 
 /** `window` names the move the lists rank on: 7 days for spot (the curve in
  *  each row), 24 hours for futures (the venue's own figure). */
-export function Movers({ gainers, losers, active, window, loading, stacked = false }: { gainers: MoverRow[]; losers: MoverRow[]; active: MoverRow[]; window: "7d" | "24h"; loading: boolean; stacked?: boolean }) {
+export function Movers({ gainers, losers, active, window, loading, stacked = false, rows = MOVERS_SHOWN }: { gainers: MoverRow[]; losers: MoverRow[]; active: MoverRow[]; window: "7d" | "24h"; loading: boolean; stacked?: boolean; rows?: number }) {
   const span = window === "7d" ? "7 days" : "24 hours"
   const lists: List[] = [
     { key: "gainers", title: "Top gainers", hint: `Biggest ${window} moves up`, icon: ChartIncreaseIcon, tone: "text-credit border-credit/25 bg-credit/[0.08]", rows: gainers, empty: `Nothing on this list is up over the last ${span}.` },
     { key: "losers", title: "Top losers", hint: `Biggest ${window} moves down`, icon: ChartDecreaseIcon, tone: "text-debit border-debit/25 bg-debit/[0.08]", rows: losers, empty: `Nothing on this list is down over the last ${span}.` },
-    { key: "active", title: "Most active", hint: `Largest ${window} moves either way`, icon: FireIcon, tone: "text-primary border-primary/25 bg-primary/[0.08]", rows: active, empty: "Nothing has moved enough to rank yet." },
+    { key: "active", title: "Top volume", hint: "Most traded in 24 hours", icon: FireIcon, tone: "text-foreground/80 border-foreground/[0.1] bg-foreground/[0.05]", rows: active, empty: "No 24h volume reported yet." },
   ]
   return (
     <div className={stacked ? "grid grid-cols-1 gap-3" : "grid grid-cols-1 gap-3 lg:grid-cols-3"}>
@@ -78,7 +77,7 @@ export function Movers({ gainers, losers, active, window, loading, stacked = fal
 
           {loading ? (
             <ul aria-hidden>
-              {Array.from({ length: MOVERS_SHOWN }, (_, i) => (
+              {Array.from({ length: rows }, (_, i) => (
                 <li key={i} className="grid grid-cols-[20px_minmax(0,1fr)_auto] items-center gap-3 border-t border-foreground/[0.045] px-2 py-2 first:border-t-0">
                   <span className="skel h-3 w-3 rounded" />
                   <span className="flex items-center gap-3">
@@ -99,7 +98,7 @@ export function Movers({ gainers, losers, active, window, loading, stacked = fal
             <p className="flex flex-1 items-center px-2 pb-4 pt-2 text-[12.5px] leading-relaxed text-muted-foreground">{list.empty}</p>
           ) : (
             <ul>
-              {list.rows.slice(0, MOVERS_SHOWN).map((m, i) => (
+              {list.rows.slice(0, rows).map((m, i) => (
                 <motion.li
                   key={m.key}
                   initial={{ opacity: 0, y: 6 }}

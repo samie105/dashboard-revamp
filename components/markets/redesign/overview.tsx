@@ -49,8 +49,8 @@ export type GlobalStats = {
 
 export function MarketsHeading({ subtitle }: { subtitle: string }) {
   return (
-    <div className="flex flex-col gap-1.5 px-1">
-      <h1 className="font-display text-[28px] font-semibold leading-tight tracking-[-0.03em] text-foreground md:text-[32px]">Markets</h1>
+    <div className="flex flex-col gap-1.5 px-1 md:flex-row md:items-baseline md:gap-3">
+      <h1 className="font-display text-[28px] font-semibold leading-tight tracking-[-0.03em] text-foreground">Markets</h1>
       <p className="text-[14px] text-muted-foreground">{subtitle}</p>
     </div>
   )

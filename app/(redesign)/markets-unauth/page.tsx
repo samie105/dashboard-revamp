@@ -29,17 +29,16 @@ export default function MarketsUnauthPage() {
       <Rise delay={40}>
         <Tape />
       </Rise>
-      <Rise delay={80}>
+      <Rise delay={80} className="max-md:order-1">
         <MarketStats />
       </Rise>
-      <div className="grid items-start gap-3 xl:grid-cols-[minmax(0,1fr)_340px]">
-        <Rise delay={140}>
-          <MarketTable />
-        </Rise>
-        <Rise delay={200}>
-          <Movers stacked />
-        </Rise>
-      </div>
+      {/* The movers as overview tiles over a full-width board (on a phone they follow the list). */}
+      <Rise delay={110} className="max-md:order-1">
+        <Movers />
+      </Rise>
+      <Rise delay={140}>
+        <MarketTable />
+      </Rise>
     </div>
   )
 }
