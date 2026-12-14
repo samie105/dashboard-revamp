@@ -2522,10 +2522,10 @@ export function TradeClient() {
           screen used to run px-3/px-2/px-4 across three adjacent bands, which
           is the kind of near-miss the eye reads as sloppiness without being
           able to name. */}
-      <div className="mx-auto flex w-full max-w-[1920px] flex-wrap items-center gap-x-3 gap-y-2 px-2.5 py-2.5 sm:gap-x-4 lg:flex-nowrap lg:px-4 lg:pb-3 lg:pt-4">
+      <div className="mx-auto flex w-full max-w-[1920px] flex-wrap items-center gap-x-3 gap-y-2 px-2.5 py-2.5 sm:gap-x-4 lg:flex-nowrap lg:px-4 lg:pb-2 lg:pt-3">
         {/* The preview's page title. The frame now carries the way out, so
             the back control and logo this bar used to hold are gone. */}
-        <h1 className="hidden font-display text-[20px] font-semibold tracking-[-0.02em] text-foreground lg:block">Trade</h1>
+        <h1 className="sr-only">Trade</h1>
 
         {/* Market toggle. The phone padding trim below bought ~25px, which
             was the difference between this row wrapping and not on the
@@ -2791,7 +2791,7 @@ export function TradeClient() {
         <aside
           aria-label="Order ticket"
           data-area="ticket"
-          className="slim-scroll ws-pane ds-panel hidden min-w-0 self-start overflow-hidden rounded-[20px] lg:block xl:sticky xl:top-4"
+          className="slim-scroll ws-pane ds-panel hidden min-w-0 self-start overflow-hidden rounded-[20px] lg:block xl:self-stretch"
           style={
             {
               "--ws-pane-x": "10px",

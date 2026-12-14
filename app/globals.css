@@ -1453,9 +1453,12 @@ input[type="range"]::-moz-range-track {
 @media (min-width: 1280px) {
   .trade-grid {
     grid-template-columns: minmax(0, 1fr) 300px 340px;
-    grid-template-areas: "head head head" "chart book ticket" "orders orders ticket";
-    grid-template-rows: auto auto 1fr;
+    grid-template-areas: "head head head" "chart book ticket" "orders orders orders";
+    grid-template-rows: auto auto auto;
   }
+}
+@media (min-width: 1536px) {
+  .trade-grid { grid-template-columns: minmax(0, 1fr) 320px 360px; }
 }
 /* The real trading screen (components/trade/trade-client.tsx) on the
    preview's grid. Below lg the same elements keep their stacked phone
@@ -1476,15 +1479,21 @@ input[type="range"]::-moz-range-track {
   .trade-body > [data-area="orders"] { grid-area: orders; }
 }
 @media (min-width: 1280px) {
+  /* Round 2: the exchange grid. Pair header across; chart, book and ticket share one row (the ticket stretches to
+     it, so a short ticket leaves no hole); positions and orders run the full width under all three. */
   .trade-body {
     grid-template-columns: minmax(0, 1fr) 300px 340px;
-    grid-template-areas: "head head head" "chart book ticket" "orders orders ticket";
-    grid-template-rows: auto auto 1fr;
+    grid-template-areas: "head head head" "chart book ticket" "orders orders orders";
+    grid-template-rows: auto auto auto;
   }
   .trade-body[data-book="false"] {
     grid-template-columns: minmax(0, 1fr) 340px;
-    grid-template-areas: "head head" "chart ticket" "orders ticket";
+    grid-template-areas: "head head" "chart ticket" "orders orders";
   }
+}
+@media (min-width: 1536px) {
+  .trade-body { grid-template-columns: minmax(0, 1fr) 320px 360px; }
+  .trade-body[data-book="false"] { grid-template-columns: minmax(0, 1fr) 360px; }
 }
 
 /* A book level or a new fill catches the eye for a moment, then settles. */

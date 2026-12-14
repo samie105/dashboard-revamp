@@ -115,8 +115,10 @@ export function BookPanel({
 
   return (
     <Panel className={cn("flex flex-col", className)}>
-      <div className="flex items-end justify-between border-b border-foreground/[0.06] px-3 pt-2">
+      {/* Below lg the screen's own Chart / Book / Trades tabs pick the pane, so these two hide there. */}
+      <div className="flex items-end justify-between border-b border-foreground/[0.06] px-3 pt-2 max-lg:justify-end max-lg:pt-2.5">
         <UnderlineTabs
+          className="max-lg:hidden"
           id="book-tabs"
           options={[
             { key: "book", label: "Order book" },
