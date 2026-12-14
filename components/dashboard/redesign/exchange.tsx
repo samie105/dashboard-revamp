@@ -180,7 +180,7 @@ export function AccountStrip({
     const cls =
       look === "round"
         ? "group flex flex-col items-center gap-2 rounded-2xl py-1 outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
-        : "group press ws-tonal flex h-[68px] w-[76px] flex-col items-center justify-center gap-1.5 rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-primary/60 xl:h-[58px] xl:w-[80px] min-[1800px]:h-[68px] min-[1800px]:w-[84px]"
+        : "group press ws-tonal flex h-[68px] w-[76px] flex-col items-center justify-center gap-1.5 rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-primary/60 xl:h-[58px] xl:w-[80px]"
     const vivid = a.vivid ? { "data-vivid-target": a.vivid.target, "data-vivid-label": a.vivid.label } : {}
     return a.href ? (
       <Link key={a.label} href={a.href} className={cls} {...vivid}>
@@ -226,7 +226,8 @@ export function AccountStrip({
       </div>
 
       {/* Where the money sits, as figures, not four big tiles. */}
-      <dl data-onboarding="dash-balance-cards" className="grid min-w-0 grid-cols-2 gap-x-6 gap-y-3 md:border-l md:border-foreground/[0.07] md:pl-8 lg:grid-cols-4 xl:grid-cols-2 min-[1800px]:grid-cols-4">
+      <div className="@container min-w-0 md:border-l md:border-foreground/[0.07] md:pl-8">
+      <dl data-onboarding="dash-balance-cards" className="grid min-w-0 grid-cols-2 gap-x-6 gap-y-3 @lg:grid-cols-4">
         {parts.map((p) => (
           <div key={p.label} className="flex min-w-0 flex-col gap-1">
             <dt className="truncate text-[12px] font-medium text-muted-foreground">{p.label}</dt>
@@ -237,8 +238,9 @@ export function AccountStrip({
           </div>
         ))}
       </dl>
+      </div>
 
-      <nav aria-label="Quick actions" data-onboarding="dash-actions" className="flex flex-wrap gap-2 md:col-span-2 xl:col-span-1 xl:grid xl:grid-cols-3 min-[1800px]:flex">
+      <nav aria-label="Quick actions" data-onboarding="dash-actions" className="flex flex-wrap gap-2 md:col-span-2 xl:col-span-1 xl:grid xl:grid-cols-3">
         {actions.map((a) => verb(a, "tile"))}
       </nav>
     </Panel>
