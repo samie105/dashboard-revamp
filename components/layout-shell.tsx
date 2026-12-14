@@ -100,9 +100,7 @@ function Shell({ children }: { children: React.ReactNode }) {
               the page (components/redesign/shell.tsx). A wide radial set off
               the top edge, so only its lower half shows — well under any text.
               Gold from --primary; fixed and non-interactive. */}
-          <div aria-hidden className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-            <div className="absolute -top-40 left-[18%] h-[520px] w-[820px] rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--primary)_7.5%,transparent),transparent)]" />
-          </div>
+          <div aria-hidden className="ws-atmos pointer-events-none fixed inset-0 z-0" />
           {/* The redesign's frame: top bar across the page, rail on the left
               (components/chrome/frame.tsx). It replaced AppSidebar + Navbar,
               which are kept in the repo, unused. */}
