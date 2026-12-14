@@ -25,7 +25,6 @@ const usd = (n: number) => `$${fmtAmount(n)}`
 function Card({
   label,
   icon,
-  tone,
   value,
   sub,
   className,
@@ -33,7 +32,6 @@ function Card({
 }: {
   label: string
   icon: IconSvg
-  tone: string
   value: React.ReactNode
   sub: React.ReactNode
   className?: string
@@ -43,7 +41,8 @@ function Card({
     <Panel as="article" className={cn("ds-lift flex min-w-0 flex-col gap-4 p-4 sm:p-5", className)}>
       <div className="flex items-center justify-between gap-2">
         <span className="text-[13px] font-medium text-muted-foreground">{label}</span>
-        <span className={cn("flex size-8 items-center justify-center rounded-[10px] border", tone)}>
+        {/* neutral: the figure carries the colour (gain/loss), the icon only names the card */}
+        <span className="ws-tonal flex size-8 items-center justify-center rounded-[10px] text-foreground/80">
           <Icon icon={icon} className="size-4" />
         </span>
       </div>
@@ -120,7 +119,6 @@ export function Summary({ stats, transactions }: { stats: TransactionStats | nul
         className={SLOTS.net}
         label="Net flow"
         icon={ArrowLeftRightIcon}
-        tone="border-primary/25 bg-primary/[0.08] text-primary"
         value={
           netKnown ? (
             <span className={netUp ? "text-credit" : "text-debit"}>
@@ -158,7 +156,6 @@ export function Summary({ stats, transactions }: { stats: TransactionStats | nul
         className={SLOTS.in}
         label="Money in"
         icon={ArrowDownLeft01Icon}
-        tone="border-credit/25 bg-credit/[0.08] text-credit"
         value={inKnown ? <span className="text-credit"><Figure>{usd(stats.depositVolume)}</Figure></span> : "—"}
         sub={`${stats.totalDeposits} deposit${stats.totalDeposits === 1 ? "" : "s"}`}
       />
@@ -166,7 +163,6 @@ export function Summary({ stats, transactions }: { stats: TransactionStats | nul
         className={SLOTS.out}
         label="Money out"
         icon={ArrowUpRight01Icon}
-        tone="border-debit/25 bg-debit/[0.08] text-debit"
         value={outKnown ? <Figure>{usd(stats.withdrawalVolume)}</Figure> : "—"}
         sub={`${stats.totalWithdrawals} withdrawal${stats.totalWithdrawals === 1 ? "" : "s"}`}
       />
@@ -174,7 +170,6 @@ export function Summary({ stats, transactions }: { stats: TransactionStats | nul
         className={SLOTS.traded}
         label="Traded"
         icon={Exchange01Icon}
-        tone="border-foreground/[0.08] bg-foreground/[0.04] text-foreground/80"
         value={traded.usd != null ? <Figure>{usd(traded.usd)}</Figure> : "—"}
         sub={`${traded.trades} trade${traded.trades === 1 ? "" : "s"} · ${traded.swaps} swap${traded.swaps === 1 ? "" : "s"}`}
       />
@@ -182,7 +177,6 @@ export function Summary({ stats, transactions }: { stats: TransactionStats | nul
         className={SLOTS.fees}
         label="Fees paid"
         icon={CoinsDollarIcon}
-        tone="border-foreground/[0.08] bg-foreground/[0.04] text-foreground/80"
         value="—"
         sub="Not recorded yet"
       />
