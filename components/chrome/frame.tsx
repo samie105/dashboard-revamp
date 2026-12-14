@@ -450,7 +450,7 @@ function SearchField({ className }: { className?: string }) {
         }}
         className="min-w-0 flex-1 bg-transparent text-[13.5px] text-foreground outline-none placeholder:text-muted-foreground/70"
       />
-      <kbd className="hidden h-7 shrink-0 items-center rounded-lg border border-foreground/[0.08] bg-foreground/[0.03] px-2 font-sans text-[11px] font-semibold text-muted-foreground sm:inline-flex">
+      <kbd className="hidden h-7 shrink-0 items-center rounded-lg border border-foreground/[0.08] bg-foreground/[0.03] px-2 font-sans text-[11px] font-semibold text-muted-foreground 2xl:inline-flex">
         {mac ? "⌘ K" : "Ctrl K"}
       </kbd>
     </label>
@@ -710,15 +710,16 @@ function TopBar({ onMenu, onDeposit }: { onMenu: () => void; onDeposit: () => vo
       <div className="flex shrink-0 items-center gap-0.5 sm:gap-2">
         {/* Buy is the bar's one gold action; on a phone each screen leads with its own Buy / Sell. */}
         <BuySellActions size="md" className="hidden md:flex" />
-        {/* Deposit: the wallet's own addresses, the same dialog everywhere. */}
+        {/* Deposit: the wallet's own addresses, the same dialog everywhere. Between md and 2xl the bar has no room
+            beside Buy / Sell and search, so Deposit stays on the home actions and the wallet there. */}
         <button
           type="button"
           onClick={onDeposit}
           aria-label="Deposit"
-          className="ws-tonal group flex size-10 items-center justify-center gap-2 rounded-xl text-[14px] font-semibold text-foreground xl:w-auto xl:px-4"
+          className="ws-tonal group flex size-11 items-center justify-center gap-2 rounded-xl text-[14px] font-semibold text-foreground md:hidden 2xl:flex 2xl:h-10 2xl:w-auto 2xl:px-4"
         >
           <Icon icon={Download04Icon} className="size-[17px] transition-transform duration-300 group-hover:translate-y-0.5" strokeWidth={2} />
-          <span className="hidden xl:inline">Deposit</span>
+          <span className="hidden 2xl:inline">Deposit</span>
         </button>
 
         <NavMenu label="Assets" entries={ASSETS_MENU} align="right" className="hidden 2xl:block" />

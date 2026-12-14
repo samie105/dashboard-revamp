@@ -345,7 +345,7 @@ function MarketList() {
             aria-selected={tab === t.key}
             onClick={() => setPicked(t.key)}
             className={cn(
-              "relative h-9 shrink-0 rounded-full px-3.5 text-[14px] font-semibold transition-colors",
+              "relative h-11 shrink-0 rounded-full px-3.5 text-[14px] font-semibold transition-colors",
               tab === t.key ? "text-foreground" : "text-muted-foreground",
             )}
           >

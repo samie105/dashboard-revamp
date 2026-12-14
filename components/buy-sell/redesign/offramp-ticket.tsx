@@ -351,12 +351,10 @@ export function OfframpTicket({
       {requoteNotice && <TradeNotice title="That price is no longer available. Get a fresh one to continue." />}
       {error && <FiatErrorDetail error={error} />}
 
-      <div className="flex flex-col gap-4">
-        <TradeCta sticky label={ctaLabel} onClick={onCta} disabled={ctaDisabled} busy={submitting} />
-        <p className="text-center text-[12.5px] leading-relaxed text-muted-foreground">
-          {quote ? "You'll check the final amount before you sign. A price doesn't hold your funds." : "You'll see the exact amount before you sign anything."}
-        </p>
-      </div>
+      <TradeCta sticky label={ctaLabel} onClick={onCta} disabled={ctaDisabled} busy={submitting} />
+      <p className="-mt-4 text-center text-[12.5px] leading-relaxed text-muted-foreground">
+        {quote ? "You'll check the final amount before you sign. A price doesn't hold your funds." : "You'll see the exact amount before you sign anything."}
+      </p>
     </div>
   )
 }

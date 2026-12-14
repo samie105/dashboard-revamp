@@ -278,14 +278,14 @@ export function NeutralSellFlow({ variant = "page", railSwitcher, onOrderPlaced,
 
         {compare.error ? <FiatErrorDetail error={describeFiatError(compare.error)} /> : null}
 
-        <div className="flex flex-col gap-4">
+        <div className="contents">
           <TradeCta sticky
             label={!amount.trim() ? "Enter an amount" : "See what you'll get"}
             busy={compare.isPending}
             disabled={!route || !isValidAmount(amount) || compare.isPending || !wallet.data?.id}
             onClick={() => route && compare.mutate({ route, amount })}
           />
-          <button type="button" onClick={onUseOtherCurrency} className="self-center text-[13px] font-semibold text-muted-foreground underline-offset-2 hover:text-foreground hover:underline">
+          <button type="button" onClick={onUseOtherCurrency} className="-mt-4 self-center text-[13px] font-semibold text-muted-foreground underline-offset-2 hover:text-foreground hover:underline">
             Sell for a different currency
           </button>
         </div>
@@ -303,10 +303,10 @@ export function NeutralSellFlow({ variant = "page", railSwitcher, onOrderPlaced,
           ))}
         </div>
         {expired && <TradeNotice tone="warning" title="These prices have expired" detail="Go back and refresh the options." />}
-        <div className="flex flex-col gap-4">
+        <div className="contents">
           <TradeCta sticky label="Continue" disabled={!selected || expired} onClick={() => setStage("payout")} />
           {selected && !expired && (
-            <p className="text-center text-[12.5px] tabular-nums text-muted-foreground">
+            <p className="-mt-4 text-center text-[12.5px] tabular-nums text-muted-foreground">
               Prices hold for {Math.floor(secondsLeft / 60)}:{String(secondsLeft % 60).padStart(2, "0")}
             </p>
           )}
@@ -366,14 +366,14 @@ export function NeutralSellFlow({ variant = "page", railSwitcher, onOrderPlaced,
       {expired && <TradeNotice tone="warning" title="These prices have expired" detail="Go back and refresh the options." />}
       {placeOrder.error ? <FiatErrorDetail error={describeFiatError(placeOrder.error)} /> : null}
 
-      <div className="flex flex-col gap-3">
+      <div className="contents">
         <TradeCta sticky
           label="Review and sell"
           busy={placeOrder.isPending}
           disabled={!accountReady || expired || placeOrder.isPending || !wallet.data?.id}
           onClick={() => placeOrder.mutate()}
         />
-        <TradeGhost label="Start over" onClick={backToAmount} />
+        <div className="-mt-5"><TradeGhost label="Start over" onClick={backToAmount} /></div>
       </div>
     </div>,
     false,

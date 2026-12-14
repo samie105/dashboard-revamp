@@ -2624,7 +2624,7 @@ export function TradeClient() {
                 type="button"
                 aria-selected={phoneView === v}
                 onClick={() => setPhoneView(v)}
-                className={cn("h-9 rounded-full text-[13px] font-semibold capitalize transition-colors", phoneView === v ? "ws-tonal text-foreground" : "text-muted-foreground")}
+                className={cn("h-11 rounded-full text-[13px] font-semibold capitalize transition-colors", phoneView === v ? "ws-tonal text-foreground" : "text-muted-foreground")}
               >
                 {v}
               </button>

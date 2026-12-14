@@ -45,7 +45,7 @@ function FavoriteButton({ label, on, onToggle }: { label: string; on: boolean; o
       aria-pressed={on}
       aria-label={on ? `Remove ${label} from favourites` : `Add ${label} to favourites`}
       className={cn(
-        "flex size-7 shrink-0 items-center justify-center rounded-lg transition-all duration-200 hover:bg-foreground/[0.05] active:scale-90",
+        "flex size-7 shrink-0 items-center justify-center rounded-lg transition-all max-md:size-11 duration-200 hover:bg-foreground/[0.05] active:scale-90",
         on ? "text-primary" : "text-muted-foreground/40 hover:text-muted-foreground",
       )}
     >

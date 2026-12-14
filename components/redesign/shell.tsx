@@ -518,7 +518,7 @@ function SearchField({ className }: { className?: string }) {
     <div ref={wrap} className={cn("relative", className)}>
       <label
         className={cn(
-          "group flex h-11 items-center gap-2.5 rounded-full border border-white/[0.07] bg-white/[0.03] pr-1.5 pl-4 transition-all duration-200",
+          "group flex h-11 min-w-0 flex-1 items-center gap-2.5 rounded-full border border-white/[0.07] bg-white/[0.03] pr-1.5 pl-4 transition-all duration-200",
           "focus-within:border-primary/45 focus-within:bg-white/[0.045] focus-within:shadow-[0_0_0_4px_color-mix(in_oklab,var(--primary)_10%,transparent)] hover:border-white/[0.12]"
         )}
       >
@@ -555,7 +555,7 @@ function SearchField({ className }: { className?: string }) {
             <Icon icon={Cancel01Icon} className="size-3.5" />
           </button>
         ) : (
-          <kbd className="hidden h-7 shrink-0 items-center rounded-lg border border-white/[0.08] bg-white/[0.03] px-2 font-sans text-[11px] font-semibold text-muted-foreground sm:inline-flex">
+          <kbd className="hidden h-7 shrink-0 items-center rounded-lg border border-white/[0.08] bg-white/[0.03] px-2 font-sans text-[11px] font-semibold text-muted-foreground 2xl:inline-flex">
             {mac ? "⌘ K" : "Ctrl K"}
           </kbd>
         )}
@@ -879,7 +879,7 @@ function TopBar({ onMenu }: { onMenu: () => void }) {
         <BuySellActions buyHref={PREVIEW_ROUTES.buy} sellHref={PREVIEW_ROUTES.sell} size="md" className="hidden md:flex" />
         <Link
           href={walletHref("deposit")}
-          className="ws-tonal group hidden h-10 items-center gap-2 rounded-xl px-4 text-[14px] font-semibold text-foreground xl:flex"
+          className="ws-tonal group hidden h-10 items-center gap-2 rounded-xl px-4 text-[14px] font-semibold text-foreground 2xl:flex"
         >
           <Icon
             icon={Download04Icon}
