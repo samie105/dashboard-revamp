@@ -128,7 +128,7 @@ function AmountBox({
 }
 
 const amountInput =
-  "min-w-0 flex-1 bg-transparent font-display text-[30px] font-semibold leading-none tracking-[-0.03em] tabular-nums text-foreground outline-none placeholder:text-muted-foreground/30 sm:text-[34px]"
+  "min-w-0 flex-1 bg-transparent font-display text-[36px] font-semibold leading-none tracking-[-0.035em] tabular-nums text-foreground outline-none placeholder:text-muted-foreground/30 sm:text-[40px]"
 
 function clean(v: string) {
   return v.replace(/[^0-9.]/g, "").replace(/(\..*)\./g, "$1")

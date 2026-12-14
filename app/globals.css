@@ -4057,11 +4057,12 @@ tr:hover > .ds-cell { background: color-mix(in oklab, var(--foreground) 2.5%, tr
   background-color: color-mix(in oklab, var(--foreground) 14%, transparent);
 }
 
-/* A form's submit, pinned above the phone dock (12px inset + 59px capsule + a 13px gap) while the form scrolls. */
+/* A form's submit, pinned above the phone dock (12px inset + 59px capsule + a 13px gap = 84px) while the form scrolls.
+   Sticky offsets count from inside the scroller's padding, and the frame's <main> has pb-28 (112px) on phones: 84 - 112. */
 @media (max-width: 767px) {
   .ws-dock-sticky {
     position: sticky;
-    bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(env(safe-area-inset-bottom, 0px) - 28px);
     z-index: 10;
     box-shadow: 0 -12px 28px -8px var(--background), 0 8px 20px -10px rgb(0 0 0 / 0.6);
   }
