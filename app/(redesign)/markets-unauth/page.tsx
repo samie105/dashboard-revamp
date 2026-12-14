@@ -29,11 +29,11 @@ export default function MarketsUnauthPage() {
       <Rise delay={40}>
         <Tape />
       </Rise>
-      <Rise delay={80} className="max-md:order-1">
+      <Rise delay={80} className="max-lg:order-1">
         <MarketStats />
       </Rise>
       {/* The movers as overview tiles over a full-width board (on a phone they follow the list). */}
-      <Rise delay={110} className="max-md:order-1">
+      <Rise delay={110} className="max-lg:order-1">
         <Movers />
       </Rise>
       <Rise delay={140}>

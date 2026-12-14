@@ -263,16 +263,16 @@ export function MarketsPage({ coins, globalStats, error }: { coins: CoinData[]; 
               <Tape coins={source} changeOf={changeOf} />
             </Rise>
           )}
-          {/* On a phone the list comes first, the way an exchange opens; the overview cards follow it. */}
-          <Rise delay={80} className="max-md:order-1">
+          {/* Below lg the list comes first, the way an exchange opens; the overview cards follow it. */}
+          <Rise delay={80} className="max-lg:order-1">
             {isFutures ? <FuturesStats markets={futuresMarkets} loading={futuresLoading} /> : <MarketStats coins={source} changeOf={changeOf} globalStats={globalStats} movesKnown={movesKnown} />}
           </Rise>
           {/* The movers as overview tiles over a full-width board (on a phone they follow the list). */}
-          <Rise delay={110} className="max-md:order-1">
+          <Rise delay={110} className="max-lg:order-1">
             <Movers gainers={movers.gainers} losers={movers.losers} active={movers.active} window={isFutures ? "24h" : "7d"} loading={isFutures ? futuresLoading : !movesKnown} rows={3} />
           </Rise>
           <Rise delay={140}>{table}</Rise>
-          <Rise delay={240} className="max-md:order-1">
+          <Rise delay={240} className="max-lg:order-1">
             {isFutures ? (
               <MyPositions positions={positions} loading={positionsLoading} />
             ) : (

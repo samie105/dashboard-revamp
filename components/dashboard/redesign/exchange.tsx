@@ -50,8 +50,12 @@ export function LivePrice({ value, className }: { value: number; className?: str
     setTick((t) => ({ dir: value > prev ? "up" : "down", n: t.n + 1 }))
   }
   return (
-    <span key={tick.n} className={cn("-mx-1 rounded-md px-1 tabular-nums", tick.dir && `ws-live-${tick.dir}`, className)}>
-      <RollingAmount value={formatPrice(value)} />
+    // The key sits on the tint only: remounting RollingAmount would lose the value it rolls from.
+    <span className={cn("relative -mx-1 rounded-md px-1 tabular-nums", className)}>
+      <span key={tick.n} aria-hidden className={cn("pointer-events-none absolute inset-0 rounded-md", tick.dir && `ws-live-${tick.dir}`)} />
+      <span className="relative">
+        <RollingAmount value={formatPrice(value)} />
+      </span>
     </span>
   )
 }
@@ -513,7 +517,7 @@ export function FeaturedPair({ coins, className }: { coins: BoardCoin[]; classNa
               role="tab"
               aria-selected={x.key === c.key}
               onClick={() => setKey(x.key)}
-              className={cn("relative h-9 rounded-full px-3 text-[12.5px] font-semibold transition-colors", x.key === c.key ? "text-foreground" : "text-muted-foreground hover:text-foreground")}
+              className={cn("relative h-11 rounded-full px-3 text-[12.5px] font-semibold transition-colors md:h-9", x.key === c.key ? "text-foreground" : "text-muted-foreground hover:text-foreground")}
             >
               {x.key === c.key && <motion.span layoutId="spotlight-tab" transition={SLIDE} className="absolute inset-0 rounded-full bg-foreground/[0.08]" />}
               <span className="relative">{x.symbol}</span>
@@ -561,8 +565,9 @@ export function FeaturedPair({ coins, className }: { coins: BoardCoin[]; classNa
 }
 
 /* ── Convert ──────────────────────────────────────────────────────────────
-   USDT into a listed coin in two taps; the quote, fee and confirm stay in
-   Swap. `hrefFor` decides the link (the live app pre-picks the pair). */
+   The live USDT rate of a listed coin, and the way into Swap, where the
+   quote, fee and confirm stay. `hrefFor` decides the link; the live app
+   passes ?from / ?to, which Swap means to read (see the CTA's note). */
 
 export function QuickConvert({ coins, hrefFor, buyHref, className }: { coins: BoardCoin[]; hrefFor: (symbol: string) => string; buyHref: string; className?: string }) {
   const [key, setKey] = React.useState<string | null>(null)
@@ -572,7 +577,7 @@ export function QuickConvert({ coins, hrefFor, buyHref, className }: { coins: Bo
     <Panel className={cn("flex flex-col gap-4 p-4 md:p-5", className)}>
       <div className="flex flex-col gap-0.5">
         <h2 className="font-display text-[16px] font-semibold tracking-[-0.01em] text-foreground">Convert</h2>
-        <p className="text-[12.5px] text-muted-foreground">Swap USDT for a listed coin. You see the quote and fee before you confirm.</p>
+        <p className="text-[12.5px] text-muted-foreground">USDT into a listed coin, at the live rate. Swap shows the quote and fee before you confirm.</p>
       </div>
 
       <div className="flex flex-col gap-1.5 rounded-2xl bg-foreground/[0.04] p-1.5">
@@ -615,7 +620,9 @@ export function QuickConvert({ coins, hrefFor, buyHref, className }: { coins: Bo
 
       <div className="flex flex-col gap-2">
         <Link href={hrefFor(c.symbol)} className="press ws-tonal flex h-11 items-center justify-center gap-1.5 rounded-xl text-[13.5px] font-semibold text-foreground">
-          Convert to {c.symbol}
+          {/* Not "Convert to X": Swap reads ?from / ?to but doesn't apply them yet (its init effect runs before
+              it has read the URL), so the pair it opens on is its own default. */}
+          Open Swap
           <Icon icon={ArrowRight01Icon} className="size-4" strokeWidth={2} />
         </Link>
         <Link href={buyHref} className="text-center text-[12.5px] font-medium text-muted-foreground transition-colors hover:text-foreground">
