@@ -35,7 +35,7 @@ function BlockHeader({ title, subtitle, href }: { title: string; subtitle: strin
 
 function BlockNote({ title, description, cta }: { title: string; description: string; cta?: { label: string; href: string } }) {
   return (
-    <div className="flex flex-1 flex-col items-center justify-center gap-1 px-6 py-12 text-center">
+    <div className="flex flex-1 flex-col items-center justify-center gap-1 px-6 py-5 text-center">
       <p className="text-[14px] font-semibold text-foreground">{title}</p>
       <p className="max-w-sm text-[13px] text-muted-foreground">{description}</p>
       {cta && (

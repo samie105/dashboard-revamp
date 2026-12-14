@@ -4080,3 +4080,21 @@ tr:hover > .ds-cell { background: color-mix(in oklab, var(--foreground) 2.5%, tr
     backdrop-filter: none !important;
   }
 }
+
+/* Round 2 (14 Dec 2026): a price that moved tints for a beat in its direction; a curve reveals left to right. */
+@keyframes ws-live-up {
+  from { background-color: color-mix(in oklab, var(--credit) 24%, transparent); color: var(--credit); }
+}
+@keyframes ws-live-down {
+  from { background-color: color-mix(in oklab, var(--debit) 24%, transparent); color: var(--debit); }
+}
+.ws-live-up { animation: ws-live-up 1.1s ease-out; }
+.ws-live-down { animation: ws-live-down 1.1s ease-out; }
+@keyframes ws-reveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+.ws-reveal { animation: ws-reveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .ws-reveal { animation: none; }
+}

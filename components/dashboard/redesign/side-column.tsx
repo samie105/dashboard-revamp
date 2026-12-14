@@ -398,7 +398,7 @@ export function MarketMood() {
         <p className="py-8 text-center text-[13px] text-muted-foreground">Market sentiment isn&apos;t available right now.</p>
       ) : (
       <div className="flex items-center gap-5">
-        <div className="relative w-[180px] shrink-0">
+        <div className="relative w-[150px] shrink-0 2xl:w-[180px]">
           <svg viewBox="0 0 180 96" className="w-full overflow-visible" aria-hidden>
             <defs>
               <linearGradient id="mood-grad" x1="0" x2="1">
@@ -439,7 +439,7 @@ export function MarketMood() {
         {/* The preview's Yesterday / Last week rows, from the index's own past
             readings and labels. A row the index has no reading for is left out. */}
         {(reading.yesterday || reading.lastWeek) && (
-          <dl className="flex flex-1 flex-col gap-3 text-[13px]">
+          <dl className="flex min-w-0 flex-1 flex-col gap-3 text-[13px]">
             {[
               { k: "Yesterday", r: reading.yesterday },
               { k: "Last week", r: reading.lastWeek },
@@ -448,9 +448,9 @@ export function MarketMood() {
               .map(({ k, r }) => (
                 <div key={k} className="flex items-center justify-between gap-2 border-b border-foreground/[0.05] pb-3 last:border-b-0 last:pb-0">
                   <dt className="text-muted-foreground">{k}</dt>
-                  <dd className="font-semibold tabular-nums">
+                  <dd className="flex flex-col items-end font-semibold tabular-nums leading-tight">
                     {r.value}{" "}
-                    <span className={cn("text-[11.5px] font-medium", r.value >= 55 ? "text-credit" : r.value >= 45 ? "text-warning" : "text-debit")}>{r.classification}</span>
+                    <span className={cn("whitespace-nowrap text-[11.5px] font-medium", r.value >= 55 ? "text-credit" : r.value >= 45 ? "text-warning" : "text-debit")}>{r.classification}</span>
                   </dd>
                 </div>
               ))}

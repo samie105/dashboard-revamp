@@ -1,145 +1,24 @@
 "use client"
 
 /**
- * Home on a phone. The desktop composition stacked a greeting panel, a
- * verification card and a chart-sized portfolio panel before the first
- * number you act on — a full screen of preamble. Here the money is the
- * first thing on the page, the verbs sit under it, and the market is one
- * thumb-scroll away:
- *
- *   balance + P&L + Deposit → four round actions → one slim nudge → a
- *   tabbed market list (your holdings, hot, gainers, losers) → sentiment →
- *   recent trades.
- *
- * Same data as the desktop page (useDashboardData), same dialogs, same
- * privacy switch. Rendered under 768px only (dashboard.tsx).
+ * Pieces of the phone home that round 2's exchange home (dashboard.tsx) keeps:
+ * the dismissible verification nudge, the holdings rows of the markets board's
+ * Holdings tab, and the loading shape app/page.tsx shows while prices load.
  */
 
 import * as React from "react"
 import Link from "next/link"
 import { AnimatePresence, motion } from "motion/react"
-import {
-  ArrowDataTransferHorizontalIcon,
-  ArrowRight01Icon,
-  Cancel01Icon,
-  ChartCandlestickIcon,
-  Download04Icon,
-  HelpCircleIcon,
-  SecurityCheckIcon,
-  SentIcon,
-  ViewIcon,
-  ViewOffSlashIcon,
-} from "@/components/ws-icons/hugeicons"
+import { ArrowRight01Icon, Cancel01Icon, SecurityCheckIcon } from "@/components/ws-icons/hugeicons"
 import { cn } from "@/lib/utils"
 import { CoinAvatar } from "@/components/ui/coin-avatar"
-import { RollingAmount } from "@/components/ui/rolling-amount"
-import { BuySellActions } from "@/components/ui/buy-sell-actions"
-import { ModernReceiveModal } from "@/components/crypto/ModernReceiveModal"
-import { SendModal } from "@/components/crypto/SendModal"
-import { openWelcomeGuide } from "@/components/welcome-guide"
-import { formatPrice, formatQty, formatUSD } from "@/components/dashboard/redesign/format"
+import { formatQty, formatUSD } from "@/components/dashboard/redesign/format"
 import { holdingValue, useDashboardData } from "@/components/dashboard/redesign/data"
-import { Icon, Panel, SLIDE, usePrivacy, type IconSvg } from "@/components/dashboard/redesign/ui"
+import { Icon, Panel, usePrivacy } from "@/components/dashboard/redesign/ui"
 
 /** The same destination as the desktop greeting's "Verify now". */
 const VERIFICATION_URL = "https://www.worldstreetgold.com/verification"
 const VERIFY_DISMISSED_KEY = "ws:home:verify-dismissed"
-
-/* ── Balance ──────────────────────────────────────────────────────────── */
-
-function BalanceHead() {
-  const { hidden, toggle } = usePrivacy()
-  const { portfolio, history, dailyPnL, error } = useDashboardData()
-  const total = portfolio.total
-  const dayPct = history.changes.today
-  const up = dailyPnL >= 0
-
-  return (
-    <section data-onboarding="dash-greeting" className="relative pt-1">
-      <div className="relative flex items-center gap-1.5">
-        <h2 className="text-[13.5px] font-medium text-muted-foreground">Total assets</h2>
-        <button
-          type="button"
-          onClick={toggle}
-          aria-label={hidden ? "Show balances" : "Hide balances"}
-          aria-pressed={hidden}
-          className={cn(
-            "-m-1.5 flex size-8 items-center justify-center rounded-full transition-colors active:bg-foreground/[0.06]",
-            hidden ? "text-primary" : "text-muted-foreground",
-          )}
-        >
-          <Icon icon={hidden ? ViewOffSlashIcon : ViewIcon} className="size-[16px]" />
-        </button>
-      </div>
-
-      <div className="relative mt-1.5 min-w-0 font-display text-[38px] font-semibold leading-none tracking-[-0.045em] text-foreground tabular-nums min-[400px]:text-[42px]">
-        {error ? (
-          <span className="text-[15px] font-medium tracking-normal text-muted-foreground">Prices aren&apos;t loading</span>
-        ) : hidden ? (
-          <span className="tracking-[0.04em]">••••••</span>
-        ) : (
-          <RollingAmount value={formatUSD(total)} />
-        )}
-      </div>
-
-      <p className="relative mt-2.5 flex flex-wrap items-baseline gap-x-1.5 text-[13px] text-muted-foreground">
-        <span>Today&apos;s P&amp;L</span>
-        {hidden ? (
-          <span className="font-semibold text-foreground/80">••••</span>
-        ) : dailyPnL === 0 && dayPct === null ? (
-          <span className="font-semibold tabular-nums text-foreground/80">{formatUSD(0)}</span>
-        ) : (
-          <span className={cn("font-semibold tabular-nums", up ? "text-credit" : "text-debit")}>
-            {`${up ? "+" : "−"}${formatUSD(Math.abs(dailyPnL))}`}
-            {dayPct !== null && ` (${dayPct >= 0 ? "+" : "−"}${Math.abs(dayPct).toFixed(2)}%)`}
-          </span>
-        )}
-      </p>
-
-      <BuySellActions className="mt-4" buyAttrs={{ "data-vivid-target": "go-fiat-buy", "data-vivid-label": "Buy crypto with African local currency or USD" }} />
-    </section>
-  )
-}
-
-/* ── Actions ──────────────────────────────────────────────────────────── */
-
-type Action = { label: string; icon: IconSvg; href?: string; onClick?: () => void; vivid?: { target: string; label: string } }
-
-function ActionRow({ onDeposit, onSend }: { onDeposit: () => void; onSend: () => void }) {
-  const actions: Action[] = [
-    { label: "Deposit", icon: Download04Icon, onClick: onDeposit, vivid: { target: "open-deposit", label: "Show your wallet addresses to deposit crypto" } },
-    { label: "Send", icon: SentIcon, onClick: onSend, vivid: { target: "open-send", label: "Send crypto out of your wallet" } },
-    { label: "Swap", icon: ArrowDataTransferHorizontalIcon, href: "/swap" },
-    { label: "Trade", icon: ChartCandlestickIcon, href: "/trade" },
-    // The welcome guide asks people to reopen it from Home.
-    { label: "Guide", icon: HelpCircleIcon, onClick: openWelcomeGuide, vivid: { target: "open-welcome-guide", label: "Open the guide to Worldstreet" } },
-  ]
-  return (
-    <nav aria-label="Quick actions" data-onboarding="dash-actions" className="grid grid-cols-5 gap-1">
-      {actions.map((a) => {
-        const body = (
-          <>
-            <span className="ws-tonal flex size-12 items-center justify-center rounded-full text-foreground transition-colors group-active:text-primary">
-              <Icon icon={a.icon} className="size-[20px]" strokeWidth={1.8} />
-            </span>
-            <span className="text-[12px] font-medium text-foreground/85">{a.label}</span>
-          </>
-        )
-        const cls = "group flex flex-col items-center gap-2 rounded-2xl py-1 outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
-        const vivid = a.vivid ? { "data-vivid-target": a.vivid.target, "data-vivid-label": a.vivid.label } : {}
-        return a.href ? (
-          <Link key={a.label} href={a.href} className={cls} {...vivid}>
-            {body}
-          </Link>
-        ) : (
-          <button key={a.label} type="button" onClick={a.onClick} className={cls} {...vivid}>
-            {body}
-          </button>
-        )
-      })}
-    </nav>
-  )
-}
 
 /* ── Verification nudge ───────────────────────────────────────────────────
    One line, dismissible. The app has no verification status to hide it by,
@@ -162,7 +41,7 @@ function readDismissed() {
   }
 }
 
-function VerifyNudge() {
+export function VerifyNudge() {
   // Server snapshot says "shown": most people haven't dismissed it, and the
   // strip appearing after hydration would shove the list under a thumb.
   const dismissed = React.useSyncExternalStore(subscribeStorage, readDismissed, () => false)
@@ -185,15 +64,15 @@ function VerifyNudge() {
           transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
           className="overflow-hidden"
         >
-          <div className="relative flex items-center gap-3 overflow-hidden rounded-2xl border border-primary/20 bg-[linear-gradient(100deg,color-mix(in_oklab,var(--primary)_11%,transparent),color-mix(in_oklab,var(--primary)_3%,transparent))] py-2.5 pl-3 pr-1.5">
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary">
+          <div className="relative flex items-center gap-3 overflow-hidden rounded-2xl border border-foreground/[0.08] bg-foreground/[0.03] py-2.5 pl-3 pr-1.5">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-foreground/[0.06] text-primary">
               <Icon icon={SecurityCheckIcon} className="size-[19px]" strokeWidth={1.9} />
             </span>
             <a href={VERIFICATION_URL} className="flex min-w-0 flex-1 flex-col leading-tight">
               <span className="text-[13.5px] font-semibold text-foreground">Verify your identity</span>
               <span className="truncate text-[12px] text-muted-foreground">Unlock higher limits and more features</span>
             </a>
-            <a href={VERIFICATION_URL} aria-hidden tabIndex={-1} className="text-primary">
+            <a href={VERIFICATION_URL} aria-hidden tabIndex={-1} className="text-muted-foreground">
               <Icon icon={ArrowRight01Icon} className="size-[18px]" strokeWidth={2} />
             </a>
             <button
@@ -211,86 +90,17 @@ function VerifyNudge() {
   )
 }
 
-/* ── Market list ──────────────────────────────────────────────────────────
-   One list, four views. Holdings leads when there are any: on Home the first
-   question is "what do I own and how is it doing", the market second. */
+/* ── Holdings rows ────────────────────────────────────────────────────── */
 
-type ListTab = "holdings" | "hot" | "gainers" | "losers"
 const LIST_ROWS = 8
 
-function ChangePill({ value }: { value: number | null }) {
-  if (value === null || !Number.isFinite(value)) {
-    return <span className="flex h-8 min-w-[78px] items-center justify-center rounded-lg bg-foreground/[0.06] text-[13px] font-semibold text-muted-foreground">—</span>
-  }
-  const up = value >= 0
-  return (
-    <span
-      className={cn(
-        "flex h-8 min-w-[78px] items-center justify-center rounded-lg px-2 text-[13px] font-semibold tabular-nums",
-        up ? "bg-credit/[0.14] text-credit" : "bg-debit/[0.14] text-debit",
-      )}
-    >
-      {up ? "+" : "−"}
-      {Math.abs(value).toFixed(2)}%
-    </span>
-  )
-}
-
-function RowSkeleton() {
-  return (
-    <div aria-hidden className="flex items-center gap-3 py-3">
-      <span className="skel size-9 shrink-0 rounded-full" />
-      <span className="flex flex-1 flex-col gap-1.5">
-        <span className="skel h-3 w-16 rounded-md" />
-        <span className="skel h-2.5 w-24 rounded-md" />
-      </span>
-      <span className="skel h-8 w-[78px] rounded-lg" />
-    </div>
-  )
-}
-
-function MarketList() {
-  const { coins, holdings, holdingsSettled } = useDashboardData()
+export function HoldingsList() {
+  const { holdings } = useDashboardData()
   const { hidden } = usePrivacy()
   const owned = holdings.filter((h) => holdingValue(h) >= 0.01)
-  const [picked, setPicked] = React.useState<ListTab | null>(null)
-  // Until the person picks, follow the data: holdings once there are some.
-  const tab: ListTab = picked ?? (holdingsSettled && owned.length > 0 ? "holdings" : "hot")
-
-  const priced = coins.filter((c) => c.price > 0 && Number.isFinite(c.change24h))
-  const hasMoves = priced.some((c) => c.change24h !== 0)
-  const marketRows =
-    tab === "hot"
-      ? [...priced].sort((a, b) => (b.volume24h || 0) - (a.volume24h || 0))
-      : tab === "gainers"
-        ? priced.filter((c) => c.change24h > 0).sort((a, b) => b.change24h - a.change24h)
-        : priced.filter((c) => c.change24h < 0).sort((a, b) => a.change24h - b.change24h)
-
-  const tabs: { key: ListTab; label: string }[] = [
-    { key: "holdings", label: "Holdings" },
-    { key: "hot", label: "Hot" },
-    { key: "gainers", label: "Gainers" },
-    { key: "losers", label: "Losers" },
-  ]
-
-  let body: React.ReactNode
-  if (tab === "holdings") {
-    body = !holdingsSettled ? (
-      <>
-        <RowSkeleton />
-        <RowSkeleton />
-        <RowSkeleton />
-      </>
-    ) : owned.length === 0 ? (
-      <div className="flex flex-col items-center gap-1 py-8 text-center">
-        <p className="text-[14px] font-semibold text-foreground">Nothing here yet</p>
-        <p className="max-w-[260px] text-[12.5px] text-muted-foreground">Deposit or buy crypto and your coins show up here with their live value.</p>
-        <Link href="/buy" className="mt-3 inline-flex h-9 items-center rounded-full border border-foreground/[0.1] px-4 text-[13px] font-semibold text-foreground active:bg-foreground/[0.05]">
-          Buy crypto
-        </Link>
-      </div>
-    ) : (
-      owned.slice(0, LIST_ROWS).map((h) => (
+  return (
+    <div className="flex flex-col">
+      {owned.slice(0, LIST_ROWS).map((h) => (
         <Link key={h.symbol} href="/wallet/modern" className="-mx-2 flex items-center gap-3 rounded-xl px-2 py-3 active:bg-foreground/[0.04]">
           <CoinAvatar symbol={h.symbol} size="lg" className="size-9 ring-1 ring-foreground/10" />
           <span className="flex min-w-0 flex-1 flex-col leading-tight">
@@ -304,93 +114,20 @@ function MarketList() {
             </span>
           </span>
         </Link>
-      ))
-    )
-  } else if (priced.length === 0) {
-    body = <p className="py-8 text-center text-[13px] text-muted-foreground">Market prices aren&apos;t available right now.</p>
-  } else if (tab !== "hot" && (!hasMoves || marketRows.length === 0)) {
-    body = (
-      <p className="py-8 text-center text-[13px] text-muted-foreground">
-        {!hasMoves ? "24-hour changes aren't available right now." : tab === "gainers" ? "Nothing is up in the last 24 hours." : "Nothing is down in the last 24 hours."}
-      </p>
-    )
-  } else {
-    body = marketRows.slice(0, LIST_ROWS).map((c) => (
-      <Link key={c.id || c.symbol} href={`/trade?symbol=${encodeURIComponent(c.symbol)}`} className="-mx-2 flex items-center gap-3 rounded-xl px-2 py-3 active:bg-foreground/[0.04]">
-        <CoinAvatar symbol={c.symbol} src={c.image} size="lg" className="size-9 ring-1 ring-foreground/10" />
-        <span className="flex min-w-0 flex-1 flex-col leading-tight">
-          <span className="text-[15px] font-semibold text-foreground">
-            {c.symbol}
-            <span className="text-[12px] font-medium text-muted-foreground"> / USD</span>
-          </span>
-          <span className="truncate text-[12px] text-muted-foreground">
-            {c.name}
-            {c.volume24h > 0 && ` · ${formatUSD(c.volume24h, { compact: true })}`}
-          </span>
-        </span>
-        <span className="text-right text-[14.5px] font-semibold tabular-nums text-foreground">{formatPrice(c.price)}</span>
-        <ChangePill value={hasMoves ? c.change24h : null} />
-      </Link>
-    ))
-  }
-
-  return (
-    <Panel className="flex flex-col px-4 pb-2 pt-3.5" data-onboarding="dash-markets">
-      <div role="tablist" aria-label="Market list" className="-mx-1 flex items-center gap-1 overflow-x-auto pb-1 [scrollbar-width:none]">
-        {tabs.map((t) => (
-          <button
-            key={t.key}
-            type="button"
-            role="tab"
-            aria-selected={tab === t.key}
-            onClick={() => setPicked(t.key)}
-            className={cn(
-              "relative h-11 shrink-0 rounded-full px-3.5 text-[14px] font-semibold transition-colors",
-              tab === t.key ? "text-foreground" : "text-muted-foreground",
-            )}
-          >
-            {tab === t.key && <motion.span layoutId="home-list-tab" transition={SLIDE} className="absolute inset-0 rounded-full bg-foreground/[0.07]" />}
-            <span className="relative">{t.label}</span>
-          </button>
-        ))}
-      </div>
-
-      <div className="flex flex-col divide-y divide-foreground/[0.04]">{body}</div>
-
-      <Link
-        href={tab === "holdings" ? "/wallet/modern" : "/trading/markets"}
-        className="mt-1 flex h-11 items-center justify-center gap-1 border-t border-foreground/[0.05] text-[13px] font-semibold text-primary"
-      >
-        {tab === "holdings" ? "View wallet" : "View all markets"}
-        <Icon icon={ArrowRight01Icon} className="size-4" strokeWidth={2} />
-      </Link>
-    </Panel>
+      ))}
+    </div>
   )
 }
 
-/* ── Composition ──────────────────────────────────────────────────────── */
-
-export function MobileHome({ after }: { after?: React.ReactNode }) {
-  const [receiveOpen, setReceiveOpen] = React.useState(false)
-  const [sendOpen, setSendOpen] = React.useState(false)
+function RowSkeleton() {
   return (
-    <div className="flex flex-col gap-5">
-      <div className="rise">
-        <BalanceHead />
-      </div>
-      <div className="rise" style={{ "--rise-delay": "60ms" } as React.CSSProperties}>
-        <ActionRow onDeposit={() => setReceiveOpen(true)} onSend={() => setSendOpen(true)} />
-      </div>
-      {/* empty:hidden — once dismissed, no stray gap where the strip was. */}
-      <div className="rise empty:hidden" style={{ "--rise-delay": "90ms" } as React.CSSProperties}>
-        <VerifyNudge />
-      </div>
-      <div className="rise" style={{ "--rise-delay": "120ms" } as React.CSSProperties}>
-        <MarketList />
-      </div>
-      {after}
-      <ModernReceiveModal open={receiveOpen} onOpenChange={setReceiveOpen} />
-      <SendModal open={sendOpen} onOpenChange={setSendOpen} />
+    <div aria-hidden className="flex items-center gap-3 py-3">
+      <span className="skel size-9 shrink-0 rounded-full" />
+      <span className="flex flex-1 flex-col gap-1.5">
+        <span className="skel h-3 w-16 rounded-md" />
+        <span className="skel h-2.5 w-24 rounded-md" />
+      </span>
+      <span className="skel h-8 w-[78px] rounded-lg" />
     </div>
   )
 }
