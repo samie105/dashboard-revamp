@@ -18,7 +18,6 @@ import * as React from "react"
 import Link from "next/link"
 import { AnimatePresence, motion } from "motion/react"
 import {
-  ArrowDown01Icon,
   ArrowDownDoubleIcon,
   BankIcon,
   CreditCardIcon,
@@ -30,6 +29,8 @@ import { cn } from "@/lib/utils"
 import { CoinAvatar } from "@/components/ui/coin-avatar"
 import { QuoteClock } from "@/components/ui/quote-clock"
 import { PREVIEW_ROUTES } from "@/components/preview/routes"
+// one picker for both buy pages: a dropdown on wide screens, a bottom sheet on a phone
+import { Picker, type PickerItem } from "@/components/buy-sell/redesign/ticket-parts"
 import {
   ASSETS,
   BUY_METHODS,
@@ -53,85 +54,6 @@ const METHOD_ICON: Record<string, IconSvg> = {
   card: CreditCardIcon,
   bank: BankIcon,
   p2p: UserSwitchIcon,
-}
-
-/* ── Picker (asset or currency) ───────────────────────────────────────── */
-
-type PickerItem = { key: string; label: string; sub: string; art: React.ReactNode }
-
-function Picker({ items, value, onChange, label }: { items: PickerItem[]; value: string; onChange: (key: string) => void; label: string }) {
-  const [open, setOpen] = React.useState(false)
-  const wrap = React.useRef<HTMLDivElement>(null)
-  const current = items.find((i) => i.key === value) ?? items[0]
-
-  React.useEffect(() => {
-    if (!open) return
-    const onDown = (e: PointerEvent) => !wrap.current?.contains(e.target as Node) && setOpen(false)
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false)
-    window.addEventListener("pointerdown", onDown)
-    window.addEventListener("keydown", onKey)
-    return () => {
-      window.removeEventListener("pointerdown", onDown)
-      window.removeEventListener("keydown", onKey)
-    }
-  }, [open])
-
-  return (
-    <div ref={wrap} className="relative shrink-0">
-      <button
-        type="button"
-        aria-label={label}
-        aria-haspopup="listbox"
-        aria-expanded={open}
-        onClick={() => setOpen((v) => !v)}
-        className={cn(
-          "flex h-11 items-center gap-2 rounded-full border bg-white/[0.04] pl-1.5 pr-3 transition-colors",
-          open ? "border-primary/45" : "border-white/[0.09] hover:border-white/[0.16]",
-        )}
-      >
-        {current.art}
-        <span className="text-[14.5px] font-semibold text-foreground">{current.label}</span>
-        <Icon icon={ArrowDown01Icon} className={cn("size-4 text-muted-foreground transition-transform duration-300", open && "rotate-180")} strokeWidth={2} />
-      </button>
-      <AnimatePresence>
-        {open && (
-          <motion.ul
-            role="listbox"
-            initial={{ opacity: 0, y: -4, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -4, scale: 0.98 }}
-            transition={{ duration: 0.16 }}
-            className="absolute right-0 top-full z-30 mt-2 w-[248px] origin-top-right rounded-2xl border border-white/[0.08] bg-[#141414]/98 p-1.5 shadow-[0_20px_50px_-12px_rgb(0_0_0/0.85)] backdrop-blur-xl"
-          >
-            {items.map((i) => (
-              <li key={i.key}>
-                <button
-                  type="button"
-                  role="option"
-                  aria-selected={i.key === value}
-                  onClick={() => {
-                    onChange(i.key)
-                    setOpen(false)
-                  }}
-                  className={cn(
-                    "flex w-full items-center gap-3 rounded-xl px-2.5 py-2 text-left transition-colors hover:bg-white/[0.05]",
-                    i.key === value && "bg-primary/[0.08]",
-                  )}
-                >
-                  {i.art}
-                  <span className="flex min-w-0 flex-1 flex-col leading-tight">
-                    <span className="text-[13.5px] font-semibold text-foreground">{i.label}</span>
-                    <span className="truncate text-[11.5px] text-muted-foreground">{i.sub}</span>
-                  </span>
-                  {i.key === value && <Icon icon={Tick02Icon} className="size-4 text-primary" strokeWidth={2.2} />}
-                </button>
-              </li>
-            ))}
-          </motion.ul>
-        )}
-      </AnimatePresence>
-    </div>
-  )
 }
 
 const assetItems: PickerItem[] = ASSETS.map((a) => ({
@@ -578,9 +500,10 @@ export function Ticket({
               disabled={!!blocker}
               onClick={place}
               className={cn(
-                "flex h-[52px] items-center justify-center rounded-2xl text-[15px] font-semibold transition-colors",
+                // sticky on a phone: the confirm stays in reach while the form scrolls under it
+                "flex h-[52px] items-center justify-center rounded-2xl text-[15px] font-semibold transition-colors max-md:sticky max-md:bottom-3 max-md:z-10 max-md:shadow-[0_8px_24px_-8px_rgb(0_0_0/0.7)]",
                 // Blocked reads as neutral grey, not faded gold.
-                blocker ? "border border-white/[0.07] bg-white/[0.04] text-muted-foreground" : "dash-gold-btn",
+                blocker ? "border border-white/[0.07] bg-card text-muted-foreground" : "dash-gold-btn",
               )}
             >
               {blocker ?? (buying ? `Buy ${formatCoin(coins, asset.symbol)}` : `Sell ${formatCoin(n, asset.symbol)}`)}

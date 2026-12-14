@@ -352,7 +352,7 @@ export function OfframpTicket({
       {error && <FiatErrorDetail error={error} />}
 
       <div className="flex flex-col gap-4">
-        <TradeCta label={ctaLabel} onClick={onCta} disabled={ctaDisabled} busy={submitting} />
+        <TradeCta sticky label={ctaLabel} onClick={onCta} disabled={ctaDisabled} busy={submitting} />
         <p className="text-center text-[12.5px] leading-relaxed text-muted-foreground">
           {quote ? "You'll check the final amount before you sign. A price doesn't hold your funds." : "You'll see the exact amount before you sign anything."}
         </p>

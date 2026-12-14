@@ -7,11 +7,13 @@
  */
 
 import * as React from "react"
+import { createPortal } from "react-dom"
 import { AnimatePresence, motion } from "motion/react"
 import { ArrowDown01Icon, ArrowDownDoubleIcon, Tick02Icon, Wallet02Icon } from "@/components/ws-icons/hugeicons"
 
 import { cn } from "@/lib/utils"
 import { Icon, SLIDE, type IconSvg } from "@/components/dashboard/redesign/ui"
+import { useMediaQuery } from "@/hooks/use-media-query"
 
 /* ── Picker (asset or currency) ───────────────────────────────────────── */
 
@@ -21,12 +23,14 @@ export type PickerItem = { key: string; label: string; sub: string; art: React.R
 export function Picker({ items, value, onChange, label, disabled = false }: { items: PickerItem[]; value: string; onChange: (key: string) => void; label: string; disabled?: boolean }) {
   const [open, setOpen] = React.useState(false)
   const wrap = React.useRef<HTMLDivElement>(null)
+  const sheet = React.useRef<HTMLDivElement>(null)
+  const phone = useMediaQuery("(max-width: 767px)")
   const current = items.find((i) => i.key === value) ?? items[0]
   const fixed = disabled || items.length <= 1
 
   React.useEffect(() => {
     if (!open) return
-    const onDown = (e: PointerEvent) => !wrap.current?.contains(e.target as Node) && setOpen(false)
+    const onDown = (e: PointerEvent) => !wrap.current?.contains(e.target as Node) && !sheet.current?.contains(e.target as Node) && setOpen(false)
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false)
     window.addEventListener("pointerdown", onDown)
     window.addEventListener("keydown", onKey)
@@ -37,6 +41,32 @@ export function Picker({ items, value, onChange, label, disabled = false }: { it
   }, [open])
 
   if (!current) return null
+  const options = (roomy: boolean) =>
+    items.map((i) => (
+      <li key={i.key}>
+        <button
+          type="button"
+          role="option"
+          aria-selected={i.key === value}
+          onClick={() => {
+            onChange(i.key)
+            setOpen(false)
+          }}
+          className={cn(
+            "flex w-full items-center gap-3 rounded-xl text-left transition-colors hover:bg-foreground/[0.05]",
+            roomy ? "min-h-12 px-3 py-2.5" : "px-2.5 py-2",
+            i.key === value && "bg-primary/[0.08]",
+          )}
+        >
+          {i.art}
+          <span className="flex min-w-0 flex-1 flex-col leading-tight">
+            <span className="text-[13.5px] font-semibold text-foreground">{i.label}</span>
+            <span className="truncate text-[11.5px] text-muted-foreground">{i.sub}</span>
+          </span>
+          {i.key === value && <Icon icon={Tick02Icon} className="size-4 text-primary" strokeWidth={2.2} />}
+        </button>
+      </li>
+    ))
   return (
     <div ref={wrap} className="relative shrink-0">
       <button
@@ -57,43 +87,50 @@ export function Picker({ items, value, onChange, label, disabled = false }: { it
         <span className="text-[14.5px] font-semibold text-foreground">{current.label}</span>
         {!fixed && <Icon icon={ArrowDown01Icon} className={cn("size-4 text-muted-foreground transition-transform duration-300", open && "rotate-180")} strokeWidth={2} />}
       </button>
-      <AnimatePresence>
-        {open && !fixed && (
-          <motion.ul
-            role="listbox"
-            initial={{ opacity: 0, y: -4, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -4, scale: 0.98 }}
-            transition={{ duration: 0.16 }}
-            className="absolute right-0 top-full z-30 mt-2 max-h-[320px] w-[248px] origin-top-right overflow-y-auto rounded-2xl border border-foreground/[0.08] bg-popover/98 p-1.5 shadow-[0_20px_50px_-12px_rgb(0_0_0/0.45)] backdrop-blur-xl"
-          >
-            {items.map((i) => (
-              <li key={i.key}>
-                <button
-                  type="button"
-                  role="option"
-                  aria-selected={i.key === value}
-                  onClick={() => {
-                    onChange(i.key)
-                    setOpen(false)
-                  }}
-                  className={cn(
-                    "flex w-full items-center gap-3 rounded-xl px-2.5 py-2 text-left transition-colors hover:bg-foreground/[0.05]",
-                    i.key === value && "bg-primary/[0.08]",
-                  )}
+      {/* A phone gets the list as a bottom sheet (thumb reach, room for every row); wider screens keep the dropdown. */}
+      {phone ? (
+        typeof document !== "undefined" &&
+        createPortal(
+          <AnimatePresence>
+            {open && !fixed && (
+              <div ref={sheet} className="fixed inset-0 z-[80] flex flex-col justify-end">
+                <motion.div aria-hidden className="absolute inset-0 bg-black/55" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }} onClick={() => setOpen(false)} />
+                <motion.div
+                  role="dialog"
+                  aria-label={label}
+                  initial={{ y: "100%" }}
+                  animate={{ y: 0 }}
+                  exit={{ y: "100%" }}
+                  transition={{ type: "spring", stiffness: 420, damping: 40 }}
+                  className="ws-glass relative mx-2 mb-2 flex max-h-[70dvh] flex-col rounded-[24px] pb-[env(safe-area-inset-bottom)]"
                 >
-                  {i.art}
-                  <span className="flex min-w-0 flex-1 flex-col leading-tight">
-                    <span className="text-[13.5px] font-semibold text-foreground">{i.label}</span>
-                    <span className="truncate text-[11.5px] text-muted-foreground">{i.sub}</span>
-                  </span>
-                  {i.key === value && <Icon icon={Tick02Icon} className="size-4 text-primary" strokeWidth={2.2} />}
-                </button>
-              </li>
-            ))}
-          </motion.ul>
-        )}
-      </AnimatePresence>
+                  <span aria-hidden className="mx-auto mt-2.5 h-1 w-10 shrink-0 rounded-full bg-foreground/20" />
+                  <p className="px-5 pb-2 pt-3 text-[15px] font-semibold text-foreground">{label}</p>
+                  <ul role="listbox" aria-label={label} className="flex flex-col overflow-y-auto overscroll-contain px-2 pb-2">
+                    {options(true)}
+                  </ul>
+                </motion.div>
+              </div>
+            )}
+          </AnimatePresence>,
+          document.body,
+        )
+      ) : (
+        <AnimatePresence>
+          {open && !fixed && (
+            <motion.ul
+              role="listbox"
+              initial={{ opacity: 0, y: -4, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -4, scale: 0.98 }}
+              transition={{ duration: 0.16 }}
+              className="absolute right-0 top-full z-30 mt-2 max-h-[320px] w-[248px] origin-top-right overflow-y-auto rounded-2xl border border-foreground/[0.08] bg-popover/98 p-1.5 shadow-[0_20px_50px_-12px_rgb(0_0_0/0.45)] backdrop-blur-xl"
+            >
+              {options(false)}
+            </motion.ul>
+          )}
+        </AnimatePresence>
+      )}
     </div>
   )
 }

@@ -152,7 +152,7 @@ export function UsdSellTicket({
       <TradeNotice tone="info" title="There's no quote for USD withdrawals. Review the amount, network, payout method and account before you continue." />
       {error && <FiatErrorDetail error={error} />}
 
-      <TradeCta label={ctaLabel} onClick={onCta} disabled={ctaDisabled} busy={pending} />
+      <TradeCta sticky label={ctaLabel} onClick={onCta} disabled={ctaDisabled} busy={pending} />
       <p className="-mt-2 text-center text-[11.5px] leading-relaxed text-muted-foreground">You&apos;ll review and sign the crypto transfer before the payout begins.</p>
     </div>
   )

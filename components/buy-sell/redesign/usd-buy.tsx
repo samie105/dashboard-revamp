@@ -169,7 +169,7 @@ export function CreateUsdAccountView({
       </p>
       {readinessCopy && <TradeNotice title="USD deposits are unavailable" detail={readinessCopy} />}
       {refusal && <FiatErrorDetail error={refusal} />}
-      <TradeCta label={cta.label} onClick={cta.onClick} disabled={cta.disabled} busy={cta.busy} />
+      <TradeCta sticky label={cta.label} onClick={cta.onClick} disabled={cta.disabled} busy={cta.busy} />
     </div>
   )
 }
@@ -278,7 +278,7 @@ export function KycFormView({
       </div>
       {startError && <FiatErrorDetail error={startError} />}
       {unsafeLink && <TradeNotice tone="error" title="We couldn't open the verification page safely" detail="Please contact support." />}
-      <TradeCta label={cta.label} onClick={cta.onClick} disabled={cta.disabled} busy={pending} />
+      <TradeCta sticky label={cta.label} onClick={cta.onClick} disabled={cta.disabled} busy={pending} />
       {link && (
         <div className={cn(box, "flex flex-col gap-2.5 px-4 py-3 text-[13px]")}>
           <span className="text-muted-foreground">

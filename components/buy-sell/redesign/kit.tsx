@@ -190,9 +190,10 @@ export function TradeNotice({ title, detail, tone = "warning", action }: { title
 }
 
 /** FiatAction's props, as the preview's CTA: gold when it can act, neutral grey when blocked. */
-export function TradeCta({ label, onClick, disabled, busy }: { label: string; onClick?: () => void; disabled?: boolean; busy?: boolean }) {
+export function TradeCta({ label, onClick, disabled, busy, sticky }: { label: string; onClick?: () => void; disabled?: boolean; busy?: boolean; sticky?: boolean }) {
   const off = disabled || busy
-  return (
+  // sticky: a form's submit stays in reach on a phone, pinned just above the dock while the form scrolls under it.
+  const button = (
     <button
       type="button"
       onClick={onClick}
@@ -208,6 +209,7 @@ export function TradeCta({ label, onClick, disabled, busy }: { label: string; on
       {label}
     </button>
   )
+  return sticky ? <div className="ws-dock-sticky rounded-2xl bg-card">{button}</div> : button
 }
 
 /** A secondary action in the preview's outline style. */
